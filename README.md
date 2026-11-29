@@ -67,6 +67,7 @@ Do this straight after the first deploy; until then the site is public.
 3. *Protect this Worker behind Access* → choose **All traffic** (not "Previews only", which leaves the main address public).
 4. Authentication policy: allow your own email address only. If only "Cloudflare account" or "Email domain" is offered, pick "Cloudflare account", apply, then open the application under *Zero Trust* → *Access* → *Applications* and change the policy's *Include* rule to *Emails* → your address.
 5. *Apply Access*.
+   - Enable the email-code login, otherwise only Cloudflare-account sign-in is offered: *Zero Trust* → *Integrations* → *Identity providers* (older: *Settings* → *Authentication*) → *Add new* → **One-time PIN**. Then *Access controls* → *Applications* → **second-brain - Cloudflare Workers** → *Login methods* → tick **One-time PIN** → *Save*.
 6. Test in a private browser window: you should see the Cloudflare email-code login, not your notes.
 
 ### 6.3 Local preview (optional)
