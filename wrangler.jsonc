@@ -4,7 +4,7 @@
   "name": "second-brain",
   "compatibility_date": "2026-06-01",
   "assets": {
-    "directory": "./.site-build/quartz/public",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   }
 }

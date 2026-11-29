@@ -14,3 +14,4 @@ updated: 2026-11-29
 2026-11-29 12:00 | edit | bg3-moc created and linked from home-moc | [[home-moc]]
 2026-11-29 14:25 | edit | README and CLAUDE.md switched to fully online workflow; Obsidian optional | [[home-moc]]
 2026-11-29 15:10 | edit | site deployment moved from Cloudflare Pages to Workers (wrangler.jsonc); README §6 rewritten | [[home-moc]]
+2026-11-29 15:20 | edit | build now outputs only dist/ and removes build tools (fixes 25 MB upload limit) | [[home-moc]]

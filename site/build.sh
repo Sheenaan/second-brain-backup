@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Builds the private Quartz website from this vault.
-# Cloudflare Workers Builds: build command "bash site/build.sh", deploy command "npx wrangler deploy" (see wrangler.jsonc).
+# Output: dist/ (the finished site only; build tools are deleted afterwards).
+# Cloudflare Workers: build command "bash site/build.sh", deploy command "npx wrangler deploy" (see wrangler.jsonc).
+# Cloudflare Pages: build command "bash site/build.sh", build output directory "dist".
 # Local preview: bash site/build.sh --serve
 set -euo pipefail
 
@@ -37,4 +39,15 @@ mkdir -p "$QZ/content"
 sed 's/^# Home$/# Second brain/' "$VAULT/3-Resources/MOCs/home-moc.md" > "$QZ/content/index.md"
 
 cd "$QZ"
-npx quartz build "$@"
+if [ "${1:-}" = "--serve" ]; then
+  npx quartz build --serve
+  exit 0
+fi
+npx quartz build
+
+# Keep only the finished site; Cloudflare must not upload node_modules (25 MB per-file limit).
+rm -rf "$VAULT/dist"
+mv "$QZ/public" "$VAULT/dist"
+cd "$VAULT"
+[ "${KEEP_BUILD:-0}" = "1" ] || rm -rf "$BUILD"
+echo "Site built in dist/ ($(find dist -type f | wc -l) files)"

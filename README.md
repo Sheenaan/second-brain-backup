@@ -43,7 +43,7 @@ Photograph flat, in daylight, cropped to the page, original file (no screenshot)
 ## 6. Private website (Quartz on Cloudflare Workers)
 The same notes as a website, with graph view, backlinks and search, readable in any browser. Login-protected by Cloudflare Access, free up to 50 users.
 
-What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (works only in the Obsidian app). Exclusions live in `site/build.sh`; deployment settings in `wrangler.jsonc`. Images in `raw/attachments/` are therefore not shown on the site.
+What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (works only in the Obsidian app). Exclusions live in `site/build.sh`; deployment settings in `wrangler.jsonc`. The build writes the finished site to `dist/` and deletes its build tools. Images in `raw/attachments/` are therefore not shown on the site.
 
 ### 6.1 Deploy on Cloudflare Workers
 1. Create a free Cloudflare account at dash.cloudflare.com.
@@ -56,6 +56,7 @@ What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAU
    - Path / root directory: `/` (the default)
    - Production branch: `main`
    - API token: let Cloudflare create one (the default)
+   - If you ended up in a **Pages** project instead: build command `bash site/build.sh`, build output directory `dist`.
 4. *Deploy*. The first build takes 2–3 minutes. Every push to `main` rebuilds the site.
 5. The address is shown on the Worker's overview, e.g. `second-brain.<your-subdomain>.workers.dev`. Optional: under *Settings* → *Build* → *Variables*, add `SITE_BASE_URL` with that address (without `https://`) and redeploy.
 
