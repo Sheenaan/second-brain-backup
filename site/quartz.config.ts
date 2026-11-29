@@ -15,7 +15,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "en-GB",
-    baseUrl: process.env.SITE_BASE_URL ?? "second-brain.pages.dev",
+    baseUrl: process.env.SITE_BASE_URL ?? "second-brain.workers.dev",
     ignorePatterns: ["private", "templates", ".obsidian", "raw"],
     defaultDateType: "modified",
     theme: {

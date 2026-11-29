@@ -1,6 +1,6 @@
 # Second brain: setup guide
 
-Private Markdown vault, fully online. Stored in a private GitHub repository, read as a private website (Quartz on Cloudflare Pages, behind Cloudflare Access), maintained by Claude according to `CLAUDE.md`. Nothing is installed or stored on your devices. Cost: CHF 0.
+Private Markdown vault, fully online. Stored in a private GitHub repository, read as a private website (Quartz on Cloudflare Workers, behind Cloudflare Access), maintained by Claude according to `CLAUDE.md`. Nothing is installed or stored on your devices. Cost: CHF 0.
 
 ```
 Fully online setup
@@ -40,29 +40,32 @@ Commands to Claude
 ## 5. Recipe scans
 Photograph flat, in daylight, cropped to the page, original file (no screenshot). Upload to `raw/attachments/` or attach them in a Claude thread, and say "ingest". Use Sonnet with extended thinking off for printed pages, Opus for handwriting.
 
-## 6. Private website (Quartz on Cloudflare)
+## 6. Private website (Quartz on Cloudflare Workers)
 The same notes as a website, with graph view, backlinks and search, readable in any browser. Login-protected by Cloudflare Access, free up to 50 users.
 
-What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (works only in the Obsidian app). Exclusions live in `site/build.sh`. Images in `raw/attachments/` are therefore not shown on the site.
+What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (works only in the Obsidian app). Exclusions live in `site/build.sh`; deployment settings in `wrangler.jsonc`. Images in `raw/attachments/` are therefore not shown on the site.
 
-### 6.1 Deploy on Cloudflare Pages
+### 6.1 Deploy on Cloudflare Workers
 1. Create a free Cloudflare account at dash.cloudflare.com.
-2. *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → authorise GitHub and grant access to `second-brain` only.
-3. Build settings:
-   - Framework preset: *None*
+2. *Workers & Pages* → *Create application* → *Import a repository* (Continue with GitHub) → grant access to `second-brain` only → select it.
+3. Settings on the setup screen:
+   - Project name: `second-brain` (must match `name` in `wrangler.jsonc`)
    - Build command: `bash site/build.sh`
-   - Build output directory: `.site-build/quartz/public`
+   - Deploy command: `npx wrangler deploy` (the default)
+   - Non-production branch deploy command: `npx wrangler versions upload` (the default)
+   - Path / root directory: `/` (the default)
    - Production branch: `main`
-4. *Save and Deploy*. The first build takes about 2 minutes. Every push to `main` rebuilds the site.
-5. Note the address Cloudflare assigns (e.g. `second-brain-abc.pages.dev`). Optional: add environment variable `SITE_BASE_URL` with that address (without `https://`) and redeploy.
+   - API token: let Cloudflare create one (the default)
+4. *Deploy*. The first build takes 2–3 minutes. Every push to `main` rebuilds the site.
+5. The address is shown on the Worker's overview, e.g. `second-brain.<your-subdomain>.workers.dev`. Optional: under *Settings* → *Build* → *Variables*, add `SITE_BASE_URL` with that address (without `https://`) and redeploy.
 
 ### 6.2 Make it private with Cloudflare Access
 Do this straight after the first deploy; until then the site is public.
-1. Open *Zero Trust* in the dashboard, choose a team name and the *Free* plan. Cloudflare may ask for a payment method even for the free plan; nothing is charged.
-2. Pages project → *Settings* → *General* → *Enable access policy*. This protects only preview links.
-3. Click *Manage* on that policy → *Access* → *Applications* → your project → *Configure* → *Public hostname*: delete the `*` in *Subdomain* → *Save* (rename the application if you get an error).
-4. Back in the Pages project, enable the access policy again. Two applications should now exist: `yourname.pages.dev` and `*.yourname.pages.dev`.
-5. In each application's policy, set *Include* → *Emails* → your own address.
+1. If prompted, set up Zero Trust: choose a team name and the *Free* plan. Cloudflare may ask for a payment method even for the free plan; nothing is charged.
+2. *Workers & Pages* → `second-brain` → *Access* tab (older dashboards: *Settings* → *Domains & Routes* → *Enable Cloudflare Access*).
+3. *Protect this Worker behind Access* → choose **All traffic** (not "Previews only", which leaves the main address public).
+4. Authentication policy: allow your own email address only. If only "Cloudflare account" or "Email domain" is offered, pick "Cloudflare account", apply, then open the application under *Zero Trust* → *Access* → *Applications* and change the policy's *Include* rule to *Emails* → your address.
+5. *Apply Access*.
 6. Test in a private browser window: you should see the Cloudflare email-code login, not your notes.
 
 ### 6.3 Local preview (optional)

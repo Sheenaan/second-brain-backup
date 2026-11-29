@@ -25,13 +25,13 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `output/`: answers, briefs and drafts you produce on request.
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
-- `site/`: build script and Quartz configuration for the private website. Change only on the owner's instruction.
+- `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works
 The owner works fully online: reads the private website, writes through you in Claude threads, and makes occasional edits or uploads on github.com. Assume no local Obsidian. Commit and push to `main` after every change so the website stays current. When the owner attaches files in a thread, save them unchanged to `raw/` (images to `raw/attachments/`) before ingesting.
 
 ## Private website
-Every push to `main` rebuilds a Quartz site on Cloudflare Pages, behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path.
+Every push to `main` rebuilds a Quartz site on Cloudflare Workers (`wrangler.jsonc`), behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path.
 
 Create a new subfolder in `3-Resources/` only when at least 5 notes share a type that fits no existing folder. Say so in your reply.
 

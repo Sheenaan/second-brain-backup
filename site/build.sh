@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the private Quartz website from this vault.
-# Cloudflare Pages: build command "bash site/build.sh", output directory ".site-build/quartz/public".
+# Cloudflare Workers Builds: build command "bash site/build.sh", deploy command "npx wrangler deploy" (see wrangler.jsonc).
 # Local preview: bash site/build.sh --serve
 set -euo pipefail
 

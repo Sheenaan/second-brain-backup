@@ -13,3 +13,4 @@ updated: 2026-11-29
 2026-11-29 12:00 | ingest | BG3 playthrough tracker created in 1-Projects on the owner's request (Acts 2 and 3, Act 1 leftovers, Tasks checkboxes) | [[bg3-playthrough]]
 2026-11-29 12:00 | edit | bg3-moc created and linked from home-moc | [[home-moc]]
 2026-11-29 14:25 | edit | README and CLAUDE.md switched to fully online workflow; Obsidian optional | [[home-moc]]
+2026-11-29 15:10 | edit | site deployment moved from Cloudflare Pages to Workers (wrangler.jsonc); README §6 rewritten | [[home-moc]]

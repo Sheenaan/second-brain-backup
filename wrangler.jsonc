@@ -1,0 +1,10 @@
+// Cloudflare Workers deployment of the private Quartz site.
+// Workers Builds: build command "bash site/build.sh", deploy command "npx wrangler deploy".
+{
+  "name": "second-brain",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./.site-build/quartz/public",
+    "not_found_handling": "404-page"
+  }
+}
