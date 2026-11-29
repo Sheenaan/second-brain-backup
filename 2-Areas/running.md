@@ -24,9 +24,9 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Re-verify nutri-direct.ch price and stock before ordering — reason: prices date from 29.10.2026, now older than 30 days 📅 2026-12-06
 - [ ] #todo 🔼 Define the nitrate dosing protocol: amount, timing before sessions, loading period — reason: not covered in the original discussion 📅 2026-12-13
 - [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice 📅 2026-12-20
-- [ ] #todo 🔽 Settle the Biotta beetroot juice verdict — reason: the original answer was truncated at source; nitrate content unknown (assumed) 📅 2026-12-20
 
 ## Decisions
+- 29.11.2026: Running is handled only in this vault with Claude; Copilot no longer used. Replaced: Copilot chat with its own decision log.
 - 29.10.2026: Beet It Sport Nitrate 400 from nutri-direct.ch as cheapest reliable nitrate source shipping to Zurich (≈ CHF 2.62–3.26 per 400 mg dose). Replaced: none.
 
 ## Rejected options
@@ -34,7 +34,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - Beet It UK direct: shipping, customs and VAT likely cancel the unit-price saving (not verified).
 - Sponser Red Beet Vinitrox: nitrate mg not stated; extra ingredients.
 - Beet Shot: nitrate mg not stated; ≈ CHF 5 per dose.
-- Biotta beetroot juice: nitrate content unknown (verdict truncated at source).
+- Biotta beetroot juice: out of the picture (owner, 29.11.2026); nitrate content unknown.
 
 ## Done
 

@@ -25,3 +25,4 @@ updated: 2026-11-29
 2026-11-29 16:50 | ingest | saved running export (4 files) to raw/running/ | [[copilot-running-chat-2026-10-29]]
 2026-11-29 16:50 | ingest | created area note running with 5 #todo items, decisions and rejected options | [[running]]
 2026-11-29 16:50 | ingest | created concept dietary-nitrate and source note; home-moc gains Health and sport | [[dietary-nitrate]]
+2026-11-29 16:55 | edit | running: Biotta dropped, Copilot retired as running workspace | [[running]]
