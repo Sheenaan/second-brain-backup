@@ -78,5 +78,9 @@ Reasoning: Shadowheart's Spirit Guardians triggers Stormy Clamour every turn, wh
 - [[gamestegy-act-3-unique-items]]
 - [[gamestegy-act-3-checklist]]
 
+## Further reading
+- [[reading-list#Baldur's Gate 3 builds (r/BG3Builds)|Reddit build guides in the reading list]]
+
 ## Related
 - [[home-moc]]
+- [[reading-list]]

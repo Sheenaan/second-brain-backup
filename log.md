@@ -26,3 +26,4 @@ updated: 2026-11-29
 2026-11-29 16:50 | ingest | created area note running with 5 #todo items, decisions and rejected options | [[running]]
 2026-11-29 16:50 | ingest | created concept dietary-nitrate and source note; home-moc gains Health and sport | [[dietary-nitrate]]
 2026-11-29 16:55 | edit | running: Biotta dropped, Copilot retired as running workspace | [[running]]
+2026-11-29 22:30 | edit | created reading-list with 46 web links grouped by topic; linked from home-moc, cooking-moc, bg3-moc and two BG3 build notes | [[reading-list]]

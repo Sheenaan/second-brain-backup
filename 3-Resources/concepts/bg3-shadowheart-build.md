@@ -95,3 +95,4 @@ sort by priority
 - [[bg3-playthrough]]
 - [[bg3-reverberation-and-radiating-orb]]
 - [[gamestegy-shadowheart-chosen-maiden-build]]
+- [[reading-list]]

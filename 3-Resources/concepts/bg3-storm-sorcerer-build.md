@@ -99,3 +99,4 @@ sort by priority
 - [[bg3-wet-and-lightning]]
 - [[bg3-reverberation-and-radiating-orb]]
 - [[gamestegy-storm-sorcerer-build]]
+- [[reading-list]]
