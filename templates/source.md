@@ -8,6 +8,7 @@ source: ""
 author: ""
 published: ""
 publish: false
+draft: false
 ---
 # {{title}}
 

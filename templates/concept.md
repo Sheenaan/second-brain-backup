@@ -6,6 +6,7 @@ updated: {{date}}
 tags: []
 source: ""
 publish: false
+draft: false
 ---
 # {{title}}
 

@@ -5,6 +5,7 @@ created: {{date}}
 updated: {{date}}
 tags: []
 publish: false
+draft: false
 ---
 # {{title}}
 

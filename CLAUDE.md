@@ -33,6 +33,12 @@ The owner works fully online: reads the private website, writes through you in C
 ## Private website
 Every push to `main` rebuilds a Quartz site on Cloudflare Workers (`wrangler.jsonc`), behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path.
 
+### Notes hidden from the site
+- Other people (e.g. the owner's wife) can log in to the site and see every note on it.
+- Add `draft: true` to the frontmatter of any note about gifts, surprises, or anything the owner marks as private. Quartz then leaves it out of pages, search, graph and backlinks.
+- When an ingested item looks like a gift or surprise, set `draft: true` and say so in your reply. Ask if unsure.
+- `draft: true` only hides a note from the site; it stays visible in the GitHub repository.
+
 Create a new subfolder in `3-Resources/` only when at least 5 notes share a type that fits no existing folder. Say so in your reply.
 
 ## Note conventions
@@ -51,6 +57,7 @@ updated: YYYY-MM-DD
 tags: []
 source: ""        # wikilink to the source note or raw file, if any
 publish: false    # reserved for a possible future public site; never set to true unless told
+draft: false      # true = hidden from the private site (gifts, surprises, private notes)
 ---
 ```
 
