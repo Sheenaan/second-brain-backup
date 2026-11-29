@@ -110,7 +110,9 @@ Trigger: the owner says "weekly review".
 Do not move anything. The owner decides.
 
 ## Tasks
-- Tasks live in their project or area note as checkboxes in Obsidian Tasks format: `- [ ] order tiles 📅 2026-12-15`.
+- Tasks live in their project or area note as checkboxes in Obsidian Tasks format, flagged with the tag `#todo`, a priority, a reason and a deadline: `- [ ] #todo ⏫ order tiles — reason: tiler starts 18.12. 📅 2026-12-15`. Priorities: ⏫ high, 🔼 medium, 🔽 low.
+- Mark a finished task `- [x] … ✅ YYYY-MM-DD` and move it under `## Done` in the same note.
+- The site's tag page for `todo` lists every note with open tasks.
 - Do not create tasks in resource notes or in separate task files.
 
 ## Log format
