@@ -12,6 +12,7 @@ Master catalogue of the vault. Every MOC is linked here.
 
 ## Maps of content
 - [[cooking-moc|Cooking]]
+- [[bg3-moc|Baldur's Gate 3]]
 
 ## Active work
 - Projects: see `1-Projects/`
