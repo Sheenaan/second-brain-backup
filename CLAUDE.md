@@ -25,13 +25,14 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `output/`: answers, briefs and drafts you produce on request.
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
+- `2-Areas/dnd-vault/`: git submodule of the D&D campaign repo `Sheenaan/TST-goes-DND`. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd.md`.
 - `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works
 The owner works fully online: reads the private website, writes through you in Claude threads, and makes occasional edits or uploads on github.com. Assume no local Obsidian. Commit and push to `main` after every change so the website stays current. When the owner attaches files in a thread, save them unchanged to `raw/` (images to `raw/attachments/`) before ingesting.
 
 ## Private website
-Every push to `main` rebuilds a Quartz site on Cloudflare Workers (`wrangler.jsonc`), behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path.
+Every push to `main` rebuilds a Quartz site on Cloudflare Workers (`wrangler.jsonc`), behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path (exception: `2-Areas/dnd-vault/`). The site includes the D&D vault's game, player and session material, minus rulebooks, references, `private/` folders, raw transcripts, templates, runbooks and scripts; the Cloudflare build fetches its latest `main` with the build secret `DND_REPO_TOKEN`.
 
 ### Notes hidden from the site
 - Other people (e.g. the owner's wife) can log in to the site and see every note on it.

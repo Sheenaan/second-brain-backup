@@ -19,3 +19,4 @@ updated: 2026-11-29
 2026-11-29 15:45 | edit | README §6.2: added One-time PIN login step | [[home-moc]]
 2026-11-29 16:00 | edit | README §6.2b: Google login setup | [[home-moc]]
 2026-11-29 16:25 | edit | CLAUDE.md + templates: draft: true hides notes (gifts, private) from the site | [[home-moc]]
+2026-11-29 16:45 | edit | D&D repo added as submodule 2-Areas/dnd-vault; hub note, home link, site build and rules | [[dnd]]

@@ -81,6 +81,13 @@ Do this straight after the first deploy; until then the site is public.
 6. Cloudflare → *Zero Trust* → *Integrations* → *Identity providers* → *Add new* → **Google**: Client ID into *App ID*, secret into *Client secret*, enable **PKCE** → *Save* → *Test*.
 7. Application **second-brain - Cloudflare Workers** → *Login methods* → tick **Google** → *Save*. The `Owner emails` policy still decides who gets in.
 
+### 6.2c D&D vault on the site
+`2-Areas/dnd-vault/` is a git submodule of `Sheenaan/TST-goes-DND`. Cloudflare fetches its latest `main` at every build, so it needs a read-only token:
+1. github.com → *Settings* → *Developer settings* → *Fine-grained tokens* → *Generate new token*: name `second-brain-site`, expiry 1 year, *Only select repositories* → `TST-goes-DND`, permission *Contents: Read-only*.
+2. Cloudflare → Worker `second-brain` → *Settings* → *Build* → *Variables and secrets* → add **secret** `DND_REPO_TOKEN` = the token. Retry the latest build.
+3. Rebuild when the D&D repo changes: Worker → *Settings* → *Build* → *Deploy Hooks* → create one for `main`, copy the URL. In `TST-goes-DND` → *Settings* → *Secrets and variables* → *Actions* → new secret `SECOND_BRAIN_DEPLOY_HOOK` = that URL. The workflow `.github/workflows/rebuild-second-brain.yml` in that repo then triggers a rebuild on every push to `main`.
+Renew the token before it expires; the build log warns when the D&D vault is missing.
+
 ### 6.3 Local preview (optional)
 `bash site/build.sh --serve`, then open http://localhost:8080. Requires Node 22 or later.
 

@@ -15,5 +15,6 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[bg3-moc|Baldur's Gate 3]]
 
 ## Active work
+- [[dnd|D&D: TST campaign]]
 - Projects: see `1-Projects/`
 - Areas: see `2-Areas/`

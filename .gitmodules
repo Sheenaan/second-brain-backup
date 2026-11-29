@@ -1,0 +1,4 @@
+[submodule "2-Areas/dnd-vault"]
+	path = 2-Areas/dnd-vault
+	url = https://github.com/Sheenaan/TST-goes-DND.git
+	branch = main
