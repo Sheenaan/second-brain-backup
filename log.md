@@ -8,3 +8,7 @@ updated: 2026-11-29
 
 2026-11-29 10:50 | edit | vault scaffold created | [[home-moc]]
 2026-11-29 11:20 | edit | added private Quartz site build (site/), README section 6, CLAUDE.md site rules | [[home-moc]]
+2026-11-29 12:00 | ingest | 10 Gamestegy BG3 pages ingested: 10 source notes in 3-Resources/sources | [[bg3-moc]]
+2026-11-29 12:00 | ingest | 4 build notes (Storm Sorcerer, Shadowheart, Astarion, Lae'zel) and 3 mechanics concept notes created | [[bg3-moc]]
+2026-11-29 12:00 | ingest | BG3 playthrough tracker created in 1-Projects on the owner's request (Acts 2 and 3, Act 1 leftovers, Tasks checkboxes) | [[bg3-playthrough]]
+2026-11-29 12:00 | edit | bg3-moc created and linked from home-moc | [[home-moc]]
