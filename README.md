@@ -58,7 +58,7 @@ What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAU
    - API token: let Cloudflare create one (the default)
    - If you ended up in a **Pages** project instead: build command `bash site/build.sh`, build output directory `dist`.
 4. *Deploy*. The first build takes 2–3 minutes. Every push to `main` rebuilds the site.
-5. The address is shown on the Worker's overview, e.g. `second-brain.<your-subdomain>.workers.dev`. Optional: under *Settings* → *Build* → *Variables*, add `SITE_BASE_URL` with that address (without `https://`) and redeploy.
+5. The address is shown on the Worker's overview: https://second-brain.tt-testa.workers.dev (already set as `baseUrl` in `site/quartz.config.ts`).
 
 ### 6.2 Make it private with Cloudflare Access
 Do this straight after the first deploy; until then the site is public.
