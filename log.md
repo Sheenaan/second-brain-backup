@@ -17,3 +17,4 @@ updated: 2026-11-29
 2026-11-29 15:20 | edit | build now outputs only dist/ and removes build tools (fixes 25 MB upload limit) | [[home-moc]]
 2026-11-29 15:35 | edit | site baseUrl set to second-brain.tt-testa.workers.dev | [[home-moc]]
 2026-11-29 15:45 | edit | README §6.2: added One-time PIN login step | [[home-moc]]
+2026-11-29 16:00 | edit | README §6.2b: Google login setup | [[home-moc]]

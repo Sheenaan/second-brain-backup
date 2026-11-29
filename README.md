@@ -70,6 +70,17 @@ Do this straight after the first deploy; until then the site is public.
    - Enable the email-code login, otherwise only Cloudflare-account sign-in is offered: *Zero Trust* → *Integrations* → *Identity providers* (older: *Settings* → *Authentication*) → *Add new* → **One-time PIN**. Then *Access controls* → *Applications* → **second-brain - Cloudflare Workers** → *Login methods* → tick **One-time PIN** → *Save*.
 6. Test in a private browser window: you should see the Cloudflare email-code login, not your notes.
 
+### 6.2b Optional: Google login
+1. console.cloud.google.com → create project `second-brain-login`.
+2. *APIs & Services* → *Credentials* → *Configure consent screen* → *Get started*: app name `Second brain`, support email = your Gmail, Audience **External**, contact email, agree → *Create*.
+3. *Audience*: add your Gmail address(es) under *Test users* (or *Publish app*; basic sign-in scopes need no Google review).
+4. *Create OAuth client* → type **Web application**:
+   - Authorized JavaScript origins: `https://curly-hill-e172.cloudflareaccess.com`
+   - Authorized redirect URIs: `https://curly-hill-e172.cloudflareaccess.com/cdn-cgi/access/callback`
+5. Copy the Client ID and Client secret (treat the secret like a password).
+6. Cloudflare → *Zero Trust* → *Integrations* → *Identity providers* → *Add new* → **Google**: Client ID into *App ID*, secret into *Client secret*, enable **PKCE** → *Save* → *Test*.
+7. Application **second-brain - Cloudflare Workers** → *Login methods* → tick **Google** → *Save*. The `Owner emails` policy still decides who gets in.
+
 ### 6.3 Local preview (optional)
 `bash site/build.sh --serve`, then open http://localhost:8080. Requires Node 22 or later.
 
