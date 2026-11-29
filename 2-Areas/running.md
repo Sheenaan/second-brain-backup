@@ -1,0 +1,44 @@
+---
+type: area
+owner: claude
+created: 2026-11-29
+updated: 2026-11-29
+tags: [running]
+source: "[[copilot-running-chat-2026-10-29]]"
+publish: false
+draft: false
+---
+# Running
+
+Ongoing training, nutrition, supplements and gear. Based in Zurich.
+
+## Current state (as of 29.11.2026)
+- Nitrate supplement of choice: Beet It Sport Nitrate 400 from nutri-direct.ch (see [[dietary-nitrate]]).
+- Purchase status: unknown.
+- Training goals, target races, baseline: not yet recorded.
+
+## To do
+Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline.
+
+- [ ] #todo 🔼 Confirm whether the 1-pack or 3-pack of Beet It Nitrate 400 was ordered (or order it) — reason: purchase status unknown since 29.10.2026; 3 packs cut the dose cost from ≈ CHF 3.26 to ≈ CHF 2.62 📅 2026-12-06
+- [ ] #todo 🔼 Re-verify nutri-direct.ch price and stock before ordering — reason: prices date from 29.10.2026, now older than 30 days 📅 2026-12-06
+- [ ] #todo 🔼 Define the nitrate dosing protocol: amount, timing before sessions, loading period — reason: not covered in the original discussion 📅 2026-12-13
+- [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice 📅 2026-12-20
+- [ ] #todo 🔽 Settle the Biotta beetroot juice verdict — reason: the original answer was truncated at source; nitrate content unknown (assumed) 📅 2026-12-20
+
+## Decisions
+- 29.10.2026: Beet It Sport Nitrate 400 from nutri-direct.ch as cheapest reliable nitrate source shipping to Zurich (≈ CHF 2.62–3.26 per 400 mg dose). Replaced: none.
+
+## Rejected options
+- eBay.ch Beet It listings: seller and storage conditions unknown.
+- Beet It UK direct: shipping, customs and VAT likely cancel the unit-price saving (not verified).
+- Sponser Red Beet Vinitrox: nitrate mg not stated; extra ingredients.
+- Beet Shot: nitrate mg not stated; ≈ CHF 5 per dose.
+- Biotta beetroot juice: nitrate content unknown (verdict truncated at source).
+
+## Done
+
+## Related
+- [[dietary-nitrate]]
+- [[copilot-running-chat-2026-10-29]]
+- [[home-moc]]

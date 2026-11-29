@@ -14,6 +14,9 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[cooking-moc|Cooking]]
 - [[bg3-moc|Baldur's Gate 3]]
 
+## Health and sport
+- [[running|Running]]: [[dietary-nitrate|Dietary nitrate]], [[copilot-running-chat-2026-10-29|Copilot running chat]]
+
 ## Active work
 - [[personal|Personal to-dos]]
 - [[second-brain-setup|Second brain setup]] (open to-dos)

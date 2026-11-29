@@ -22,3 +22,6 @@ updated: 2026-11-29
 2026-11-29 16:45 | edit | D&D repo added as submodule 2-Areas/dnd-vault; hub note, home link, site build and rules | [[dnd]]
 2026-11-29 16:40 | edit | created setup project with #todo list; CLAUDE.md task format (priority, reason, deadline) | [[second-brain-setup]]
 2026-11-29 16:45 | edit | created 2-Areas/personal.md for personal to-dos; CLAUDE.md 'todo:' command | [[personal]]
+2026-11-29 16:50 | ingest | saved running export (4 files) to raw/running/ | [[copilot-running-chat-2026-10-29]]
+2026-11-29 16:50 | ingest | created area note running with 5 #todo items, decisions and rejected options | [[running]]
+2026-11-29 16:50 | ingest | created concept dietary-nitrate and source note; home-moc gains Health and sport | [[dietary-nitrate]]
