@@ -25,6 +25,10 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `output/`: answers, briefs and drafts you produce on request.
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
+- `site/`: build script and Quartz configuration for the private website. Change only on the owner's instruction.
+
+## Private website
+Every push to `main` rebuilds a Quartz site on Cloudflare Pages, behind Cloudflare Access login. It shows all notes except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md`. Write notes so that wikilinks resolve on both Obsidian and the site: link by file name, never by folder path.
 
 Create a new subfolder in `3-Resources/` only when at least 5 notes share a type that fits no existing folder. Say so in your reply.
 
@@ -43,7 +47,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: []
 source: ""        # wikilink to the source note or raw file, if any
-publish: false    # reserved for a later Quartz site; never set to true unless told
+publish: false    # reserved for a possible future public site; never set to true unless told
 ---
 ```
 

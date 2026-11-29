@@ -37,5 +37,30 @@ Commands to Claude
 ## 5. Recipe scans
 Photograph flat, in daylight, cropped to the page, original file (no screenshot). Put images in `raw/attachments/` and say "ingest". Use Sonnet with extended thinking off for printed pages, Opus for handwriting.
 
-## 6. Later: private website (Quartz)
-Not set up. If needed: Quartz built by Cloudflare Pages from this repository, protected by Cloudflare Access (free up to 50 users). Only notes with `publish: true` would be published.
+## 6. Private website (Quartz on Cloudflare)
+The same notes as a website, with graph view, backlinks and search, readable in any browser. Login-protected by Cloudflare Access, free up to 50 users.
+
+What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (Obsidian-only). Exclusions live in `site/build.sh`. Images in `raw/attachments/` are therefore not shown on the site.
+
+### 6.1 Deploy on Cloudflare Pages
+1. Create a free Cloudflare account at dash.cloudflare.com.
+2. *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → authorise GitHub and grant access to `second-brain` only.
+3. Build settings:
+   - Framework preset: *None*
+   - Build command: `bash site/build.sh`
+   - Build output directory: `.site-build/quartz/public`
+   - Production branch: `main`
+4. *Save and Deploy*. The first build takes about 2 minutes. Every push to `main` rebuilds the site.
+5. Note the address Cloudflare assigns (e.g. `second-brain-abc.pages.dev`). Optional: add environment variable `SITE_BASE_URL` with that address (without `https://`) and redeploy.
+
+### 6.2 Make it private with Cloudflare Access
+Do this straight after the first deploy; until then the site is public.
+1. Open *Zero Trust* in the dashboard, choose a team name and the *Free* plan. Cloudflare may ask for a payment method even for the free plan; nothing is charged.
+2. Pages project → *Settings* → *General* → *Enable access policy*. This protects only preview links.
+3. Click *Manage* on that policy → *Access* → *Applications* → your project → *Configure* → *Public hostname*: delete the `*` in *Subdomain* → *Save* (rename the application if you get an error).
+4. Back in the Pages project, enable the access policy again. Two applications should now exist: `yourname.pages.dev` and `*.yourname.pages.dev`.
+5. In each application's policy, set *Include* → *Emails* → your own address.
+6. Test in a private browser window: you should see the Cloudflare email-code login, not your notes.
+
+### 6.3 Local preview (optional)
+`bash site/build.sh --serve`, then open http://localhost:8080. Requires Node 22 or later.
