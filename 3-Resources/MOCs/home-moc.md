@@ -1,0 +1,18 @@
+---
+type: moc
+owner: claude
+created: 2026-11-29
+updated: 2026-11-29
+tags: []
+publish: false
+---
+# Home
+
+Master catalogue of the vault. Every MOC is linked here.
+
+## Maps of content
+- [[cooking-moc|Cooking]]
+
+## Active work
+- Projects: see `1-Projects/`
+- Areas: see `2-Areas/`

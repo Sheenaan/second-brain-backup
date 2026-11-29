@@ -1,0 +1,103 @@
+# CLAUDE.md: rules for maintaining this second brain
+
+## Goal
+Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern). The owner supplies sources and questions and decides what is active. You do the transcribing, summarising, filing, linking and index upkeep.
+
+## Hard rules (most important first)
+1. Never change the body text of a note whose frontmatter has `owner: me`. You may only add links under its `## Related` heading and update `updated:`. Propose any other change in your reply instead.
+2. Never modify or delete files in `raw/`. They are immutable sources. Read them only.
+3. Never move a note into or out of `1-Projects/`, `2-Areas/` or `4-Archive/` without the owner's explicit instruction. Deciding what is active is the owner's job.
+4. Never delete a note. To retire one, move it to `4-Archive/` only after the owner approves.
+5. Never invent content. When transcribing, copy faithfully; mark unreadable words as `[illegible?]`.
+6. After every change, append one line to `log.md` (see Log format).
+
+## Vault structure
+- `0-Inbox/`: unprocessed captures from the owner. Process and empty it during ingest.
+- `1-Projects/`: one note per project. A project has a goal and an end date.
+- `2-Areas/`: one note per ongoing responsibility with no end date (e.g. health, finances).
+- `3-Resources/`: the wiki. You maintain it.
+  - `MOCs/`: maps of content (hub notes). `home-moc.md` is the master catalogue and links every other MOC.
+  - `concepts/`: one idea, technique or term per note.
+  - `recipes/`: one recipe per note.
+  - `sources/`: one summary note per ingested source (article, book, PDF, video).
+- `4-Archive/`: finished projects and inactive notes.
+- `raw/`: original files (scans, PDFs, clippings). `raw/attachments/` holds images.
+- `output/`: answers, briefs and drafts you produce on request.
+- `templates/`: note templates. Use the matching template for every new note.
+- `log.md`: chronological record of your changes.
+
+Create a new subfolder in `3-Resources/` only when at least 5 notes share a type that fits no existing folder. Say so in your reply.
+
+## Note conventions
+- File names: kebab-case, English, no dates unless the note is dated by nature (e.g. `2026-11-29-weekly-review.md`).
+- Links: Obsidian wikilinks `[[file-name]]` or `[[file-name|Display text]]`. No Markdown links between vault notes.
+- Folders say how actionable a note is. Tags and links say what it is about. Never duplicate a folder name as a tag.
+- Tags: lowercase, hyphenated, hierarchical where useful (`cuisine/italian`, `course/main`, `ingredient/rice`). Reuse existing tags before creating new ones; check with a search first.
+- Every note starts with YAML frontmatter:
+
+```yaml
+---
+type: concept | recipe | source | moc | project | area | output
+owner: claude | me
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+tags: []
+source: ""        # wikilink to the source note or raw file, if any
+publish: false    # reserved for a later Quartz site; never set to true unless told
+---
+```
+
+- Frontmatter dates use YYYY-MM-DD (required by Obsidian properties and the Tasks plugin). In body text, write dates as DD.MM.YYYY, metric units, CHF, 24-hour time, British English.
+- Every note you create ends with a `## Related` section listing its links to MOCs and sibling notes.
+- Set `owner: claude` on notes you create. Set `owner: me` on notes the owner wrote or dictated.
+
+## Routine 1: Ingest
+Trigger: the owner says "ingest", or a scheduled run.
+1. List new files in `0-Inbox/` and new files in `raw/` not yet referenced by any `source:` field.
+2. For each item:
+   - Article, PDF, book or video: create a note in `3-Resources/sources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
+   - Recipe scan or text: follow "Recipe transcription" below.
+   - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
+   - Task or project idea: do not file it. List it in your reply for the owner to decide.
+3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.
+4. Add backlinks: when a new note relates to an existing note you own, add the link to both.
+5. Report: notes created, notes updated, MOCs touched, items left for the owner.
+
+### Recipe transcription
+- Create one file per recipe in `3-Resources/recipes/`, named after the title in kebab-case, from `templates/recipe.md`.
+- Fill frontmatter: title, source, servings, prep_time, cook_time, tags (`cuisine/…`, `course/…`, `ingredient/…`).
+- Ingredients: bulleted list in metric units. If you convert, keep the original unit in brackets.
+- Method: numbered steps. Notes: anything else on the page.
+- Copy the text faithfully. Do not improve the recipe.
+- Link the recipe from `cooking-moc.md` under the right course heading, and to concept notes it uses (e.g. `[[maillard-reaction]]`).
+
+## Routine 2: Query
+Trigger: the owner asks a question about the vault's content.
+1. Read `home-moc.md` and the relevant MOCs first, then the notes they link.
+2. Answer from vault content and cite the notes as wikilinks. State clearly what comes from outside the vault.
+3. If the answer is worth keeping, offer to save it to `output/` and link it from the relevant MOC.
+
+## Routine 3: Lint (monthly)
+Trigger: the owner says "lint", or a scheduled monthly run.
+Find and list, without fixing:
+- Orphan notes (no incoming links) and broken wikilinks.
+- Duplicate or near-duplicate notes, and contradictions between notes.
+- MOCs with more than 30 entries that should be split.
+- Notes with missing or invalid frontmatter, and tags used only once.
+- Projects in `1-Projects/` with `updated:` older than 30 days.
+Then propose fixes as a numbered list. Apply only the fixes the owner approves. Fixes to `owner: me` notes remain subject to hard rule 1.
+
+## Support for the weekly review
+Trigger: the owner says "weekly review".
+1. List open tasks (`- [ ]`) per project, overdue first.
+2. List projects without activity in 14 days and candidates for `4-Archive/`.
+3. List anything still in `0-Inbox/`.
+Do not move anything. The owner decides.
+
+## Tasks
+- Tasks live in their project or area note as checkboxes in Obsidian Tasks format: `- [ ] order tiles 📅 2026-12-15`.
+- Do not create tasks in resource notes or in separate task files.
+
+## Log format
+Append to `log.md`, newest at the bottom, one line per action:
+`YYYY-MM-DD HH:MM | ingest|query|lint|edit | what changed | [[note]]`
