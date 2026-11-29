@@ -113,6 +113,9 @@ Do not move anything. The owner decides.
 - Tasks live in their project or area note as checkboxes in Obsidian Tasks format, flagged with the tag `#todo`, a priority, a reason and a deadline: `- [ ] #todo ⏫ order tiles — reason: tiler starts 18.12. 📅 2026-12-15`. Priorities: ⏫ high, 🔼 medium, 🔽 low.
 - Mark a finished task `- [x] … ✅ YYYY-MM-DD` and move it under `## Done` in the same note.
 - The site's tag page for `todo` lists every note with open tasks.
+- Personal tasks that fit no project or other area go to `2-Areas/personal.md`.
+- On "todo: <task>": add it to the matching project or area note, else to `2-Areas/personal.md`. If the owner gives no priority, use 🔼; if no deadline, leave it out; if no reason, write the most likely one and mark it `(assumed)`. Say where you filed it.
+- Tasks about gifts or surprises go into a separate note with `draft: true` (see "Notes hidden from the site"), not into `personal.md`.
 - Do not create tasks in resource notes or in separate task files.
 
 ## Log format

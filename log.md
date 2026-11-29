@@ -21,3 +21,4 @@ updated: 2026-11-29
 2026-11-29 16:25 | edit | CLAUDE.md + templates: draft: true hides notes (gifts, private) from the site | [[home-moc]]
 2026-11-29 16:45 | edit | D&D repo added as submodule 2-Areas/dnd-vault; hub note, home link, site build and rules | [[dnd]]
 2026-11-29 16:40 | edit | created setup project with #todo list; CLAUDE.md task format (priority, reason, deadline) | [[second-brain-setup]]
+2026-11-29 16:45 | edit | created 2-Areas/personal.md for personal to-dos; CLAUDE.md 'todo:' command | [[personal]]
