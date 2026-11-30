@@ -91,3 +91,4 @@ In [[bg3-playthrough]], tagged `#bg3/gear/shadowheart`: open the tracker and fin
 - [[bg3-playthrough]]
 - [[bg3-reverberation-and-radiating-orb]]
 - [[gamestegy-shadowheart-chosen-maiden-build]]
+- [[reading-list]]

@@ -95,3 +95,4 @@ In [[bg3-playthrough]], tagged `#bg3/gear/sorcerer`: open the tracker and find `
 - [[bg3-wet-and-lightning]]
 - [[bg3-reverberation-and-radiating-orb]]
 - [[gamestegy-storm-sorcerer-build]]
+- [[reading-list]]
