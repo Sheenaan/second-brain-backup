@@ -17,12 +17,12 @@ Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: 
 - Background: [[claude-anchoring-chat-2026-11-01]] (the chat behind the plan).
 
 ## Current state (as of 30.11.2026)
-- Plan written 01.11.2026; 8-week build not yet started. Start date and race date: not yet recorded.
+- Plan written 01.11.2026. You read it in the week of 30.11.2026; week 1 of the 8-week build starts Monday 07.12.2026. Race date: not yet known.
 - Anchors, phrases and physical cue: not yet chosen (week 1 task).
 - Stitch log and session log: set up, no entries yet.
 
 ## Open questions
-1. Start date of week 1 and date of the target 10 km race: the 8-week build and the race-week taper count from these.
+1. Date of the target 10 km race: week 8 (race week) and the week 7 retest are set from it. Week 1 start is settled (07.12.2026).
 2. Your four motivational statements and two technique cues: to come from the week 1 design session.
 3. Physical cue: the plan proposes one long exhale + thumb pressed to index finger. Confirm or replace in week 1.
 4. Which steps of the stitch protocol ease your stitch: to be tested in training and read from the stitch log.
@@ -31,18 +31,20 @@ Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: 
 7. Pacing plan for the 10 km (target time, km splits): not yet recorded.
 
 ## To do
-Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines follow once the start date is set.
+Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Week 1 runs 07.12.–13.12.2026.
 
-- [ ] #todo 🔼 Set the start date of week 1 and the race date — reason: the 8-week build and all plan deadlines count from them
-- [ ] #todo 🔼 Week 1 design: spend 30 minutes listing past self-talk, pick four statements and two technique cues, choose the physical cue — reason: week 1 of the 8-week build
-- [ ] #todo 🔼 Week 1 baseline: 5 km time trial or fixed interval set, log RPE at halfway and at the end — reason: week 7 retest compares against it
-- [ ] #todo 🔼 Start trunk strength work, 10–15 minutes 2–3 times a week (planks, side planks, dead bugs) — reason: stitch prevention; the plan says to start this week
-- [ ] #todo 🔼 Log every stitch in [[running-anchoring-log]]: km at onset, what you ate or drank and when, which step eased it — reason: the pattern usually shows after 4–6 weeks
+- [ ] #todo 🔼 Read the plan — reason: week 1 starts 07.12.2026 📅 2026-12-06
+- [ ] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it
+- [ ] #todo 🔼 Week 1 design: spend 30 minutes listing past self-talk, pick four statements and two technique cues, choose the physical cue — reason: week 1 of the 8-week build 📅 2026-12-13
+- [ ] #todo 🔼 Week 1 baseline: 5 km time trial or fixed interval set, log RPE at halfway and at the end — reason: week 7 retest compares against it 📅 2026-12-13
+- [ ] #todo 🔼 Start trunk strength work, 10–15 minutes 2–3 times a week (planks, side planks, dead bugs) — reason: stitch prevention; the plan says to start this week; first session in week 1 📅 2026-12-13
+- [ ] #todo 🔼 Log every stitch in [[running-anchoring-log]]: km at onset, what you ate or drank and when, which step eased it — reason: the pattern usually shows after 4–6 weeks; from the first run of week 1 📅 2026-12-07
 
 ## Decisions
 - 01.11.2026: Plan based on self-talk, pre-performance routines and imagery; NLP anchoring used only as the idea of an anchor. Replaced: none.
 - 01.11.2026: Target = 10 km race plus race-tempo blocks in long runs; Push starts at about 7 km. Replaced: assumed range of 5 km to marathon.
 - 01.11.2026: The pain is a stitch (ETAP) (your words: "Sure it's a stitch, but good self-talk makes it bearable."). The target is the urge to quit, not the stitch itself. Replaced: none.
+- 30.11.2026: Week 1 starts Monday 07.12.2026; you read the plan beforehand (your words: "Will read it this week and start next one"). Race date left open. Replaced: start date not set.
 - 30.11.2026: Plan kept in the vault under [[running]], with open questions, decisions, to-dos and logs, as an ongoing discussion. Replaced: plan only as a chat document.
 
 ## Rejected options
