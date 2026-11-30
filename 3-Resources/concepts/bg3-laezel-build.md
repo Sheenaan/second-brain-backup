@@ -2,7 +2,7 @@
 type: concept
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [game/bg3, bg3/build]
 source: "[[gamestegy-laezel-build]]"
 publish: false
@@ -83,12 +83,8 @@ Contested items and the recommended owner are in [[bg3-moc]]; in short, Strange 
 - Voss' Silver Sword requires killing Voss; not needed.
 - The guide's author never gives Lae'zel tadpoles, in keeping with her character.
 
-## Open items (Obsidian Tasks)
-```tasks
-not done
-tags include #bg3/gear/laezel
-sort by priority
-```
+## Open items
+In [[bg3-playthrough]], tagged `#bg3/gear/laezel`: open the tracker and find `bg3/gear/laezel` (Ctrl+F / Cmd+F).
 
 ## Related
 - [[bg3-moc]]

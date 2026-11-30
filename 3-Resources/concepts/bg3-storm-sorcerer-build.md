@@ -2,7 +2,7 @@
 type: concept
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [game/bg3, bg3/build]
 source: "[[gamestegy-storm-sorcerer-build]]"
 publish: false
@@ -86,12 +86,8 @@ Allocation advice for contested items is in [[bg3-moc]]. In short: give Boots of
 - Amulet of The Devout: the Act 3 source lists it with the Tabernacle offering chests, which curse thieves. Use Fey Semblance Amulet if there is no legitimate route.
 - Merchant items: buy them. The guides also mention pickpocketing merchants; not part of this plan.
 
-## Open items (Obsidian Tasks)
-```tasks
-not done
-tags include #bg3/gear/sorcerer
-sort by priority
-```
+## Open items
+In [[bg3-playthrough]], tagged `#bg3/gear/sorcerer`: open the tracker and find `bg3/gear/sorcerer` (Ctrl+F / Cmd+F).
 
 ## Related
 - [[bg3-moc]]

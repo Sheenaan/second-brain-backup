@@ -2,7 +2,7 @@
 type: concept
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [game/bg3, bg3/build]
 source: "[[gamestegy-assassin-rogue-build-stalker]]"
 publish: false
@@ -85,12 +85,8 @@ Dark Justiciar Half-Plate is medium armour; Astarion has the proficiency only be
 - The guide suggests emptying merchants by pickpocketing; not the default here.
 - The guide dismisses Elixir of Hill Giant Strength farming as immersion-breaking; not used.
 
-## Open items (Obsidian Tasks)
-```tasks
-not done
-tags include #bg3/gear/astarion
-sort by priority
-```
+## Open items
+In [[bg3-playthrough]], tagged `#bg3/gear/astarion`: open the tracker and find `bg3/gear/astarion` (Ctrl+F / Cmd+F).
 
 ## Related
 - [[bg3-moc]]

@@ -17,8 +17,6 @@ Finish the setup of the private second-brain site and its D&D integration by 31.
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines are proposals; change them freely.
 
-- [ ] #todo 🔽 Find out why One-time PIN emails never arrive — reason: fallback login for devices without Google; optional 📅 2026-12-31
-- [ ] #todo 🔽 Decide whether the "No due date" query in `2-Areas/tasks-overview.md` should exclude `#bg3` — reason: 163 BG3 items flood it; the note is yours, so Claude may not change it 📅 2026-12-31
 - [ ] #todo 🔽 Renew `DND_REPO_TOKEN` before it expires — reason: the site build fails (403) when the token lapses 📅 2027-11-15
 
 ## Done

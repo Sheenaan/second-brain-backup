@@ -33,3 +33,4 @@ updated: 2026-11-29
 2026-11-30 08:55 | edit | DND_REPO_TOKEN to-do done (build green); README §6.2c notes the Contents permission | [[second-brain-setup]]
 2026-11-30 09:10 | edit | SECOND_BRAIN_DEPLOY_HOOK to-do done (test run green) | [[second-brain-setup]]
 2026-11-30 09:30 | edit | setup clean-up to-dos done (Workers project, Access policies, Google test users) | [[second-brain-setup]]
+2026-11-30 09:55 | edit | Obsidian dropped: README §7 removed, CLAUDE.md updated, Tasks queries in BG3 notes replaced by find instructions; One-time PIN and BG3-query to-dos removed | [[second-brain-setup]]
