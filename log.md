@@ -31,3 +31,4 @@ updated: 2026-11-29
 2026-11-29 19:15 | edit | setup project: preferences pointer marked done, BG3 query decision added, submodule check folded into token task | [[second-brain-setup]]
 2026-11-30 08:45 | edit | D&D submodule removed (Cloudflare clone fails on private submodules); build.sh fetches the repo with DND_REPO_TOKEN; CLAUDE.md, README §6.2c, dnd.md updated | [[dnd]]
 2026-11-30 08:55 | edit | DND_REPO_TOKEN to-do done (build green); README §6.2c notes the Contents permission | [[second-brain-setup]]
+2026-11-30 09:10 | edit | SECOND_BRAIN_DEPLOY_HOOK to-do done (test run green) | [[second-brain-setup]]

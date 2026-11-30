@@ -18,7 +18,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - None.
 
 ## Due by 06.12.2026
-- 🔼 Create the Cloudflare deploy hook and Actions secret `SECOND_BRAIN_DEPLOY_HOOK` · [[second-brain-setup]]
 - 🔼 Delete any unused Workers & Pages project from the first deploy attempt · [[second-brain-setup]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
