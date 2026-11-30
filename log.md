@@ -35,3 +35,4 @@ updated: 2026-11-29
 2026-11-30 09:30 | edit | setup clean-up to-dos done (Workers project, Access policies, Google test users) | [[second-brain-setup]]
 2026-11-30 09:55 | edit | Obsidian dropped: README §7 removed, CLAUDE.md updated, Tasks queries in BG3 notes replaced by find instructions; One-time PIN and BG3-query to-dos removed | [[second-brain-setup]]
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
+2026-11-30 10:30 | edit | setup: D&D token, deploy hook, leftover project marked done (deploy hook verified via Actions run 30.11.2026 09:02) | [[second-brain-setup]]
