@@ -37,3 +37,4 @@ updated: 2026-11-29
 2026-11-30 09:30 | edit | setup clean-up to-dos done (Workers project, Access policies, Google test users) | [[second-brain-setup]]
 2026-11-30 09:55 | edit | Obsidian dropped: README §7 removed, CLAUDE.md updated, Tasks queries in BG3 notes replaced by find instructions; One-time PIN and BG3-query to-dos removed | [[second-brain-setup]]
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
+2026-11-30 12:15 | edit | Kharn character draft and Bloodaxe Mercenary Company notes added from owner's message (typos fixed: Strength, x20, x2); linked from D&D hub | [[kharn-character-draft]]
