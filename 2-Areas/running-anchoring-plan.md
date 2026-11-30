@@ -17,12 +17,12 @@ Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: 
 - Background: [[claude-anchoring-chat-2026-11-01]] (the chat behind the plan).
 
 ## Current state (as of 30.11.2026)
-- Plan written 01.11.2026. You read it in the week of 30.11.2026; week 1 of the 8-week build starts Monday 07.12.2026. Race date: not yet known.
+- Plan written 01.11.2026. You read it in the week of 30.11.2026; week 1 of the 8-week build starts Monday 07.12.2026. Target race (assumed): NightRun Zürich, Sat 13.03.2027, 19:50, the first race in [[race-plan-2027]].
 - Anchors, phrases and physical cue: not yet chosen (week 1 task).
 - Stitch log and session log: set up, no entries yet.
 
 ## Open questions
-1. Date of the target 10 km race: week 8 (race week) and the week 7 retest are set from it. Week 1 start is settled (07.12.2026).
+1. Timing of the build: 8 weeks from 07.12.2026 end on 31.01.2027, but the first race (NightRun Zürich, 13.03.2027) falls in week 14. To be decided: stretch the build so week 7 (race simulation and retest) and week 8 (race week) fall on 01.03.–13.03.2027, move week 1 to 18.01.2027, or keep the 8 weeks as they are. Also open: whether NightRun is the target race.
 2. Your four motivational statements and two technique cues: to come from the week 1 design session.
 3. Physical cue: the plan proposes one long exhale + thumb pressed to index finger. Confirm or replace in week 1.
 4. Which steps of the stitch protocol ease your stitch: to be tested in training and read from the stitch log.
@@ -34,7 +34,6 @@ Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: 
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Week 1 runs 07.12.–13.12.2026.
 
 - [ ] #todo 🔼 Read the plan — reason: week 1 starts 07.12.2026 📅 2026-12-06
-- [ ] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it
 - [ ] #todo 🔼 Week 1 design: spend 30 minutes listing past self-talk, pick four statements and two technique cues, choose the physical cue — reason: week 1 of the 8-week build 📅 2026-12-13
 - [ ] #todo 🔼 Week 1 baseline: 5 km time trial or fixed interval set, log RPE at halfway and at the end — reason: week 7 retest compares against it 📅 2026-12-13
 - [ ] #todo 🔼 Start trunk strength work, 10–15 minutes 2–3 times a week (planks, side planks, dead bugs) — reason: stitch prevention; the plan says to start this week; first session in week 1 📅 2026-12-13
@@ -44,6 +43,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - 01.11.2026: Plan based on self-talk, pre-performance routines and imagery; NLP anchoring used only as the idea of an anchor. Replaced: none.
 - 01.11.2026: Target = 10 km race plus race-tempo blocks in long runs; Push starts at about 7 km. Replaced: assumed range of 5 km to marathon.
 - 01.11.2026: The pain is a stitch (ETAP) (your words: "Sure it's a stitch, but good self-talk makes it bearable."). The target is the urge to quit, not the stitch itself. Replaced: none.
+- 30.11.2026: Race calendar = [[race-plan-2027]] (your spreadsheet). Target race for the build assumed to be the first race, NightRun Zürich, 13.03.2027. Replaced: race date unknown.
 - 30.11.2026: Week 1 starts Monday 07.12.2026; you read the plan beforehand (your words: "Will read it this week and start next one"). Race date left open. Replaced: start date not set.
 - 30.11.2026: Plan kept in the vault under [[running]], with open questions, decisions, to-dos and logs, as an ongoing discussion. Replaced: plan only as a chat document.
 
@@ -183,9 +183,11 @@ The plan borrows the idea of an anchor but rests on self-talk, pre-performance r
 - [Pain catastrophizing and expectations in triathletes, Psychology of Sport and Exercise 2021](https://lida.sport-iat.de/svd/Record/4069783)
 
 ## Done
+- [x] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it ✅ 2026-11-30 (first race NightRun Zürich 13.03.2027, from [[race-plan-2027]]; target race assumed)
 
 ## Related
 - [[running]]
+- [[race-plan-2027]]
 - [[running-moc]]
 - [[running-anchoring-log]]
 - [[claude-anchoring-chat-2026-11-01]]

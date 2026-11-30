@@ -41,3 +41,4 @@ updated: 2026-11-29
 2026-11-30 12:35 | edit | added work PKM handoff brief to output/, linked from home-moc | [[work-pkm-handoff]]
 2026-11-30 15:45 | ingest | anchoring plan for running and its chat saved to raw/running/; plan note with open questions, decisions, 5 to-dos; stitch and session logs; source note; 4 concept notes; running MOC; running, home-moc, todo-overview updated | [[running-anchoring-plan]]
 2026-11-30 15:40 | edit | anchoring plan: week 1 start set to 07.12.2026, read-the-plan to-do added (06.12.), week 1 to-dos dated, race date left open; todo-overview updated | [[running-anchoring-plan]]
+2026-11-30 22:20 | ingest | race plan 2027 spreadsheet saved to raw/running/ and transcribed; linked from running, anchoring plan and running MOC; race-date to-do closed (target NightRun 13.03.2027, assumed); build timing added as open question | [[race-plan-2027]]
