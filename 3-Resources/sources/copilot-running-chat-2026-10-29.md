@@ -2,7 +2,7 @@
 type: source
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [running]
 source: "raw/running/"
 author: "Microsoft 365 Copilot chat (exported 28.11.2026)"
@@ -31,4 +31,5 @@ Export of a running discussion held in Microsoft 365 Copilot: one exchange (tran
 
 ## Related
 - [[running]]
+- [[running-moc]]
 - [[home-moc]]
