@@ -20,11 +20,16 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 ## Due by 06.12.2026
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
+- 🔼 Read the anchoring plan (06.12.) · [[running-anchoring-plan]]
 
 ## Due by 13.12.2026
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
+- 🔼 Start the stitch log, first run of week 1 (07.12.) · [[running-anchoring-plan]]
+- 🔼 Week 1 design: phrases, cues, physical cue · [[running-anchoring-plan]]
+- 🔼 Week 1 baseline test (5 km or interval set) · [[running-anchoring-plan]]
+- 🔼 First trunk strength session · [[running-anchoring-plan]]
 
 ## Due by 31.12.2026
 - 🔼 Run the OneDrive inventory, manifest into `0-Inbox/` (20.12.) · [[onedrive-sort]]
@@ -37,7 +42,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - OneDrive sort, steps 2–4 (6 to-dos: structure, moves, digitisation) · [[onedrive-sort]]
 - OneDrive paper files (3 to-dos: scan method, batch scanning, pipeline runs) · [[onedrive-sort]]
 - BG3 playthrough: 163 open items · [[bg3-playthrough]]
-- Running anchoring plan (5 to-dos: start and race date, week 1 design, baseline, trunk work, stitch log; deadlines once the start date is set) · [[running-anchoring-plan]]
 - Personal: none open · [[personal]]
 
 ## Related
