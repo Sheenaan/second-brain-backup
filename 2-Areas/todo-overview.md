@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: []
 source: ""
 publish: false
@@ -12,13 +12,12 @@ draft: false
 
 All open to-dos in the vault, in one place, by deadline. Claude refreshes this note whenever a to-do is added or closed. The checkboxes themselves live in the linked notes; tick them there. On the site, the `todo` tag page lists the same notes. (`2-Areas/tasks-overview.md` holds the equivalent live queries for the Obsidian app only.)
 
-Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 29.11.2026.
+Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 
 ## Overdue
 - None.
 
 ## Due by 06.12.2026
-- ⏫ Add Cloudflare build secret `DND_REPO_TOKEN` and check the build log for "D&D vault fetched" · [[second-brain-setup]]
 - 🔼 Create the Cloudflare deploy hook and Actions secret `SECOND_BRAIN_DEPLOY_HOOK` · [[second-brain-setup]]
 - 🔼 Delete any unused Workers & Pages project from the first deploy attempt · [[second-brain-setup]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
