@@ -39,11 +39,11 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 ## 2027 race registrations
 - 🔼 NightRun Zürich, before the price rise (28.02.2027) · [[race-plan-2027]]
 - 🔼 Choose the October race; waiting list if Una Corsa da Re (28.02.2027, assumed) · [[race-plan-2027]]
-- 🔼 Sempacherseelauf (03.04.2027, assumed) · [[race-plan-2027]]
+- 🔼 Sempacherseelauf, before the late fee (25.04.2027) · [[race-plan-2027]]
 - 🔼 3-Länderlauf, entries close 20.05. (19.05.2027) · [[race-plan-2027]]
 - 🔼 Südwestzipfel-Lauf, if chosen (31.05.2027, assumed) · [[race-plan-2027]]
-- 🔼 Rotseelauf (24.07.2027, assumed) · [[race-plan-2027]]
-- 🔼 Greifenseelauf (21.08.2027, assumed) · [[race-plan-2027]]
+- 🔼 Rotseelauf, price rises by quota (20.08.2027) · [[race-plan-2027]]
+- 🔼 Greifenseelauf, official deadline (12.09.2027) · [[race-plan-2027]]
 - 🔽 Check Riehen and ZRH 10K dates, register (31.08.2027, assumed) · [[race-plan-2027]]
 
 ## Later
