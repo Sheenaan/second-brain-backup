@@ -2,7 +2,7 @@
 type: moc
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: []
 publish: false
 ---
@@ -24,5 +24,6 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[second-brain-setup|Second brain setup]] (open to-dos)
 - [[onedrive-sort|OneDrive sort and digitisation]]
 - [[dnd|D&D: TST campaign]]
+- [[work-pkm-handoff|Work PKM handoff]] (brief for the company Claude)
 - Projects: see `1-Projects/`
 - Areas: see `2-Areas/`
