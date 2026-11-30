@@ -13,6 +13,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 
 ## Notes
 - Area: [[running|Running]]
+- [[race-plan-2027|Race plan 2027]]
 
 ### Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]

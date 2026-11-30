@@ -42,7 +42,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - OneDrive sort, steps 2–4 (6 to-dos: structure, moves, digitisation) · [[onedrive-sort]]
 - OneDrive paper files (3 to-dos: scan method, batch scanning, pipeline runs) · [[onedrive-sort]]
 - BG3 playthrough: 163 open items · [[bg3-playthrough]]
-- 🔼 Set the race date · [[running-anchoring-plan]]
 - Personal: none open · [[personal]]
 
 ## Related
