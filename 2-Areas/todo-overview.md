@@ -18,7 +18,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - None.
 
 ## Due by 06.12.2026
-- 🔼 Delete any unused Workers & Pages project from the first deploy attempt · [[second-brain-setup]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
 
@@ -26,8 +25,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
-- 🔽 Remove the old "Email domain" Access policies · [[second-brain-setup]]
-- 🔽 Google consent screen: add test users or publish the app · [[second-brain-setup]]
 
 ## Due by 31.12.2026
 - 🔼 Run the OneDrive inventory, manifest into `0-Inbox/` (20.12.) · [[onedrive-sort]]
