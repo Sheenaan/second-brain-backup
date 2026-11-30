@@ -20,7 +20,6 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔽 Renew `DND_REPO_TOKEN` before it expires — reason: the site build fails (403) when the token lapses 📅 2027-11-15
 
 ## Done
-
 - [x] Clean-up: unused Workers & Pages project, old Access policies, Google test users ✅ 2026-11-30
 - [x] Cloudflare deploy hook saved as Actions secret `SECOND_BRAIN_DEPLOY_HOOK` in TST-goes-DND; test run green ✅ 2026-11-30
 - [x] Cloudflare build secret `DND_REPO_TOKEN` (token needs Contents: Read-only); D&D repo fetched at build time instead of as a submodule ✅ 2026-11-30
