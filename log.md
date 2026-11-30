@@ -39,3 +39,5 @@ updated: 2026-11-29
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
 2026-11-30 12:30 | edit | reading-list: added 30 links (new sections: philosophy, science, history and society, business, music, pasta), each checked: 1 dead (Mint), 1 out of stock, 6 unconfirmed flagged; cooking-moc count updated | [[reading-list]]
 2026-11-30 12:35 | edit | added work PKM handoff brief to output/, linked from home-moc | [[work-pkm-handoff]]
+2026-11-30 14:58 | ingest | lunch photo saved unchanged to raw/attachments/2026-11-30-lunch.jpg | [[2026-11-30-food-log]]
+2026-11-30 14:58 | edit | food log set up: area note, daily-log template, first day 30.11.2026; 5 to-dos (2 done: lunch and pear-roll photos); home-moc and todo-overview updated | [[food-log]]
