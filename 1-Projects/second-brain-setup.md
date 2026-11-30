@@ -2,7 +2,7 @@
 type: project
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 status: active
 due: 2026-12-31
 tags: []
@@ -17,7 +17,7 @@ Finish the setup of the private second-brain site and its D&D integration by 31.
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines are proposals; change them freely.
 
-- [ ] #todo ⏫ Add a fine-grained GitHub token (TST-goes-DND, Contents: Read-only) as Cloudflare build secret `DND_REPO_TOKEN`, then retry the build and check that it handles the private submodule — reason: without it the D&D pages are missing from the site; private-submodule handling is unverified 📅 2026-12-06
+- [ ] #todo ⏫ Add a fine-grained GitHub token (TST-goes-DND, Contents: Read-only) as Cloudflare build secret `DND_REPO_TOKEN`, then retry the build and check the log for "D&D vault fetched" — reason: without it the D&D pages are missing from the site 📅 2026-12-06
 - [ ] #todo 🔼 Create a Cloudflare deploy hook for `main` and save its URL as Actions secret `SECOND_BRAIN_DEPLOY_HOOK` in TST-goes-DND — reason: D&D changes otherwise reach the site only at the next second-brain change 📅 2026-12-06
 - [ ] #todo 🔼 Delete any unused project left under Workers & Pages from the first deploy attempt — reason: it may still serve an unprotected copy of the notes 📅 2026-12-06
 - [ ] #todo 🔽 Remove the four old "Email domain" Access policies if still present — reason: they match nobody and clutter the policy list 📅 2026-12-13

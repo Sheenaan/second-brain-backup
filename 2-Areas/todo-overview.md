@@ -18,7 +18,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 29.11.2026.
 - None.
 
 ## Due by 06.12.2026
-- ⏫ Add Cloudflare build secret `DND_REPO_TOKEN` and check the build with the private submodule · [[second-brain-setup]]
+- ⏫ Add Cloudflare build secret `DND_REPO_TOKEN` and check the build log for "D&D vault fetched" · [[second-brain-setup]]
 - 🔼 Create the Cloudflare deploy hook and Actions secret `SECOND_BRAIN_DEPLOY_HOOK` · [[second-brain-setup]]
 - 🔼 Delete any unused Workers & Pages project from the first deploy attempt · [[second-brain-setup]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
