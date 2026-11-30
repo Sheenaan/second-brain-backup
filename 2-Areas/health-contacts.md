@@ -24,12 +24,6 @@ One entry per provider, as supplied by the owner on 30.11.2026. "Not given" mean
 - Email: not given
 - Link: [work info](https://share.google/mOODw1I1CoSdSkD2g)
 
-## Role not stated
-**Dr. Andreas Krüger** (listed directly after the physiotherapist; role not given)
-- Phone: +41 76 479 03 30 (mobile)
-- Email: a.krueger@b3-praxis.ch (labelled "Home" in the original)
-- Link: not given
-
 ## Massage therapist
 **Arno**, Origin Massage
 - Phone: not given
@@ -42,12 +36,16 @@ One entry per provider, as supplied by the owner on 30.11.2026. "Not given" mean
 - Email: not given
 - Link: [share.google/VflPIUo0VSGM60yHN](https://share.google/VflPIUo0VSGM60yHN)
 
-## Orthopaedist
-**Jürgen Schmitt**, USZ (German only)
+## Orthopaedists
+**Jürgen Schmitt**, USZ (German only). Recommended by Philipp Stumm, a former colleague.
 - Phone: not given
 - Email: not given
-- Link: [Dr. med. Laurent Harder, Schulthess Klinik](https://www.schulthess-klinik.ch/de/spezialist/dr-med-laurent-harder)
-- Open question: the name and hospital (Jürgen Schmitt, USZ) do not match the link (Dr. med. Laurent Harder, Schulthess Klinik). Which one is the orthopaedist?
+- Link: not given
+
+**Dr. Andreas Krüger**. Operated on Caste's knee.
+- Phone: +41 76 479 03 30 (mobile)
+- Email: a.krueger@b3-praxis.ch (labelled "Home" in the original)
+- Link: not given
 
 ## Related
 - [[health]]
