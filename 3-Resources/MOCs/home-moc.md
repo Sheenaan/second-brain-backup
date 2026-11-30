@@ -2,7 +2,7 @@
 type: moc
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: []
 publish: false
 ---
@@ -16,6 +16,7 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[reading-list|Reading list]]
 
 ## Health and sport
+- [[health|Health]]: [[health-contacts|Health contacts]]
 - [[running|Running]]: [[dietary-nitrate|Dietary nitrate]], [[copilot-running-chat-2026-10-29|Copilot running chat]]
 
 ## Active work

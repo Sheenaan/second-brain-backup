@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [running]
 source: "[[copilot-running-chat-2026-10-29]]"
 publish: false
@@ -43,3 +43,4 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [[copilot-running-chat-2026-10-29]]
 - [[home-moc]]
 - [[todo-overview]]
+- [[health]]
