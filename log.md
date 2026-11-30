@@ -45,3 +45,4 @@ updated: 2026-11-29
 2026-11-30 15:40 | edit | anchoring plan: week 1 start set to 07.12.2026, read-the-plan to-do added (06.12.), week 1 to-dos dated, race date left open; todo-overview updated | [[running-anchoring-plan]]
 2026-11-30 22:20 | ingest | race plan 2027 spreadsheet saved to raw/running/ and transcribed; linked from running, anchoring plan and running MOC; race-date to-do closed (target NightRun 13.03.2027, assumed); build timing added as open question | [[race-plan-2027]]
 2026-11-30 22:56 | edit | anchoring plan: owner chose to keep the 8-week build 07.12.2026–31.01.2027; week dates recorded, alternatives in rejected options | [[running-anchoring-plan]]
+2026-11-30 23:05 | edit | health contacts: therapist identified as Simona Orsillo (details from her contact page) | [[health-contacts]]

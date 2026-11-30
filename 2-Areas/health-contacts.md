@@ -30,11 +30,11 @@ One entry per provider, as supplied by the owner on 30.11.2026. "Not given" mean
 - Email: not given
 - Link: [origin-massage.ch/en/therapists/arno](https://origin-massage.ch/en/therapists/arno)
 
-## Therapist
-**Name not given** (the link could not be resolved on 30.11.2026)
-- Phone: not given
-- Email: not given
-- Link: [share.google/VflPIUo0VSGM60yHN](https://share.google/VflPIUo0VSGM60yHN)
+## Psychotherapist
+**Simona Orsillo**, lic. phil., Fachpsychologin für Psychotherapie FSP. Praxis für Psychotherapie, Leonhardshalde 2, 8001 Zürich.
+- Phone: 076 547 16 65
+- Email: simona.orsillo@fsp-hin.ch
+- Link: [psychotherapie-orsillo.ch/kontakt](https://psychotherapie-orsillo.ch/kontakt/) (also [share link](https://share.google/VflPIUo0VSGM60yHN))
 
 ## Orthopaedists
 **Jürgen Schmitt**, USZ (German only). Recommended by Philipp Stumm, a former colleague.
