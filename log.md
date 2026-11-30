@@ -27,3 +27,4 @@ updated: 2026-11-29
 2026-11-29 16:50 | ingest | created concept dietary-nitrate and source note; home-moc gains Health and sport | [[dietary-nitrate]]
 2026-11-29 16:55 | edit | running: Biotta dropped, Copilot retired as running workspace | [[running]]
 2026-11-29 22:30 | edit | created reading-list with 45 web links grouped by topic; linked from home-moc, cooking-moc, bg3-moc and two BG3 build notes | [[reading-list]]
+2026-11-30 07:25 | edit | checked all 45 reading-list links: 1 dead (Trekkinn, official Montura link added), 11 unconfirmed flagged, titles corrected from live pages | [[reading-list]]
