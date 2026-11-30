@@ -38,3 +38,4 @@ updated: 2026-11-29
 2026-11-30 09:55 | edit | Obsidian dropped: README §7 removed, CLAUDE.md updated, Tasks queries in BG3 notes replaced by find instructions; One-time PIN and BG3-query to-dos removed | [[second-brain-setup]]
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
 2026-11-30 12:30 | edit | reading-list: added 30 links (new sections: philosophy, science, history and society, business, music, pasta), each checked: 1 dead (Mint), 1 out of stock, 6 unconfirmed flagged; cooking-moc count updated | [[reading-list]]
+2026-11-30 12:35 | edit | added work PKM handoff brief to output/, linked from home-moc | [[work-pkm-handoff]]
