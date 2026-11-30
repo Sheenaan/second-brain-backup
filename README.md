@@ -43,7 +43,7 @@ Photograph flat, in daylight, cropped to the page, original file (no screenshot)
 ## 6. Private website (Quartz on Cloudflare Workers)
 The same notes as a website, with graph view, backlinks and search, readable in any browser. Login-protected by Cloudflare Access, free up to 50 users.
 
-What is on the site: everything except `raw/`, `templates/`, `.obsidian/`, `CLAUDE.md`, `README.md`, `log.md` and `2-Areas/tasks-overview.md` (an Obsidian query note, no longer used). Exclusions live in `site/build.sh`; deployment settings in `wrangler.jsonc`. The build writes the finished site to `dist/` and deletes its build tools. Images in `raw/attachments/` are therefore not shown on the site.
+What is on the site: everything except `raw/`, `templates/`, `CLAUDE.md`, `README.md`, `log.md` and `4-Archive/tasks-overview.md` (archived Obsidian query note). Exclusions live in `site/build.sh`; deployment settings in `wrangler.jsonc`. The build writes the finished site to `dist/` and deletes its build tools. Images in `raw/attachments/` are therefore not shown on the site.
 
 ### 6.1 Deploy on Cloudflare Workers
 1. Create a free Cloudflare account at dash.cloudflare.com.
