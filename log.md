@@ -37,5 +37,6 @@ updated: 2026-11-29
 2026-11-30 09:30 | edit | setup clean-up to-dos done (Workers project, Access policies, Google test users) | [[second-brain-setup]]
 2026-11-30 09:55 | edit | Obsidian dropped: README §7 removed, CLAUDE.md updated, Tasks queries in BG3 notes replaced by find instructions; One-time PIN and BG3-query to-dos removed | [[second-brain-setup]]
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
-2026-11-30 12:15 | edit | created Health area and health contacts note (6 providers; ortho name/link mismatch flagged); linked from home-moc and running | [[health-contacts]]
-2026-11-30 12:10 | edit | health contacts: orthopaedist confirmed as Jürgen Schmitt (Harder link dropped); Andreas Krüger filed as orthopaedist | [[health-contacts]]
+2026-11-30 12:05 | edit | created Health area and health contacts note (6 providers; ortho name/link mismatch flagged); linked from home-moc and running | [[health-contacts]]
+2026-11-30 12:08 | edit | health contacts: orthopaedist confirmed as Jürgen Schmitt (Harder link dropped); Andreas Krüger filed as orthopaedist | [[health-contacts]]
+2026-11-30 12:30 | edit | reading-list: added 30 links (new sections: philosophy, science, history and society, business, music, pasta), each checked: 1 dead (Mint), 1 out of stock, 6 unconfirmed flagged; cooking-moc count updated | [[reading-list]]
