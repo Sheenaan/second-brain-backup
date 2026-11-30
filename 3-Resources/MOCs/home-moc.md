@@ -17,9 +17,8 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[running-moc|Running]]
 
 ## Health and sport
-- [[running|Running]]: [[dietary-nitrate|Dietary nitrate]], [[copilot-running-chat-2026-10-29|Copilot running chat]]
-- [[food-log|Food log]] (daily eating record)
 - [[running|Running]]: [[running-anchoring-plan|Anchoring plan]], [[dietary-nitrate|Dietary nitrate]]; all notes in [[running-moc|Running MOC]]
+- [[food-log|Food log]] (daily eating record)
 
 ## Active work
 - [[todo-overview|To-do overview]] (all open to-dos by deadline)
