@@ -2,7 +2,7 @@
 type: project
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 status: active
 due:
 tags: [game/bg3]
@@ -16,24 +16,16 @@ Finish Acts 2 and 3 of the current Baldur's Gate 3 run without missing build-cri
 
 ## How to read this tracker
 - Every task carries `#bg3` plus an act tag (`#bg3/act-1`, `#bg3/act-2`, `#bg3/act-3`).
-- Build gear carries the character's tag: `#bg3/gear/sorcerer`, `#bg3/gear/shadowheart`, `#bg3/gear/astarion`, `#bg3/gear/laezel`. Each build note shows its own open items through a Tasks query.
+- Build gear carries the character's tag: `#bg3/gear/sorcerer`, `#bg3/gear/shadowheart`, `#bg3/gear/astarion`, `#bg3/gear/laezel`. To list one character's gear, use the browser's find (Ctrl+F / Cmd+F) for its tag on this page.
 - Priority: ⏫ build-critical or time-limited; 🔼 useful; 🔽 Act 1 leftovers; ⏬ immersion-breaking route (not recommended; listed only so you know it exists).
 - `#bg3/immersion` marks any route that involves killing, robbing or tricking a friendly or neutral NPC, or an exploit. The in-character alternative is given in the same line where one exists.
 - Items: only items that one of the four builds uses, or that the source lists mark as broadly important, are listed. The full item lists are in the source notes.
 
 ## Open build gear (all acts)
-```tasks
-not done
-tags include #bg3/gear
-group by tags
-sort by priority
-```
+Find `bg3/gear` on this page (Ctrl+F / Cmd+F); each character's build note links back here.
 
 ## Immersion-flagged routes
-```tasks
-not done
-tags include #bg3/immersion
-```
+Find `bg3/immersion` on this page (Ctrl+F / Cmd+F).
 
 ## Act 1: leftovers before you leave (low priority)
 Act 1 decisions that gate later content, and Act 1/1.5 build items. Tick or ignore.

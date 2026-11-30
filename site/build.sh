@@ -45,10 +45,10 @@ fi
 rm -rf "$QZ/content"
 mkdir -p "$QZ/content"
 ( cd "$VAULT" && tar \
-    --exclude=./.git --exclude=./.obsidian --exclude=./.site-build --exclude=./.trash \
+    --exclude=./.git --exclude=./.site-build --exclude=./.trash \
     --exclude=./site --exclude=./dist --exclude=./templates --exclude=./2-Areas/dnd-vault \
     --exclude=./CLAUDE.md --exclude=./README.md --exclude=./log.md \
-    --exclude=./raw --exclude=./2-Areas/tasks-overview.md --exclude='.gitkeep' --exclude='.gitignore' --exclude='.node-version' \
+    --exclude=./raw --exclude=./4-Archive/tasks-overview.md --exclude='.gitkeep' --exclude='.gitignore' --exclude='.node-version' \
     -cf - . ) | ( cd "$QZ/content" && tar -xf - )
 
 # D&D vault: copy only campaign and player material meant for reading. Left out: copyrighted rulebooks and

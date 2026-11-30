@@ -10,7 +10,7 @@ draft: false
 ---
 # To-do overview
 
-All open to-dos in the vault, in one place, by deadline. Claude refreshes this note whenever a to-do is added or closed. The checkboxes themselves live in the linked notes; tick them there. On the site, the `todo` tag page lists the same notes. (`2-Areas/tasks-overview.md` holds the equivalent live queries for the Obsidian app only.)
+All open to-dos in the vault, in one place, by deadline. Claude refreshes this note whenever a to-do is added or closed. The checkboxes themselves live in the linked notes; tick them there. On the site, the `todo` tag page lists the same notes.
 
 Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 
@@ -18,8 +18,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - None.
 
 ## Due by 06.12.2026
-- 🔼 Create the Cloudflare deploy hook and Actions secret `SECOND_BRAIN_DEPLOY_HOOK` · [[second-brain-setup]]
-- 🔼 Delete any unused Workers & Pages project from the first deploy attempt · [[second-brain-setup]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
 
@@ -27,14 +25,10 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
-- 🔽 Remove the old "Email domain" Access policies · [[second-brain-setup]]
-- 🔽 Google consent screen: add test users or publish the app · [[second-brain-setup]]
 
 ## Due by 31.12.2026
 - 🔼 Run the OneDrive inventory, manifest into `0-Inbox/` (20.12.) · [[onedrive-sort]]
 - 🔽 Record training goals, target races and baseline (20.12.) · [[running]]
-- 🔽 Find out why One-time PIN emails never arrive · [[second-brain-setup]]
-- 🔽 Decide whether the Obsidian "No due date" query should exclude `#bg3` · [[second-brain-setup]]
 
 ## Later
 - 🔽 Renew `DND_REPO_TOKEN` (15.11.2027) · [[second-brain-setup]]

@@ -2,7 +2,7 @@
 type: concept
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [game/bg3, bg3/build]
 source: "[[gamestegy-shadowheart-chosen-maiden-build]]"
 publish: false
@@ -83,12 +83,8 @@ Contested items and the recommended owner are in [[bg3-moc]]. Shadowheart's Act 
 - Ferg Drogher (Hellrider Longbow) refuses to trade if a Selûne-path Shadowheart is with you: leave her at camp for that visit.
 - Amulet of The Devout: see the flag in [[bg3-playthrough]].
 
-## Open items (Obsidian Tasks)
-```tasks
-not done
-tags include #bg3/gear/shadowheart
-sort by priority
-```
+## Open items
+In [[bg3-playthrough]], tagged `#bg3/gear/shadowheart`: open the tracker and find `bg3/gear/shadowheart` (Ctrl+F / Cmd+F).
 
 ## Related
 - [[bg3-moc]]
