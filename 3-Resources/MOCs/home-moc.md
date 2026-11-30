@@ -18,8 +18,10 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[running|Running]]: [[dietary-nitrate|Dietary nitrate]], [[copilot-running-chat-2026-10-29|Copilot running chat]]
 
 ## Active work
+- [[todo-overview|To-do overview]] (all open to-dos by deadline)
 - [[personal|Personal to-dos]]
 - [[second-brain-setup|Second brain setup]] (open to-dos)
+- [[onedrive-sort|OneDrive sort and digitisation]]
 - [[dnd|D&D: TST campaign]]
 - Projects: see `1-Projects/`
 - Areas: see `2-Areas/`

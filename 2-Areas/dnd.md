@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [dnd]
 publish: false
 draft: false
@@ -12,7 +12,7 @@ draft: false
 Ongoing campaign with no end date. Character: Aelvaren (Wood Elf War Cleric / Arcane Trickster).
 
 ## Where the material lives
-- Campaign archive: GitHub repo `Sheenaan/TST-goes-DND`, included here read-only as `2-Areas/dnd-vault/` (git submodule). Edit it only in that repo, under its own rules.
+- Campaign archive: GitHub repo `Sheenaan/TST-goes-DND`, fetched read-only into `2-Areas/dnd-vault/` at each site build. Edit it only in that repo, under its own rules.
 - Canon wiki: Notion, [TST campaign](https://app.notion.com/p/4267a8fc1e8181448c35de99a3146b00).
 
 ## Character
