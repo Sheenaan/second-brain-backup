@@ -15,8 +15,11 @@ Ongoing training, nutrition, supplements and gear. Based in Zurich.
 ## Current state (as of 29.11.2026)
 - Nitrate supplement of choice: Beet It Sport Nitrate 400 from nutri-direct.ch (see [[dietary-nitrate]]).
 - Purchase status: unknown.
-- Target (from the anchoring chat, 01.11.2026): a 10 km race, plus race-tempo blocks within long runs. Race date and baseline: not yet recorded.
+- Target (from the anchoring chat, 01.11.2026): a 10 km race, plus race-tempo blocks within long runs. Race calendar: [[race-plan-2027]], 10 races from NightRun Zürich (13.03.2027) to THE ZRH 10K (13.11.2027, estimate). Baseline: week 1 test in [[running-anchoring-plan]].
 - Main obstacle: stitch (ETAP) at race tempo, which sometimes makes you want to quit. See [[running-anchoring-plan]].
+
+## Races
+- [[race-plan-2027|Race plan 2027]]: dates, distances, places, start times, registration notes.
 
 ## Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]: Lock-in and Push anchors, stitch prevention and protocol, the urge to quit, 8-week build, race day. Open questions, decisions and its to-dos live there.
@@ -28,7 +31,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Confirm whether the 1-pack or 3-pack of Beet It Nitrate 400 was ordered (or order it) — reason: purchase status unknown since 29.10.2026; 3 packs cut the dose cost from ≈ CHF 3.26 to ≈ CHF 2.62 📅 2026-12-06
 - [ ] #todo 🔼 Re-verify nutri-direct.ch price and stock before ordering — reason: prices date from 29.10.2026, now older than 30 days 📅 2026-12-06
 - [ ] #todo 🔼 Define the nitrate dosing protocol: amount, timing before sessions, loading period — reason: not covered in the original discussion 📅 2026-12-13
-- [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice; goal is now known (10 km), race date and baseline still open (baseline = week 1 test in [[running-anchoring-plan]]) 📅 2026-12-20
+- [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice; goal is now known (10 km), races now in [[race-plan-2027]]; baseline = week 1 test in [[running-anchoring-plan]] 📅 2026-12-20
 
 ## Decisions
 - 29.11.2026: Running is handled only in this vault with Claude; Copilot no longer used. Replaced: Copilot chat with its own decision log.
@@ -45,6 +48,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 ## Related
 - [[running-moc]]
+- [[race-plan-2027]]
 - [[running-anchoring-plan]]
 - [[running-anchoring-log]]
 - [[claude-anchoring-chat-2026-11-01]]
