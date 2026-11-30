@@ -25,9 +25,9 @@ fi
 cp "$VAULT/site/quartz.config.ts" "$QZ/quartz.config.ts"
 cp "$VAULT/site/quartz.layout.ts" "$QZ/quartz.layout.ts"
 
-# D&D vault (git submodule at 2-Areas/dnd-vault, repo Sheenaan/TST-goes-DND).
-# Locally the checked-out submodule is used. On Cloudflare the submodule is usually not checked out,
-# so the latest main is fetched with the read-only token in build secret DND_REPO_TOKEN.
+# D&D vault (repo Sheenaan/TST-goes-DND), placed at 2-Areas/dnd-vault at build time. Not a submodule:
+# Cloudflare's clone step fails on private submodules. The latest main is fetched with the read-only
+# token in build secret DND_REPO_TOKEN; a local clone in 2-Areas/dnd-vault (git-ignored) is used if present.
 DND="$VAULT/2-Areas/dnd-vault"
 if [ ! -f "$DND/CLAUDE.md" ]; then
   if [ -n "${DND_REPO_TOKEN:-}" ]; then
@@ -37,7 +37,7 @@ if [ ! -f "$DND/CLAUDE.md" ]; then
       clone -q --depth 1 --branch main https://github.com/Sheenaan/TST-goes-DND.git "$DND"
     echo "D&D vault fetched: $(git -C "$DND" rev-parse --short HEAD)"
   else
-    echo "WARNING: D&D vault not available (no submodule checkout, no DND_REPO_TOKEN); building without it."
+    echo "WARNING: D&D vault not available (no local copy, no DND_REPO_TOKEN); building without it."
   fi
 fi
 
@@ -46,7 +46,7 @@ rm -rf "$QZ/content"
 mkdir -p "$QZ/content"
 ( cd "$VAULT" && tar \
     --exclude=./.git --exclude=./.obsidian --exclude=./.site-build --exclude=./.trash \
-    --exclude=./site --exclude=./templates --exclude=./2-Areas/dnd-vault \
+    --exclude=./site --exclude=./dist --exclude=./templates --exclude=./2-Areas/dnd-vault \
     --exclude=./CLAUDE.md --exclude=./README.md --exclude=./log.md \
     --exclude=./raw --exclude=./2-Areas/tasks-overview.md --exclude='.gitkeep' --exclude='.gitignore' --exclude='.node-version' \
     -cf - . ) | ( cd "$QZ/content" && tar -xf - )
