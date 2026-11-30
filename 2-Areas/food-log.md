@@ -23,7 +23,7 @@ Daily record of what you eat and drink. Scope for now: tracking only. Nutrition 
 - 3 scoops marmalade, with the biscuits
 - 1 glass orange juice, Migros
 
-Planned change: the orange juice is to be "transformed into a fruit". Read as: replace the juice with one whole fruit from a date not yet set (assumed; fruit and start date unconfirmed).
+Planned change (open): the orange juice is to be "transformed into a fruit", i.e. replaced by a whole fruit. Fruit and start date not yet known; you will say when it happens. Until then the juice stays in the baseline.
 
 ## Daily logs
 - [[2026-11-30-food-log|30.11.2026]]
