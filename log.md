@@ -39,6 +39,7 @@ updated: 2026-11-29
 2026-11-30 10:10 | edit | owner approved: tasks-overview archived to 4-Archive (hidden from site), .obsidian/ deleted | [[todo-overview]]
 2026-11-30 12:05 | edit | created Health area and health contacts note (6 providers; ortho name/link mismatch flagged); linked from home-moc and running | [[health-contacts]]
 2026-11-30 12:08 | edit | health contacts: orthopaedist confirmed as Jürgen Schmitt (Harder link dropped); Andreas Krüger filed as orthopaedist | [[health-contacts]]
+2026-11-30 12:15 | edit | Kharn character draft and Bloodaxe Mercenary Company notes added from owner's message (typos fixed: Strength, x20, x2); linked from D&D hub | [[kharn-character-draft]]
 2026-11-30 12:30 | edit | reading-list: added 30 links (new sections: philosophy, science, history and society, business, music, pasta), each checked: 1 dead (Mint), 1 out of stock, 6 unconfirmed flagged; cooking-moc count updated | [[reading-list]]
 2026-11-30 12:35 | edit | added work PKM handoff brief to output/, linked from home-moc | [[work-pkm-handoff]]
 2026-11-30 15:45 | ingest | anchoring plan for running and its chat saved to raw/running/; plan note with open questions, decisions, 5 to-dos; stitch and session logs; source note; 4 concept notes; running MOC; running, home-moc, todo-overview updated | [[running-anchoring-plan]]
