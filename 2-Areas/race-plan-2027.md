@@ -54,7 +54,26 @@ Weekdays added by Claude; everything else as in the spreadsheet.
 - Riehener Lauftag: [baselrunningday.ch](https://baselrunningday.ch/) (official)
 - THE ZRH 10K: [organiser page](https://my.raceresult.com/418873/info); 2027 forecast: [hdsports.at](https://www.hdsports.at/laufen/the-zrh-10k-zuerich) (secondary)
 
+## To do
+Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines marked (assumed) are Claude's choice where the spreadsheet gives none.
+
+- [ ] #todo 🔼 Register for NightRun Zürich, and decide on the CHF 10 cancellation insurance — reason: CHF 39 rises by CHF 10 from 01.03.2027; no refund without the insurance 📅 2027-02-28
+- [ ] #todo 🔼 Register for GP der Stadt Dübendorf — reason: 2026 edition sold out, enter early; deadline (assumed) 📅 2026-12-31
+- [ ] #todo 🔼 Register for the Sempacherseelauf (Datasport, CHF 50) — reason: entry needed for 01.05.2027; deadline (assumed), 4 weeks before 📅 2027-04-03
+- [ ] #todo 🔼 Register for the 3-Länderlauf (CHF 50) — reason: entries close 20.05.2027, cap 4,000 📅 2027-05-19
+- [ ] #todo 🔼 Register for the Rotseelauf — reason: registration open since 17.09.2026; deadline (assumed), 4 weeks before 21.08.2027 📅 2027-07-24
+- [ ] #todo 🔼 Register for the Greifenseelauf — reason: entry needed for 18.09.2027; deadline (assumed), 4 weeks before 📅 2027-08-21
+- [ ] #todo 🔼 Choose the October race: Südwestzipfel-Lauf or Una Corsa da Re — reason: same weekend (10.10.2027); Una Corsa da Re needs ~4 h drive and a waiting-list place; deadline (assumed) 📅 2027-02-28
+- [ ] #todo 🔼 If Una Corsa da Re: join the 2027 waiting list and check whether the 10 km needs a medical certificate — reason: 2026 sold out; certificate stated only for 21/30/42 km in 2026 📅 2027-02-28
+- [ ] #todo 🔼 If Südwestzipfel-Lauf: register when registration opens — reason: registration opens spring 2027; deadline (assumed) 📅 2027-05-31
+- [ ] #todo 🔽 Check the 2027 dates of Riehener Lauftag and THE ZRH 10K, then register — reason: both dates are estimates; Riehen on 07.11. would be 6 days before the ZRH 10K; deadline (assumed) 📅 2027-08-31
+
+No registration to-do for the Zurich City Triathlon: it is a company event and a fixed commitment.
+
+## Done
+
 ## Related
+- [[todo-overview]]
 - [[running]]
 - [[running-anchoring-plan]]
 - [[running-moc]]

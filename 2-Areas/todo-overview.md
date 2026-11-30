@@ -34,6 +34,17 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 ## Due by 31.12.2026
 - 🔼 Run the OneDrive inventory, manifest into `0-Inbox/` (20.12.) · [[onedrive-sort]]
 - 🔽 Record training goals, target races and baseline (20.12.) · [[running]]
+- 🔼 Register for GP der Stadt Dübendorf (31.12., assumed) · [[race-plan-2027]]
+
+## 2027 race registrations
+- 🔼 NightRun Zürich, before the price rise (28.02.2027) · [[race-plan-2027]]
+- 🔼 Choose the October race; waiting list if Una Corsa da Re (28.02.2027, assumed) · [[race-plan-2027]]
+- 🔼 Sempacherseelauf (03.04.2027, assumed) · [[race-plan-2027]]
+- 🔼 3-Länderlauf, entries close 20.05. (19.05.2027) · [[race-plan-2027]]
+- 🔼 Südwestzipfel-Lauf, if chosen (31.05.2027, assumed) · [[race-plan-2027]]
+- 🔼 Rotseelauf (24.07.2027, assumed) · [[race-plan-2027]]
+- 🔼 Greifenseelauf (21.08.2027, assumed) · [[race-plan-2027]]
+- 🔽 Check Riehen and ZRH 10K dates, register (31.08.2027, assumed) · [[race-plan-2027]]
 
 ## Later
 - 🔽 Renew `DND_REPO_TOKEN` (15.11.2027) · [[second-brain-setup]]
@@ -50,5 +61,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - [[onedrive-sort]]
 - [[running]]
 - [[running-anchoring-plan]]
+- [[race-plan-2027]]
 - [[personal]]
 - [[bg3-playthrough]]
