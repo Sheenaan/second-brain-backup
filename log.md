@@ -49,3 +49,4 @@ updated: 2026-11-29
 2026-11-30 23:05 | edit | health contacts: therapist identified as Simona Orsillo (details from her contact page) | [[health-contacts]]
 2026-11-30 23:05 | edit | race plan 2027: 10 registration to-dos with deadlines (sheet deadlines where given, others marked assumed); todo-overview updated | [[race-plan-2027]]
 2026-11-30 23:20 | edit | race plan 2027: registration links added and deadlines checked online (Sempach 25.04., Rotsee 20.08., Greifensee 12.09. now from organisers); registration check section added | [[race-plan-2027]]
+2026-11-30 23:08 | edit | anchoring plan: target race NightRun Zürich 13.03.2027 confirmed by owner | [[running-anchoring-plan]]
