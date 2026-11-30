@@ -2,7 +2,7 @@
 type: concept
 owner: claude
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [running, supplements, nitrate]
 source: "[[copilot-running-chat-2026-10-29]]"
 publish: false
@@ -30,5 +30,6 @@ Nitrate taken as a standardised shot (typically 400 mg nitrate) for endurance pe
 
 ## Related
 - [[running]]
+- [[running-moc]]
 - [[copilot-running-chat-2026-10-29]]
 - [[home-moc]]

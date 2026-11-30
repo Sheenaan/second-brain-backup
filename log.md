@@ -43,3 +43,4 @@ updated: 2026-11-29
 2026-11-30 14:58 | edit | food log set up: area note, daily-log template, first day 30.11.2026; 5 to-dos (2 done: lunch and pear-roll photos); home-moc and todo-overview updated | [[food-log]]
 2026-11-30 15:20 | edit | 30.11.2026: whole lunch eaten and 4 tangerines confirmed by owner | [[2026-11-30-food-log]]
 2026-11-30 15:24 | edit | baseline breakfast: orange-juice swap marked open until owner reports it | [[food-log]]
+2026-11-30 15:45 | ingest | anchoring plan for running and its chat saved to raw/running/; plan note with open questions, decisions, 5 to-dos; stitch and session logs; source note; 4 concept notes; running MOC; running, home-moc, todo-overview updated | [[running-anchoring-plan]]

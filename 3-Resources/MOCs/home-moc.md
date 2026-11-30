@@ -14,10 +14,12 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[cooking-moc|Cooking]]
 - [[bg3-moc|Baldur's Gate 3]]
 - [[reading-list|Reading list]]
+- [[running-moc|Running]]
 
 ## Health and sport
 - [[running|Running]]: [[dietary-nitrate|Dietary nitrate]], [[copilot-running-chat-2026-10-29|Copilot running chat]]
 - [[food-log|Food log]] (daily eating record)
+- [[running|Running]]: [[running-anchoring-plan|Anchoring plan]], [[dietary-nitrate|Dietary nitrate]]; all notes in [[running-moc|Running MOC]]
 
 ## Active work
 - [[todo-overview|To-do overview]] (all open to-dos by deadline)

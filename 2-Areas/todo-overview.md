@@ -38,6 +38,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - OneDrive paper files (3 to-dos: scan method, batch scanning, pipeline runs) · [[onedrive-sort]]
 - BG3 playthrough: 163 open items · [[bg3-playthrough]]
 - Food log: upload the dietary plan; photos of the Migros fruit yogurt and Denner biscuits (3 to-dos, 🔼) · [[food-log]]
+- Running anchoring plan (5 to-dos: start and race date, week 1 design, baseline, trunk work, stitch log; deadlines once the start date is set) · [[running-anchoring-plan]]
 - Personal: none open · [[personal]]
 
 ## Related
@@ -45,6 +46,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 - [[second-brain-setup]]
 - [[onedrive-sort]]
 - [[running]]
+- [[running-anchoring-plan]]
 - [[personal]]
 - [[bg3-playthrough]]
 - [[food-log]]
