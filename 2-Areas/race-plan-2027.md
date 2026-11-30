@@ -54,7 +54,40 @@ Weekdays added by Claude; everything else as in the spreadsheet.
 - Riehener Lauftag: [baselrunningday.ch](https://baselrunningday.ch/) (official)
 - THE ZRH 10K: [organiser page](https://my.raceresult.com/418873/info); 2027 forecast: [hdsports.at](https://www.hdsports.at/laufen/the-zrh-10k-zuerich) (secondary)
 
+## To do
+Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Links and deadlines checked on the organisers' sites on 30.11.2026 (see "Registration check" below). Deadlines marked (assumed) are Claude's choice where no deadline is published.
+
+- [ ] #todo 🔼 Register for NightRun Zürich ([registration](https://nightrun.ch/anmeldung-2027), open), and decide on the CHF 10 cancellation insurance — reason: CHF 39 + 4 % admin fee; CHF 10 late fee from 01.03.2027; no refund without the insurance 📅 2027-02-28
+- [ ] #todo 🔼 Register for GP der Stadt Dübendorf ([Datasport](https://registration.datasport.com/de/gp-der-stadt-duebendorf-2027), open) — reason: no deadline published, cap "to be announced", 2026 sold out; deadline (assumed) 📅 2026-12-31
+- [ ] #todo 🔼 Register for the Sempacherseelauf ([Datasport](https://onreg.datasport.com/sempacherseelauf-2027), open) — reason: price rises by quota (CHF 45 → 50 → 55 → 65), so earlier is cheaper; CHF 5 late fee from 26.04.2027 📅 2027-04-25
+- [ ] #todo 🔼 Register for the 3-Länderlauf ([organiser](https://3laenderlauf.org/)) — reason: entries close 20.05.2027, cap 4,000 (from your sheet; organiser site not readable from here, date 23.05.2027 confirmed by the canton) 📅 2027-05-19
+- [ ] #todo 🔼 Register for the Rotseelauf ([trackmaxx](https://trackmaxx.ch/registration/?race=RSL27), open) — reason: price rises by quota; the CHF 31 tier is sold out, CHF 38 for the next 300 places, then CHF 45; online until 1 h before the start 📅 2027-08-20
+- [ ] #todo 🔼 Register for the Greifenseelauf ([trackmaxx](https://trackmaxx.ch/registration/?race=GSL27), open) — reason: price rises with the number registered (CHF 54 for the first 500, up to CHF 84); official deadline 12.09.2027, 23:59 📅 2027-09-12
+- [ ] #todo 🔼 Choose the October race: Südwestzipfel-Lauf or Una Corsa da Re — reason: same weekend (10.10.2027); Una Corsa da Re needs ~4 h drive and a waiting-list place; deadline (assumed) 📅 2027-02-28
+- [ ] #todo 🔼 If Una Corsa da Re: leave your email on the [waiting list](https://www.baserunningteam.it/gare/corsa-da-re-10-km) and check whether the 10 km needs a medical certificate — reason: 2027 registration not open, date "in definizione"; certificate stated only for 21/30/42 km in 2026 📅 2027-02-28
+- [ ] #todo 🔼 If Südwestzipfel-Lauf: register when [registration](https://suedwestzipfellauf.de/anmeldung/) opens — reason: opens "im Frühjahr 2027"; deadline (assumed) 📅 2027-05-31
+- [ ] #todo 🔽 Check the 2027 dates of [Riehener Lauftag](https://baselrunningday.ch/anmeldung-2/) and [THE ZRH 10K](https://my.raceresult.com/418873/), then register — reason: neither 2027 date is published; Riehen on 07.11. would be 6 days before the ZRH 10K; in 2026 Riehen's online entry closed 2 days before the race; deadline (assumed) 📅 2027-08-31
+
+No registration to-do for the Zurich City Triathlon: it is a company event and a fixed commitment.
+
+## Registration check (30.11.2026)
+Checked on the organisers' sites. Where it differs from your sheet, the sheet above is left as it is and the difference is noted here.
+
+- NightRun Zürich: open. CHF 39 for the 10 km, plus 4 % admin fee; CHF 10 late fee from 01.03.2027; no closing date, "solange Startplätze frei sind". Start 19:50. The age cutoff differs between pages (born 2012 or 2011 and older).
+- GP der Stadt Dübendorf: open. 10 km from CHF 35 (Datasport); no deadline or price steps published; maximum field "to be announced". Start 14:00.
+- Sempacherseelauf: open. 10 km CHF 45 for the first places, then CHF 50, CHF 55 (100 places each), CHF 65 up to the limit, plus Datasport fee CHF 3–6. Your sheet says CHF 50. Online entry until 30 min before the start; name on bib only if entered by 25.04.2027; CHF 5 late fee from 26.04.2027. Start 18:22.
+- 3-Länderlauf: date 23.05.2027 confirmed on the Kanton Basel-Stadt events page. The organiser's site could not be read, so the closing date (20.05.) and cap (4,000) from your sheet are unchecked.
+- Rotseelauf: open. Adults: first 100 places (CHF 31) sold out; next 300 CHF 38; then CHF 45. Online until 1 hour before the category start; withdrawal until 11.08.2027. 10 km start 10:00 / 10:02 (your sheet has no start time).
+- Greifenseelauf: open. Official deadline 12.09.2027, 23:59 (groups 09.09.2027); bib by post only if entered before 06.09.2027. 10 km price by number registered: CHF 54 (first 500), 60, 67, 74, 84 (open end). Start time not found.
+- Südwestzipfel-Lauf: date 10.10.2027 confirmed; registration opens spring 2027.
+- Una Corsa da Re: 2026 edition over; 2027 date "in definizione"; waiting list by email.
+- Riehener Lauftag: 2027 date not published; the site still shows 2026 (01.11.2026, online entry closed 30.10.2026, 12:00).
+- THE ZRH 10K: the organiser page could not be read; 2027 date unchecked.
+
+## Done
+
 ## Related
+- [[todo-overview]]
 - [[running]]
 - [[running-anchoring-plan]]
 - [[running-moc]]
