@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [food-log, nutrition]
 source: ""
 publish: false
@@ -26,6 +26,7 @@ Daily record of what you eat and drink. Scope for now: tracking only. Nutrition 
 Planned change (open): the orange juice is to be "transformed into a fruit", i.e. replaced by a whole fruit. Fruit and start date not yet known; you will say when it happens. Until then the juice stays in the baseline.
 
 ## Daily logs
+- [[2026-12-01-food-log|01.12.2026]]
 - [[2026-11-30-food-log|30.11.2026]]
 
 ## To do
@@ -35,14 +36,15 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Send a photo of the Migros fruit yogurt — reason: identify the exact product for the log (assumed)
 - [ ] #todo 🔼 Send a photo of the Denner biscuits — reason: identify the exact product for the log (assumed)
 
+## Decisions
+- 30.11.2026: Food log as its own Area note with one note per day in `2-Areas/food-log-days/`; daily notes are `owner: claude` so Claude can add photos and corrections. Scope: tracking only, analysis later. Replaced: none.
+
 ## Done
 - [x] #todo 🔼 Send a photo of the pear rolls — reason: identify the exact product for the log (assumed) ✅ 2026-11-30
 - [x] #todo 🔼 Send a photo of lunch on 30.11.2026 — reason: record what lunch was (assumed) ✅ 2026-11-30
 
-## Decisions
-- 30.11.2026: Food log as its own Area note with one note per day in `2-Areas/food-log-days/`; daily notes are `owner: claude` so Claude can add photos and corrections. Scope: tracking only, analysis later. Replaced: none.
-
 ## Related
+- [[2026-12-01-food-log]]
 - [[2026-11-30-food-log]]
 - [[running]]
 - [[home-moc]]

@@ -62,3 +62,4 @@ updated: 2026-11-29
 2026-12-01 10:20 | edit | Garmin sync switched from Intervals.icu to the Garmin Connect Personal API (scripts/garmin_sync.py, workflow garmin-sync.yml, raw/running/garmin); running to-dos, Run log intro and todo-overview updated | [[running]]
 2026-12-01 11:35 | edit | Garmin sync: backfill-safe (1 s pause per download, partial runs still committed, 3-hour limit) | [[running]]
 2026-12-01 11:25 | edit | running: open question on how synced Garmin runs are processed (owner will discuss later) | [[running]]
+2026-12-01 12:10 | ingest | 2 lunch photos saved unchanged to raw/attachments/ (2026-12-01-lunch-sandwich-*); food log 01.12.2026 created (baseline breakfast, roll, Poulet Tartare sandwich with label values, apple planned); food-log sections reordered to the new layout | [[2026-12-01-food-log]]
