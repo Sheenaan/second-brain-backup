@@ -103,3 +103,4 @@ updated: 2026-11-29
 2026-12-01 21:30 | query | Six trend analyses over all runs (scripts in PR #36); results note | [[running-trends]]
 2026-12-01 21:30 | edit | run-analyses, running hub, MOC, heat and uphill notes updated with trend results | [[run-analyses]]
 2026-12-01 21:10 | edit | VO2max field confirmed by owner; carbon-shoe check added as to-do and open question | [[running-trends]]
+2026-12-01 21:12 | edit | Shoes for past races recorded (carbon only 11.10.2026); shoe to-do for future races | [[running-trends]]

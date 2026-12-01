@@ -195,12 +195,15 @@ Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 29.06.2026 LT2 SCALA (+5.2 bpm), 16
 
 ## To do
 - [ ] #todo 🔼 Rerun the heat model with solar radiation once the sync has back-filled it — reason: sun is the open question from 01.12.2026 📅 2026-12-04
-- [ ] #todo 🔼 Record the shoes for every race (carbon or not) and split the VO2max gap by shoe — reason: owner wants to check whether carbon shoes change the gap (01.12.2026) 📅 2026-12-15
+- [ ] #todo 🔽 Note the shoes (carbon or not) in the Garmin activity notes of every race, then split the VO2max gap by shoe once there are 3 carbon races — reason: check whether carbon shoes change the gap (owner, 01.12.2026)
 
 ## Open questions
 - Does sun add to the heat cost beyond air temperature and dew point? Waiting for the solar radiation back-fill.
-- Do carbon shoes shrink the gap between race result and watch VO2max? The smallest gap (−8.0) was the Südwestzipfel-Lauf of 11.10.2026, your carbon-shoe race; one race is not enough. Shoes per race are not in the data yet.
+- Do carbon shoes shrink the gap between race result and watch VO2max? Only the Südwestzipfel-Lauf of 11.10.2026 was run in carbon shoes (owner, 01.12.2026): gap −8.0 against a median of −10.0 for the six races without them. One race, and also your coolest and best-prepared one, so the 2 points cannot yet be put down to the shoes.
 - Is the LT HR of 182 (11.2026) real, or a watch estimate to discount? A lab or field test would settle it.
+
+## Done
+- [x] #todo 🔼 Record the shoes for every race so far — reason: carbon-shoe check ✅ 2026-12-01
 
 ## Sources
 - `raw/running/garmin/` (runs, original FIT files, Open-Meteo weather, wellness), analysed on 01.12.2026 with `scripts/trends.py`.
