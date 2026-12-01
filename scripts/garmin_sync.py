@@ -12,6 +12,10 @@ RECLIMB=1 (optional: instead of fetching new runs, recompute climbs and hill rep
 detection version, from the kept original files; writes raw/running/garmin/<date>-<id>-climbs-v<N>.json and
 0-Inbox/garmin-climbs-<today>.md).
 Every downloaded original file is kept in raw/running/garmin/fit/<date>-<id>.zip.
+Each run also gets raw/running/garmin/weather/<date>-<id>.json (Open-Meteo at its start and end; scripts/weather.py),
+and readiness data goes to raw/running/garmin/wellness/ (scripts/wellness.py); both fill any gaps, so the first
+run after they were added backfills the whole history. Races get an autopsy in the inbox note
+(scripts/run_analysis.py).
 Packages: garmin-connect-personal-api-python, garmin-fit-sdk (Garmin's official clients).
 """
 import datetime as dt
@@ -24,11 +28,15 @@ import time
 import zipfile
 
 import climbs as climbmod
+import weather as weathermod
+import wellness as wellnessmod
 
 VAULT = pathlib.Path(__file__).resolve().parent.parent
 RAW = VAULT / "raw" / "running" / "garmin"
 FIT = RAW / "fit"   # Garmin's original activity files, kept as downloaded (ZIP), one per run
 INBOX = VAULT / "0-Inbox"
+WEATHER = RAW / "weather"     # Open-Meteo at start and end of each run (watch fallback), one file per run
+WELLNESS = RAW / "wellness"   # sleep, HRV, Body Battery, stress, daily summaries, one file per date range
 DETAIL_LIMIT = 10  # batches up to this size get a lap table per run; larger batches (backfill) get one summary table
 PAGE = 100
 
@@ -77,7 +85,7 @@ def get_fit(client, date, activity_id):
     return data
 
 
-def decode_fit(zip_bytes):
+def fit_messages(zip_bytes):
     from garmin_fit_sdk import Decoder, Stream
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
         name = next(n for n in z.namelist() if n.lower().endswith(".fit"))
@@ -85,6 +93,11 @@ def decode_fit(zip_bytes):
     messages, errors = Decoder(Stream.from_byte_array(bytearray(data))).read()
     if errors:
         print(f"FIT decode warnings: {errors}", file=sys.stderr)
+    return messages
+
+
+def decode_fit(zip_bytes):
+    messages = fit_messages(zip_bytes)
     sessions = messages.get("session_mesgs") or [{}]
     return dict({"session": slim(sessions[0]), "laps": [slim(l) for l in messages.get("lap_mesgs") or []]},
                 **hills(messages))
@@ -102,7 +115,9 @@ def hills(messages):
         if prev and t and lthr and (r.get("heart_rate") or 0) >= lthr and 0 < t - prev <= 10:
             above += t - prev
         prev = t or prev
-    reps = climbmod.snap_reps_to_laps(a["reps"], messages.get("lap_mesgs") or [])
+    laps = messages.get("lap_mesgs") or []
+    reps = climbmod.snap_reps_to_laps(a["reps"], laps)
+    climbmod.gate_flags(a["climbs"], laps)
     return {"climbs_version": a["version"], "lthr": lthr, "time_above_lthr_s": round(above),
             "climbs": a["climbs"], "reps": reps}
 
@@ -174,7 +189,8 @@ CLIMB_NOTE = ("Climbs: ≥ 10 m gain at ≥ 3 % (short dips allowed); hill reps:
               "GAP = grade-adjusted pace (Minetti 2002). Flags: faded = GAP > 15 % slower in the last third; "
               "slowed after = 500 m after > 15 % slower than 500 m before; faded later = 2 km after > 8 % slower "
               "than 1 km before (descents as flat); stopped/walked = below 1.5 m/s for 10 s; over LT = HR reached "
-              "the lactate threshold HR stored by the watch. Climbs in the first km are warm-up.")
+              "the lactate threshold HR stored by the watch. Climbs in the first km are warm-up. Flags explained by a "
+              "planned change of effort in the workout (e.g. a recovery lap) are cleared.")
 
 
 def is_run(a):
@@ -264,12 +280,30 @@ def write_note(new, today):
             sj = r["subjective"]
             lines += ["", "Garmin RPE and notes: " + (" · ".join(f"{lbl} {sj[k]}" for k, lbl in SUBJECTIVE if k in sj)
                                                      if sj else "none recorded")]
+            wf = WEATHER / f.name
+            if wf.exists():
+                import run_analysis
+                lines += ["", "Weather: " + run_analysis.weather_line({"weather": json.loads(wf.read_text()),
+                                                                       "run": r})]
             lines += ["", "Climbs:", ""] + (climb_rows(fit["climbs"]) if fit["climbs"] else ["None."])
             if fit.get("reps"):
                 lines += ["", f"Hill reps: {rep_set(fit['reps'])}", ""] + rep_rows(fit["reps"])
             lines.append("")
+    races = [(f, r) for f, r in new if is_race_run(r)]
+    for f, r in races:
+        try:
+            import run_analysis
+            body = run_analysis.autopsy(f.stem).replace("# Autopsy", "## Autopsy", 1)
+            lines += ["", body.replace("\n## ", "\n### ").replace("\n### Autopsy", "\n## Autopsy")]
+        except Exception as exc:
+            lines += ["", f"Autopsy for {f.stem} failed: {exc}"]
     note.write_text("\n".join(lines).rstrip() + "\n")
     return note
+
+
+def is_race_run(r):
+    import run_analysis
+    return run_analysis.is_race(r)
 
 
 def main(client=None):
@@ -286,10 +320,37 @@ def main(client=None):
     try:
         fetch_new(client, oldest, today, new)
     finally:  # a long backfill that stops part-way still gets its inbox note; a rerun resumes after the saved runs
+        extras(client, today)
         if new:
             print(f"{len(new)} new run(s); wrote {write_note(new, today).relative_to(VAULT)}")
         else:
             print(f"No new runs since {oldest}.")
+
+
+def extras(client, today):
+    """Weather for every run without it, and readiness data up to yesterday. Failures never stop the sync."""
+    try:
+        WEATHER.mkdir(parents=True, exist_ok=True)
+        n = 0
+        for f in sorted(RAW.glob("*.json")):
+            out = WEATHER / f.name
+            if "-climbs" in f.stem or out.exists() or not (FIT / f"{f.stem}.zip").exists():
+                continue
+            w = weathermod.weather(fit_messages((FIT / f"{f.stem}.zip").read_bytes()).get("record_mesgs") or [])
+            out.write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+            n += 1
+            time.sleep(0.2)
+        print(f"Weather added to {n} run(s).")
+    except Exception as exc:
+        print(f"Weather skipped: {exc}", file=sys.stderr)
+    try:
+        dates = sorted(f.stem[:10] for f in RAW.glob("*.json") if "-climbs" not in f.stem)
+        if dates:
+            earliest = dt.date.fromisoformat(dates[0]) - dt.timedelta(days=1)
+            written = wellnessmod.fill(client, WELLNESS, earliest, today)
+            print(f"Readiness data: {len(written)} new file(s).")
+    except Exception as exc:
+        print(f"Readiness data skipped: {exc}", file=sys.stderr)
 
 
 def reclimb(client, today):

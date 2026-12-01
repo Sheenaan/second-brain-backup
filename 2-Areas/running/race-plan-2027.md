@@ -87,6 +87,9 @@ Checked on the organisers' sites. Where it differs from your sheet, the sheet ab
 ## Done
 
 ## Related
+- [[climb-pacing-rules]]
+- [[rotseelauf-2027-pacing-plan]]
+- [[suedwestzipfel-lauf-2027-pacing-plan]]
 - [[todo-overview]]
 - [[running]]
 - [[running-anchoring-plan]]

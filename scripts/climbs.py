@@ -13,7 +13,8 @@ Blow-up flags per climb: faded = GAP in the last third > 15 % slower than in the
 in the 500 m after > 15 % slower than in the 500 m before (descents counted as flat in both); faded later = pace
 over the 2 km after > 8 % slower than over the 1 km before (descents as flat); stopped = below 1.5 m/s for 10 s
 in the climb or the 500 m after; over threshold = HR reached the lactate threshold HR the watch stored in the
-file. Climbs starting in the first km are warm-up and get no flags.
+file. Climbs starting in the first km are warm-up and get no flags. Flags that a planned change of effort in the
+workout explains (e.g. a recovery lap after the climb) are cleared with the laps: see gate_flags.
 """
 
 VERSION = 3          # bump when detection or flags change; raw files record it
@@ -217,6 +218,41 @@ def snap_reps_to_laps(reps, laps):
                           "gap_s_per_km": round(el / (d * cost(g) / cost(0) / 1000))})
                 break
     return reps
+
+
+def gate_flags(climbs, laps):
+    """Clear blow-up flags that a planned change of effort explains. Laps carry the workout's intensity (warm-up,
+    active, recovery, rest, cool-down); a slowdown into a planned recovery is not a blow-up. Each flag stands only if
+    its whole comparison window lies in laps of one intensity that is not rest or recovery (faded: the climb lies in
+    one lap). Sets "lap_context" to "steady" when the 1 km before to 2 km after lie in one intensity, else "changes"."""
+    bounds, x = [], 0.0
+    for lap in laps:
+        d = lap.get("total_distance") or 0
+        bounds.append((x, x + d, lap.get("intensity") or "active"))
+        x += d
+    if not bounds:
+        return climbs
+
+    def lapset(a, b):
+        return [i for lo, hi, i in bounds if hi > a and lo < b]
+
+    def steady(a, b):
+        s = set(lapset(a, b))
+        return len(s) == 1 and not s & {"rest", "recovery"}
+
+    for c in climbs:
+        s = c["start_km"] * 1000
+        e = s + c["length_m"]
+        c["lap_context"] = "steady" if steady(s - LATER_BEFORE, e + LATER_AFTER) else "changes"
+        if c.get("faded_in_climb") and len(lapset(s, e)) != 1:
+            c["faded_in_climb"] = False
+        if c.get("slowed_after") and not steady(s - AFTER, e + AFTER):
+            c["slowed_after"] = False
+        if c.get("faded_later") and not steady(s - LATER_BEFORE, e + LATER_AFTER):
+            c["faded_later"] = False
+        if c.get("stopped_or_walked") and not steady(s, e + AFTER):
+            c["stopped_or_walked"] = False
+    return climbs
 
 
 def find_climbs(records, lthr=None):
