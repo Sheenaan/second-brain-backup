@@ -16,7 +16,7 @@ Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.
 1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 1 bpm. Cold costs too: about 3 bpm at 5 °C. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]).
 2. Durability: your long runs drift a median of about 5 bpm from the first to the last third, unchanged from 2024 to 2026; 10 of 17 drift more than 5 bpm. Neither climbing nor warm weather changes that much.
 3. Running dynamics: no fatigue signature. At equal speed, ground contact time does not rise late in races or long runs, nor after hard climbs (about +1 ms). Your original view that dynamics would add little holds; they are not an early warning for you.
-4. VO2max and LT HR: the watch's VO2max overstates your race fitness by 8 to 11.5 points every time (your 10K results convert to VDOT 36–43 against watch values of 47–51). With the usual gap, today's 48.7 means about 50:51 for a flat, cool 10K. The LT HR jump to 182 in November came while VO2max fell, so treat it with care ([[heart-rate-race-pacing]]).
+4. VO2max and LT HR: the watch's VO2max overstates your race fitness by 8 to 11.5 points every time (your 10K results convert to VDOT 36–43 against watch values of 47–51; the VO2max field was checked against Garmin Connect by you on 01.12.2026). With the usual gap, today's 48.7 means about 50:51 for a flat, cool 10K. The LT HR jump to 182 in November came while VO2max fell, so treat it with care ([[heart-rate-race-pacing]]).
 5. Climb effort: hard climbs you add yourself are rare: 23 of 82 climbs outside work steps and recoveries, about 2 a month and 5 minutes. The exception was the Val Gardena trip (08.2026: 31 minutes). So the uphill cap of [[uphill-effort-in-training]] matters mostly on mountain trips.
 6. Readiness: sleep, HRV, resting HR and Body Battery do not separate your best from your worst quality sessions. The better sessions came after somewhat more training (acute:chronic load 1.00 against 0.82): being in rhythm helps, and a low readiness number alone is no reason to skip a session. Small groups (11 sessions each).
 
@@ -195,9 +195,11 @@ Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 29.06.2026 LT2 SCALA (+5.2 bpm), 16
 
 ## To do
 - [ ] #todo 🔼 Rerun the heat model with solar radiation once the sync has back-filled it — reason: sun is the open question from 01.12.2026 📅 2026-12-04
+- [ ] #todo 🔼 Record the shoes for every race (carbon or not) and split the VO2max gap by shoe — reason: owner wants to check whether carbon shoes change the gap (01.12.2026) 📅 2026-12-15
 
 ## Open questions
 - Does sun add to the heat cost beyond air temperature and dew point? Waiting for the solar radiation back-fill.
+- Do carbon shoes shrink the gap between race result and watch VO2max? The smallest gap (−8.0) was the Südwestzipfel-Lauf of 11.10.2026, your carbon-shoe race; one race is not enough. Shoes per race are not in the data yet.
 - Is the LT HR of 182 (11.2026) real, or a watch estimate to discount? A lab or field test would settle it.
 
 ## Sources
