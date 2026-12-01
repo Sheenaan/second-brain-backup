@@ -116,7 +116,7 @@ Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says
 5. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
 ## Routine 5: Verify
-Trigger: the owner says "verify" on an analysis note or a structural change, or automatically when (proposed 01.12.2026, pending the owner):
+Trigger: the owner says "verify" on an analysis note or a structural change, or automatically when (owner, 01.12.2026):
 - an analysis note in `2-Areas/running/analysis/` is created or redone;
 - the weekly recap rewrites a conclusion in `running-trends.md` (Routine 4, step 4);
 - a rule in `climb-pacing-rules.md` changes.

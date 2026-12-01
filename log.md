@@ -118,4 +118,4 @@ updated: 2026-11-29
 2026-12-01 23:05 | lint | blowup-study: Verification section from blind Sonnet and Opus checks | [[blowup-study]]
 2026-12-01 23:50 | edit | Blow-up study and pacing-rules wording corrected after verification (Lenzburg time above LT, Rotseelauf climbs, temperature range, Body Battery); rules unchanged | [[blowup-study]]
 2026-12-01 23:50 | edit | CLAUDE.md: verify model choice confirmed by owner | [[CLAUDE]]
-2026-12-01 23:55 | edit | CLAUDE.md: verify runs automatically on changed conclusions (pending owner) | [[CLAUDE]]
+2026-12-01 23:55 | edit | CLAUDE.md: verify runs automatically on changed conclusions (owner chose) | [[CLAUDE]]
