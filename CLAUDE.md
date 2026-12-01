@@ -26,7 +26,7 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
 - `2-Areas/dnd-vault/`: the D&D campaign repo `Sheenaan/TST-goes-DND`, fetched into this path by `site/build.sh` at each site build (not stored in this repo, not a submodule: Cloudflare cannot clone private submodules). Read it from that repo. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd.md`.
-- `scripts/` and `.github/workflows/`: automation. `intervals-sync.yml` runs `scripts/intervals_sync.py` daily (04:15 Zurich): it pulls new runs from Intervals.icu (Garmin data incl. running dynamics) into `raw/running/intervals/` (one JSON per run) and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. Not on the site. Change only on the owner's instruction.
+- `scripts/` and `.github/workflows/`: automation. `garmin-sync.yml` runs `scripts/garmin_sync.py` daily (04:15 Zurich): it pulls new runs from the Garmin Connect Personal API (official key, secret `GARMIN_PERSONAL_API_KEY`), decodes each FIT file incl. running dynamics, and writes `raw/running/garmin/` (one JSON per run: session and laps) and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. Not on the site. Change only on the owner's instruction.
 - `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works

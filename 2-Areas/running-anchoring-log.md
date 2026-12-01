@@ -34,7 +34,7 @@ No entries yet.
 - Week 7 retest: compare RPE at the same pace, not only the finishing time.
 
 ## Run log
-Filled at ingest from the daily Intervals.icu sync (Garmin). Full data per run in raw/running/intervals/. GCT = ground contact time, VO = vertical oscillation, VR = vertical ratio; units as Intervals.icu reports them.
+Filled at ingest from the daily Garmin sync. Full session and lap data per run in raw/running/garmin/. GCT = ground contact time (ms), VO = vertical oscillation (mm), VR = vertical ratio (%), step length in mm, cadence in steps/min.
 
 | Date | Type | km | Pace /km | HR | Cadence | GCT | GCT balance | VO | VR | Step length |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

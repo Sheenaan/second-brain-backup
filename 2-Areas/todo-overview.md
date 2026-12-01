@@ -18,7 +18,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 - None.
 
 ## Due by 06.12.2026
-- ⏫ Set up Intervals.icu and save the API key as repo secret · [[running]]
+- ⏫ Create the Garmin Personal API key, save it as repo secret · [[running]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
 - 🔼 Read the anchoring plan (06.12.) · [[running-anchoring-plan]]
@@ -26,7 +26,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 ## Due by 13.12.2026
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
-- 🔼 Import Garmin history into Intervals.icu, run a backfill sync · [[running]]
+- 🔼 Backfill Garmin history with a manual sync run · [[running]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
 - 🔼 Start the stitch log, first run of week 1 (07.12.) · [[running-anchoring-plan]]
 - 🔼 Week 1 design: phrases, cues, physical cue · [[running-anchoring-plan]]
@@ -49,6 +49,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 - 🔽 Check Riehen and ZRH 10K dates, register (31.08.2027, assumed) · [[race-plan-2027]]
 
 ## Later
+- 🔽 Renew the Garmin Personal API key (24.11.2027, assumed) · [[running]]
 - 🔽 Renew `DND_REPO_TOKEN` (15.11.2027) · [[second-brain-setup]]
 
 ## No deadline yet
