@@ -88,3 +88,4 @@ updated: 2026-11-29
 2026-12-01 19:40 | edit | Autopsies for all seven 10K races (08.2025–10.2026) with Open-Meteo weather; weather retry fix | [[running-moc]]
 2026-12-01 19:56 | ingest | dinner photo saved unchanged to raw/attachments/2026-12-01-dinner-nuggets.jpg; 01.12.2026 dinner logged (Sammeli, 7 Optigal nuggets with BBQ sauce, half red lettuce) | [[2026-12-01-food-log]]
 2026-12-01 19:56 | edit | 01.12.2026 afternoon apple confirmed (owner) | [[2026-12-01-food-log]]
+2026-12-01 19:58 | edit | food log: one thread per day decided | [[food-log]]
