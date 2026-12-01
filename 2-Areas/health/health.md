@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: []
 source: ""
 publish: false
@@ -22,5 +22,6 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 ## Related
 - [[health-contacts]]
+- [[food-log]]
 - [[running]]
 - [[home-moc]]
