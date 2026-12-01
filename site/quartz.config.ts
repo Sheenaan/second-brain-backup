@@ -1,5 +1,7 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { StatusCounter } from "./quartz/plugins/transformers/statusCounter"
+import { TitleFromHeading } from "./quartz/plugins/transformers/titleFromHeading"
 
 /**
  * Quartz 4 configuration for the private second-brain site.
@@ -22,8 +24,10 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
+        // Lato for headings and body (owner's request, 01.12.2026). Lato has no 600 weight, so the
+        // weights are set explicitly; Quartz's default request (400 and 600) would fail for Lato.
+        header: { name: "Lato", weights: [400, 700] },
+        body: { name: "Lato", weights: [400, 700], includeItalic: true },
         code: "IBM Plex Mono",
       },
       colors: {
@@ -55,6 +59,8 @@ const config: QuartzConfig = {
   plugins: {
     transformers: [
       Plugin.FrontMatter(),
+      // First "# Heading" becomes the page title (no duplicate title on the page).
+      TitleFromHeading(),
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "filesystem"],
       }),
@@ -71,6 +77,8 @@ const config: QuartzConfig = {
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
+      // Must run after GitHubFlavoredMarkdown (heading ids) and ObsidianFlavoredMarkdown (checkboxes).
+      StatusCounter(),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [
