@@ -70,7 +70,13 @@ def load(ref):
             "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf else None}
 
 
+# Races the watch did not flag and whose name has no race word (owner's word, dated): activity ids.
+RACE_IDS = {18950296617}  # 27.04.2025 "Aarau Running", 10.13 km (owner, 01.12.2026)
+
+
 def is_race(run):
+    if run.get("activity_id") in RACE_IDS:
+        return True
     et = ((run.get("garmin_summary") or {}).get("eventType") or {}).get("typeKey")
     name = (run.get("name") or "").lower()
     return et == "race" or (any(w in name for w in RACE_WORDS) and "pre-" not in name)
@@ -178,6 +184,8 @@ def metrics(r):
     k1, k2 = idx(pts, 1000), idx(pts, 2000)
     half = n // 2
     first, rest = gap(0, k1), gap(k1, n - 1)
+    k5 = idx(pts, 5000)
+    early_rest = gap(k1, k5) if pts[-1][0] > 5500 else None  # km 2-5: a comparison that excludes the slow second half
     g1, g2 = gap(0, half), gap(half, n - 1)
     early = hr_avg(pts, 0, k2)
     above, crossed, back = 0.0, None, None
@@ -197,6 +205,7 @@ def metrics(r):
     return {
         "km": pts[-1][0] / 1000, "time_s": pts[-1][2] - pts[0][2],
         "km1_vs_rest": first / rest - 1 if first and rest else None,
+        "km1_vs_km2_5": first / early_rest - 1 if first and early_rest else None,
         "half_split": g2 / g1 - 1 if g1 and g2 else None,
         "early_hr": early, "early_hr_lt": early / lthr if early and lthr else None,
         "above_lt_s": above, "crossed_lt_km": crossed / 1000 if crossed else None,
@@ -384,13 +393,13 @@ def study():
             m = metrics(r)
             if m:
                 races.append((r, m))
-    out = ["## Races", "", "| Date | Race | Time | Gain m | Weather | Km 1 vs rest | 2nd half | HR km 0–2 % LT | "
-           "At/above LT | First climb peak % LT |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out = ["## Races", "", "| Date | Race | Time | Gain m | Weather | Km 1 vs rest | Km 1 vs km 2–5 | 2nd half | HR km 0–2 % LT | "
+           "At/above LT | First climb peak % LT |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r, m in races:
         fc = next((c for c in r["climbs"] if not c["warmup"]), None) or (r["climbs"][0] if r["climbs"] else None)
         out.append(f"| {ddmm(r['run']['date'])} | {r['run']['name']} | {hms(m['time_s'])} | "
                    f"{r['run']['garmin_summary'].get('elevationGain') or 0:.0f} | {weather_line(r)} | "
-                   f"{pct(m['km1_vs_rest'])} | {pct(m['half_split'])} | {pct(m['early_hr_lt'], False)} | "
+                   f"{pct(m['km1_vs_rest'])} | {pct(m['km1_vs_km2_5'])} | {pct(m['half_split'])} | {pct(m['early_hr_lt'], False)} | "
                    f"{hms(m['above_lt_s'])} | {pct(fc['hr_max'] / r['lthr'], False) if fc and fc['hr_max'] and r['lthr'] else ''} |")
     blown = [(d, l, c) for d, l, c in steady if cm.blown(c)]
     out += ["", f"## Steady climbs ({len(steady)}; {len(blown)} with a blow-up flag)", ""]
