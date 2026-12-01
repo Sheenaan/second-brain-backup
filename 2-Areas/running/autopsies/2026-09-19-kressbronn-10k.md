@@ -12,6 +12,8 @@ draft: false
 
 9.97 km in 49:20 · elevation gain 55 m · LT HR 175 · weather 18.9 °C → 19.8 °C, feels like 19.4 → 20.2 °C, humidity 67.2 → 60.9 %, dew point 12.6 °C, wind 4.9 km/h (Open-Meteo archive)
 
+Readiness: sleep 7.9 h (score 80) · HRV 50 ms (normal 38–53, balanced) · resting HR 51 · Body Battery at the start 88 · training load of the 7 days before 366.
+
 ## Verdict
 
 - Start: km 1 was 7 % faster than the rest of the run (grade-adjusted).
@@ -50,7 +52,6 @@ draft: false
 | 9 | 5:01 | 4:51 | -3 | 176 | 100 % |
 
 GAP = grade-adjusted pace (Minetti 2002; descents counted as flat in the verdict, credited in the table). LT HR = the lactate threshold HR your watch stored in this file.
-
 
 ## Sources
 - raw/running/garmin/2026-09-19-24418206697.json and its original FIT file, analysed with `scripts/run_analysis.py autopsy` on 01.12.2026

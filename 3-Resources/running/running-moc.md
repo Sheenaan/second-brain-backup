@@ -16,6 +16,8 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 - [[race-plan-2027|Race plan 2027]]
 
 ### Pacing and race analysis
+- [[run-analyses|Run analyses: what each one does]]
+- [[heart-rate-race-pacing|Heart-rate race pacing: threshold, HR lag, race-day checks]]
 - [[climb-pacing-rules|Climb and race pacing rules]]
 - [[blowup-study|Blow-up study]]
 - Race autopsies:
@@ -43,6 +45,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 - [[food-log|Food log]]
 
 ### Sources
+- [[claude-garmin-analysis-chat-2026-12-01|Claude thread: Garmin run analysis, 01.12.2026]]
 - [[claude-anchoring-chat-2026-11-01|Claude chat: anchoring plan, 01.11.2026]]
 - [[copilot-running-chat-2026-10-29|Copilot running chat, 29.10.2026]]
 

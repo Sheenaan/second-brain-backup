@@ -91,3 +91,6 @@ updated: 2026-11-29
 2026-12-01 19:58 | edit | food log: one thread per day decided | [[food-log]]
 2026-12-01 19:58 | edit | food log: entries go straight to main, no PR (owner) | [[food-log]]
 2026-12-01 20:02 | ingest | 3 breakfast product photos saved unchanged to raw/attachments/; baseline breakfast updated (M-Classic yogurts, Denner Butterkekse, Belle Journée bitter-orange marmalade, 3 heaped teaspoons); yogurt and biscuit photo to-dos done; daily logs 30.11./01.12. aligned; todo-overview updated | [[food-log]]
+2026-12-01 20:05 | edit | Heart-rate race pacing concept and Claude thread source note (owner: add these conversations to the wiki); readiness line in race autopsies; sync push retries on a moved main | [[heart-rate-race-pacing]]
+2026-12-01 20:12 | edit | Run analyses note: what each analysis does, its data, schedule and limits (owner) | [[run-analyses]]
+2026-12-01 20:15 | edit | Notes now go straight to main; PRs only for scripts, workflows, CLAUDE.md, templates and folder moves (owner) | [[running]]

@@ -12,6 +12,8 @@ draft: false
 
 10.05 km in 49:59 · elevation gain 36 m · LT HR 171 · weather watch 25.5 → 23.0 °C (reads high: sensor on the wrist)
 
+Readiness: sleep 5.2 h (score 68) · HRV 41 ms (normal 41–62, balanced) · resting HR 51 · training load of the 7 days before 503.
+
 ## Verdict
 
 - Start: km 1 was 7 % slower than the rest of the run (grade-adjusted).
@@ -43,7 +45,6 @@ draft: false
 | 10 | 4:47 | 4:38 | +2 | 172 | 101 % |
 
 GAP = grade-adjusted pace (Minetti 2002; descents counted as flat in the verdict, credited in the table). LT HR = the lactate threshold HR your watch stored in this file.
-
 
 ## Sources
 - raw/running/garmin/2025-10-12-20665222646.json and its original FIT file, analysed with `scripts/run_analysis.py autopsy` on 01.12.2026

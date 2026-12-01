@@ -18,18 +18,22 @@ Your personal pacing rules for races and hilly runs, drawn from the [[blowup-stu
 3. **On climbs, cap HR at 97 % of LT HR.** At 182 that is about 177 bpm. Slow down on the climb rather than cross it: at Lenzburg you crossed threshold on the first climb and stayed above it to the end; at the Rotseelauf you peaked at 96 % and the race stayed even.
 4. **Expect to lose time on 5 % and steeper.** On the plan, a 5 % climb costs about 17 % in pace and a 7 % climb about 23 %. Hold the effort, not the pace.
 
-LT HR comes from your watch (Garmin's auto-detection; it moved from 175 in May to 182 in November 2026), so the bpm figures follow it.
+LT HR comes from your watch (Garmin's auto-detection; it moved from 175 in May to 182 in November 2026), so the bpm figures follow it. On race day, use the lowest value of the last 4 weeks. Go by pace in km 1, because HR lags 1–3 minutes, and by HR from km 2. The race-day checks are in [[heart-rate-race-pacing]].
 
 ## Open questions
 - Does heat need its own rule (e.g. lower HR caps above 25 °C)? Answered when the study is redone with real weather.
 - Do the rules hold for 5K? Two 5K efforts stayed even at 93–97 % early HR.
 - Should your coach check them? They come from your data alone.
 
+## Decisions
+- 01.12.2026: Threshold = Garmin's lactate threshold HR only; no tested value exists (owner). Replaced: none.
+
 ## Sources
 - [[blowup-study]]
 - `scripts/run_analysis.py` (RULES)
 
 ## Related
+- [[heart-rate-race-pacing]]
 - [[blowup-study]]
 - [[running]]
 - [[race-plan-2027]]
