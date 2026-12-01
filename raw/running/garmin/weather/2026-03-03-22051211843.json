@@ -1,0 +1,18 @@
+{
+ "watch": {
+  "start_c": 21.9,
+  "end_c": 20.0
+ },
+ "start": {
+  "temperature_2m": 6.7,
+  "relative_humidity_2m": 76.7,
+  "dew_point_2m": 2.9,
+  "apparent_temperature": 4.3,
+  "wind_speed_10m": 4.8,
+  "precipitation": 0.0,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2026-03-03T18:40:13+00:00"
+ },
+ "source": "watch only (Open-Meteo failed: <urlopen error _ssl.c:994: The handshake operation timed out>)"
+}

@@ -1,0 +1,7 @@
+{
+ "watch": {
+  "start_c": 32.0,
+  "end_c": 28.0
+ },
+ "source": "watch only (Open-Meteo failed: <urlopen error _ssl.c:994: The handshake operation timed out>)"
+}

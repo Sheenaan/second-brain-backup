@@ -1,0 +1,29 @@
+{
+ "watch": {
+  "start_c": 26.0,
+  "end_c": 21.7
+ },
+ "start": {
+  "temperature_2m": 19.1,
+  "relative_humidity_2m": 59.3,
+  "dew_point_2m": 11.1,
+  "apparent_temperature": 18.5,
+  "wind_speed_10m": 6.8,
+  "precipitation": 0.0,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2025-09-14T15:38:08+00:00"
+ },
+ "end": {
+  "temperature_2m": 17.5,
+  "relative_humidity_2m": 68.0,
+  "dew_point_2m": 11.4,
+  "apparent_temperature": 16.7,
+  "wind_speed_10m": 8.3,
+  "precipitation": 0.0,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2025-09-14T17:09:01+00:00"
+ },
+ "source": "Open-Meteo archive"
+}

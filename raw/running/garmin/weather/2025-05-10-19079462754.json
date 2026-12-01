@@ -1,0 +1,18 @@
+{
+ "watch": {
+  "start_c": 27.4,
+  "end_c": 20.0
+ },
+ "start": {
+  "temperature_2m": 11.2,
+  "relative_humidity_2m": 70.6,
+  "dew_point_2m": 6.0,
+  "apparent_temperature": 10.2,
+  "wind_speed_10m": 4.7,
+  "precipitation": 0.0,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2025-05-10T08:47:30+00:00"
+ },
+ "source": "watch only (Open-Meteo failed: <urlopen error _ssl.c:994: The handshake operation timed out>)"
+}
