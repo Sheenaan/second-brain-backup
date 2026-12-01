@@ -10,15 +10,15 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 21:45. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 23:08. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 74 (39 in 3-Resources). Findings: 13.
+Notes checked: 74 (39 in 3-Resources). Findings: 8.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
 
 ## Summary
-- Broken links: 4
+- Broken links: 0
 - Duplicate file names: 0
-- Orphan notes: 1
+- Orphan notes: 0
 - Resource notes in no MOC: 0
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
@@ -28,15 +28,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to 
 - Folders over the size limit: 0
 - Projects not updated for 30 days: 0
 - Still in the inbox: 0
-
-## Broken links
-- `2-Areas/running/running-trends.md` → `[[heat-grid.svg]]`
-- `2-Areas/running/running-trends.md` → `[[race-strips.svg]]`
-- `2-Areas/running/running-trends.md` → `[[fitness-timeline.svg]]`
-- `2-Areas/running/running-trends.md` → `[[climb-map.svg]]`
-
-## Orphan notes
-- 2-Areas/running/autopsies/index.md
 
 ## Tags used only once
 - `contacts` in `2-Areas/health/health-contacts.md`
