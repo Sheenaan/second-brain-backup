@@ -20,6 +20,8 @@ Weekly recap, written on Monday by the scheduled ingest. Anchoring plan week: {{
 ## Climbs
 - {{n}} climbs outside the warm-up, {{n}} with a blow-up flag
 - One line per flagged climb: date, start km, gain, grade, flags
+- Hill-rep sessions: date, reps, GAP first → last
+- Time at or above LT HR: {{h:mm}} over the week
 
 ## RPE, stitch, eating and drinking
 - One line per run with Garmin RPE or notes, copied faithfully

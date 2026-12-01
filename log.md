@@ -83,3 +83,5 @@ updated: 2026-11-29
 2026-12-01 17:18 | edit | 01.12.2026 lunch: store Coop (owner) | [[2026-12-01-food-log]]
 2026-12-01 17:22 | edit | backlinks between health and food-log | [[food-log]]
 2026-12-01 17:27 | edit | 01.12.2026 morning roll confirmed as Birnweggen (owner) | [[2026-12-01-food-log]]
+2026-12-01 17:43 | edit | Climb detection version 3 (climbs from 10 m at 3 %, hill reps, faded-later and over-LT flags); backfill recomputed, Climb log rebuilt, Hill-rep log and Run log Reps and At/above LT columns added | [[running-run-log]]
+2026-12-01 18:58 | edit | Blow-up study, climb and race pacing rules, Lenzburg autopsy, Rotseelauf and Südwestzipfel-Lauf 2027 pacing plans; sync adds weather, readiness data and race autopsies; climb flags ignore planned workout changes (Climb log 88 → 13) | [[blowup-study]]

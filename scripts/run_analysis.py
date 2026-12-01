@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Run analyses beyond Garmin's and the coach's views: race and session autopsies, the blow-up study, and race-course
+rehearsals. Reads the kept original files (raw/running/garmin/fit/) and the run JSONs; writes nothing into raw/.
+
+  python scripts/run_analysis.py autopsy <date or activity id>        -> Markdown on stdout
+  python scripts/run_analysis.py study                                -> Markdown tables on stdout
+  python scripts/run_analysis.py rehearse <date or id> <goal h:mm:ss or mm:ss>  -> Markdown on stdout
+
+The pacing rules checked in autopsies and used in rehearsals are in RULES; they come from the blow-up study
+(2-Areas/running/climb-pacing-rules.md) and change only on the owner's instruction.
+"""
+import io
+import json
+import pathlib
+import statistics
+import sys
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import climbs as cm  # noqa: E402
+
+VAULT = pathlib.Path(__file__).resolve().parent.parent
+RAW = VAULT / "raw" / "running" / "garmin"
+
+# Personal pacing rules (study of 01.12.2026, 7 races and 42 steady climbs; small sample, treat as working rules)
+RULES = {
+    "start_max": 0.0,       # km 1 no faster than the plan's km-1 pace (0 % faster)
+    "early_hr": 0.91,       # average HR over km 0-2 at most 91 % of LT HR
+    "climb_peak": 0.97,     # HR peak on a climb at most 97 % of LT HR
+    "climb_push": 0.90,     # climb GAP no more than 10 % faster than the pace of the km before
+}
+RACE_WORDS = ("10k", "5k", "21k", "half", "marathon", "lauf", "race", "gara", "corsa")
+
+
+# ---------- loading ----------
+
+def find(ref):
+    """Run JSON path for a date (YYYY-MM-DD or DD.MM.YYYY) or an activity id; the last run of the day wins."""
+    ref = str(ref)
+    if len(ref) == 10 and ref[2] == ".":
+        ref = f"{ref[6:]}-{ref[3:5]}-{ref[:2]}"
+    hits = sorted(f for f in RAW.glob("*.json") if "-climbs" not in f.stem and (f.stem.startswith(ref) or
+                                                                                 f.stem.endswith(ref)))
+    if not hits:
+        raise SystemExit(f"No run for {ref}")
+    return hits[-1]
+
+
+def messages(stem):
+    from garmin_fit_sdk import Decoder, Stream
+    with zipfile.ZipFile(RAW / "fit" / f"{stem}.zip") as z:
+        data = z.read(next(n for n in z.namelist() if n.lower().endswith(".fit")))
+    return Decoder(Stream.from_byte_array(bytearray(data))).read()[0]
+
+
+def load(ref):
+    f = find(ref)
+    run = json.loads(f.read_text())
+    m = messages(f.stem)
+    rec = m.get("record_mesgs") or []
+    laps = m.get("lap_mesgs") or []
+    lthr = ((m.get("zones_target_mesgs") or [{}])[0]).get("threshold_heart_rate")
+    a = cm.analyse(rec, lthr)
+    cm.snap_reps_to_laps(a["reps"], laps)
+    cm.gate_flags(a["climbs"], laps)
+    pts = cm._resample(rec)
+    wf = RAW / "weather" / f"{f.stem}.json"
+    return {"stem": f.stem, "run": run, "records": rec, "laps": laps, "lthr": lthr, "pts": pts,
+            "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf.exists() else None}
+
+
+def is_race(run):
+    et = ((run.get("garmin_summary") or {}).get("eventType") or {}).get("typeKey")
+    name = (run.get("name") or "").lower()
+    return et == "race" or (any(w in name for w in RACE_WORDS) and "pre-" not in name)
+
+
+# ---------- metrics ----------
+
+def idx(pts, metres):
+    return max(0, min(len(pts) - 1, int(round(metres / cm.STEP))))
+
+
+def hr_avg(pts, a, b):
+    h = [p[3] for p in pts[a:b] if p[3]]
+    return sum(h) / len(h) if h else None
+
+
+def metrics(r):
+    """Run-level numbers used by the autopsy and the study."""
+    pts, lthr = r["pts"], r["lthr"]
+    n = len(pts)
+    if n < 300:
+        return None
+    gap = lambda a, b: cm._gap(pts, a, b, downhill_as_flat=True)  # noqa: E731
+    k1, k2 = idx(pts, 1000), idx(pts, 2000)
+    half = n // 2
+    first, rest = gap(0, k1), gap(k1, n - 1)
+    g1, g2 = gap(0, half), gap(half, n - 1)
+    early = hr_avg(pts, 0, k2)
+    above, crossed, back = 0.0, None, None
+    for i in range(1, n):
+        if lthr and pts[i][3] and pts[i][3] >= lthr:
+            above += pts[i][2] - pts[i - 1][2]
+            if crossed is None:
+                crossed = pts[i][0]
+    # turning point: first km mark after which every rolling 1 km is > 5 % slower than km 0-2
+    base = gap(0, k2)
+    turn = None
+    for i in range(k2, n - 100, 50):
+        if all((gap(j, min(n - 1, j + 100)) or 0) > base * 1.05 for j in range(i, n - 100, 50)):
+            turn = pts[i][0]
+            break
+    first_climb = next((c for c in r["climbs"] if not c["warmup"]), None)
+    return {
+        "km": pts[-1][0] / 1000, "time_s": pts[-1][2] - pts[0][2],
+        "km1_vs_rest": first / rest - 1 if first and rest else None,
+        "half_split": g2 / g1 - 1 if g1 and g2 else None,
+        "early_hr": early, "early_hr_lt": early / lthr if early and lthr else None,
+        "above_lt_s": above, "crossed_lt_km": crossed / 1000 if crossed else None,
+        "turn_km": turn / 1000 if turn else None,
+        "first_climb": first_climb,
+        "last2_hr": hr_avg(pts, idx(pts, pts[-1][0] - 2000), n),
+    }
+
+
+def per_km(r):
+    pts, lthr = r["pts"], r["lthr"]
+    out, k = [], 0
+    while (k + 1) * 1000 <= pts[-1][0] + 1 or k == 0:
+        a, b = idx(pts, k * 1000), idx(pts, min((k + 1) * 1000, pts[-1][0]))
+        if b <= a + 5:
+            break
+        secs = pts[b][2] - pts[a][2]
+        h = hr_avg(pts, a, b)
+        out.append({"km": k + 1, "pace": secs / ((pts[b][0] - pts[a][0]) / 1000), "gap": cm._gap(pts, a, b, True),
+                    "gain": pts[b][1] - pts[a][1], "hr": h, "hr_lt": h / lthr if h and lthr else None})
+        k += 1
+    return out
+
+
+# ---------- formatting ----------
+
+def hms(s):
+    if s is None:
+        return ""
+    s = int(round(s))
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def pct(x, signed=True):
+    return "" if x is None else (f"{100 * x:+.0f} %" if signed else f"{100 * x:.0f} %")
+
+
+def ddmm(date):
+    return f"{date[8:10]}.{date[5:7]}.{date[:4]}"
+
+
+def weather_line(r):
+    w = r["weather"]
+    if w and w.get("start"):
+        s, e = w["start"], w["end"]
+        return (f"{s['temperature_2m']} °C → {e['temperature_2m']} °C, feels like {s['apparent_temperature']} → "
+                f"{e['apparent_temperature']} °C, humidity {s['relative_humidity_2m']} → {e['relative_humidity_2m']} %, "
+                f"dew point {s['dew_point_2m']} °C, wind {s['wind_speed_10m']} km/h ({w['source']})")
+    s = r["run"]["garmin_summary"]
+    wt = (w or {}).get("watch")
+    if wt:
+        return f"watch {wt['start_c']} → {wt['end_c']} °C (reads high: sensor on the wrist)"
+    return f"watch {s.get('minTemperature')}–{s.get('maxTemperature')} °C (reads high: sensor on the wrist)"
+
+
+# ---------- autopsy ----------
+
+def rule_checks(m, lthr):
+    out = []
+    if m["km1_vs_rest"] is not None:
+        ok = m["km1_vs_rest"] >= -0.02
+        out.append(("Start", ok, f"km 1 {pct(-m['km1_vs_rest'], False) if m['km1_vs_rest'] < 0 else 'not'} faster "
+                                 f"than the rest of the run (grade-adjusted)"))
+    if m["early_hr_lt"] is not None:
+        out.append(("Early HR", m["early_hr_lt"] <= RULES["early_hr"],
+                    f"km 0–2 averaged {m['early_hr']:.0f} bpm = {pct(m['early_hr_lt'], False)} of LT HR "
+                    f"(rule: ≤ {pct(RULES['early_hr'], False)})"))
+    for c in [c for c in climbs_of(m) if c.get("hr_max") and lthr]:
+        peak = c["hr_max"] / lthr
+        out.append((f"Climb km {c['start_km']:.1f}", peak <= RULES["climb_peak"],
+                    f"{c['gain_m']} m at {c['grade_pct']} %: HR peak {c['hr_max']} = {pct(peak, False)} of LT HR "
+                    f"(rule: ≤ {pct(RULES['climb_peak'], False)})"))
+    return out
+
+
+def climbs_of(m):
+    return m.get("_climbs", [])
+
+
+def autopsy(ref):
+    r = load(ref)
+    run, lthr = r["run"], r["lthr"]
+    m = metrics(r)
+    if not m:
+        return f"Run {ref} is too short for an autopsy."
+    m["_climbs"] = [c for c in r["climbs"] if not c["warmup"]]
+    s = run["garmin_summary"]
+    title = f"Autopsy {ddmm(run['date'])}: {run['name']}"
+    lines = [f"# {title}", "",
+             f"{m['km']:.2f} km in {hms(m['time_s'])} · elevation gain {s.get('elevationGain') or 0:.0f} m · "
+             f"LT HR {lthr} · weather {weather_line(r)}", "", "## Verdict", ""]
+    v = []
+    if m["km1_vs_rest"] is not None:
+        v.append(f"Start: km 1 was {abs(100 * m['km1_vs_rest']):.0f} % {'faster' if m['km1_vs_rest'] < 0 else 'slower'} "
+                 f"than the rest of the run (grade-adjusted).")
+    if m["half_split"] is not None:
+        v.append(f"Split: second half {abs(100 * m['half_split']):.1f} % {'slower' if m['half_split'] > 0 else 'faster'}"
+                 f" than the first (grade-adjusted, descents as flat).")
+    if m["early_hr_lt"]:
+        v.append(f"Early HR: {m['early_hr']:.0f} bpm over km 0–2 = {pct(m['early_hr_lt'], False)} of LT HR.")
+    v.append(f"Time at or above LT HR: {hms(m['above_lt_s']) or '0:00'}"
+             + (f", first reached at km {m['crossed_lt_km']:.1f}." if m["crossed_lt_km"] else "."))
+    if m["turn_km"]:
+        v.append(f"Turning point: from km {m['turn_km']:.1f} every following km was more than 5 % slower "
+                 f"(grade-adjusted) than km 0–2.")
+    lines += [f"- {x}" for x in v]
+    checks = rule_checks(m, lthr)
+    if checks:
+        lines += ["", "## Pacing rules", "", "| Rule | Kept | Detail |", "| --- | --- | --- |"]
+        lines += [f"| {n} | {'yes' if ok else 'no'} | {d} |" for n, ok, d in checks]
+    if m["_climbs"]:
+        lines += ["", "## Climbs", "", "| Start km | m | Gain m | Grade % | Pace | GAP | Km before → 2 km after | "
+                  "HR start → peak | Peak % LT | Flags |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for c in m["_climbs"]:
+            flags = ", ".join(n for k, n in (("faded_in_climb", "faded"), ("slowed_after", "slowed after"),
+                                             ("faded_later", "faded later"), ("stopped_or_walked", "stopped/walked"))
+                              if c.get(k)) or "held"
+            lines.append(f"| {c['start_km']:.2f} | {c['length_m']} | {c['gain_m']} | {c['grade_pct']} | "
+                         f"{hms(c['pace_s_per_km'])} | {hms(c['gap_s_per_km'])} | "
+                         f"{hms(c.get('pace_1km_before_s_per_km'))} → {hms(c.get('pace_2km_after_s_per_km'))} | "
+                         f"{c['hr_start']} → {c['hr_max']} | {pct(c['hr_max'] / lthr, False) if lthr and c['hr_max'] else ''}"
+                         f" | {flags} |")
+    lines += ["", "## Kilometre by kilometre", "", "| Km | Pace | GAP | Gain m | HR | % LT |", "| --- | --- | --- | --- | --- | --- |"]
+    for k in per_km(r):
+        lines.append(f"| {k['km']} | {hms(k['pace'])} | {hms(k['gap'])} | {k['gain']:+.0f} | "
+                     f"{k['hr']:.0f} | {pct(k['hr_lt'], False)} |" if k["hr"] else
+                     f"| {k['km']} | {hms(k['pace'])} | {hms(k['gap'])} | {k['gain']:+.0f} | | |")
+    lines += ["", "GAP = grade-adjusted pace (Minetti 2002; descents counted as flat in the verdict, credited in the "
+              "table). LT HR = the lactate threshold HR your watch stored in this file."]
+    return "\n".join(lines) + "\n"
+
+
+# ---------- study ----------
+
+def all_runs():
+    for f in sorted(RAW.glob("*.json")):
+        if "-climbs" not in f.stem:
+            yield f.stem
+
+
+def study():
+    races, steady = [], []
+    for stem in all_runs():
+        r = load(stem)
+        for c in r["climbs"]:
+            if not c["warmup"] and c.get("lap_context") == "steady":
+                steady.append((r["run"]["date"], r["lthr"], c))
+        if is_race(r["run"]):
+            m = metrics(r)
+            if m:
+                races.append((r, m))
+    out = ["## Races", "", "| Date | Race | Time | Gain m | Weather | Km 1 vs rest | 2nd half | HR km 0–2 % LT | "
+           "At/above LT | First climb peak % LT |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r, m in races:
+        fc = next((c for c in r["climbs"] if not c["warmup"]), None) or (r["climbs"][0] if r["climbs"] else None)
+        out.append(f"| {ddmm(r['run']['date'])} | {r['run']['name']} | {hms(m['time_s'])} | "
+                   f"{r['run']['garmin_summary'].get('elevationGain') or 0:.0f} | {weather_line(r)} | "
+                   f"{pct(m['km1_vs_rest'])} | {pct(m['half_split'])} | {pct(m['early_hr_lt'], False)} | "
+                   f"{hms(m['above_lt_s'])} | {pct(fc['hr_max'] / r['lthr'], False) if fc and fc['hr_max'] and r['lthr'] else ''} |")
+    blown = [(d, l, c) for d, l, c in steady if cm.blown(c)]
+    out += ["", f"## Steady climbs ({len(steady)}; {len(blown)} with a blow-up flag)", ""]
+    for name, fn, bins in (
+            ("HR peak % of LT HR", lambda l, c: c["hr_max"] / l if c["hr_max"] and l else None,
+             [(0, .90), (.90, .95), (.95, 1.0), (1.0, 9)]),
+            ("Push (climb GAP ÷ pace of the km before)",
+             lambda l, c: c["gap_s_per_km"] / c["pace_1km_before_s_per_km"]
+             if c.get("pace_1km_before_s_per_km") and c["gap_s_per_km"] else None,
+             [(0, .8), (.8, .9), (.9, 9)]),
+            ("Grade %", lambda l, c: c["grade_pct"], [(3, 5), (5, 6), (6, 100)])):
+        out += [f"| {name} | Climbs | Blown |", "| --- | --- | --- |"]
+        for lo, hi in bins:
+            g = [c for d, l, c in steady if fn(l, c) is not None and lo <= fn(l, c) < hi]
+            if g:
+                b = sum(cm.blown(c) for c in g)
+                out.append(f"| {lo}–{hi if hi < 9 else ''} | {len(g)} | {b} ({100 * b / len(g):.0f} %) |")
+        out.append("")
+    return "\n".join(out)
+
+
+# ---------- rehearsal ----------
+
+UP_PER_PCT = 0.033    # planning: +3.3 % time per 1 % uphill (your Rotseelauf 29.08.2026 climbs, a well-paced race)
+DOWN_PER_PCT = 0.018  # -1.8 % per 1 % downhill, at most 10 % faster than flat
+
+
+def plan_cost(i):
+    """Time per metre relative to flat for pacing. Minetti's energy model makes climbs far too slow for planning
+    (7 % would be 55 % slower; you held 25 % at the Rotseelauf), so a linear model is used instead."""
+    g = 100 * i
+    return 1 + UP_PER_PCT * g if g >= 0 else max(0.90, 1 + DOWN_PER_PCT * g)
+
+
+def parse_time(t):
+    parts = [int(x) for x in t.split(":")]
+    return sum(v * 60 ** k for k, v in enumerate(reversed(parts)))
+
+
+def current_lthr():
+    """LT HR from the most recent run's file (Garmin auto-detects it, so it moves)."""
+    stem = list(all_runs())[-1]
+    return ((messages(stem).get("zones_target_mesgs") or [{}])[0]).get("threshold_heart_rate"), stem[:10]
+
+
+def rehearse(ref, goal, title=None):
+    r = load(ref)
+    pts = r["pts"]
+    lthr, lthr_date = current_lthr()
+    goal_s = parse_time(goal)
+    n = len(pts)
+    eq = [cm.STEP * plan_cost((pts[k + 1][1] - pts[k][1]) / cm.STEP) for k in range(n - 1)]
+    sec_per_eq = goal_s / sum(eq)   # plan seconds per flat-equivalent watch metre
+    total = pts[-1][0]
+    scale = 10000 / total if 9500 < total < 10500 else 1.0  # race courses: the watch distance stands for 10 km
+    real = total * scale
+    lines = [f"# {title or 'Pacing plan: ' + r['run']['name']}", "",
+             f"Even-effort plan for a goal of {hms(goal_s)}, built from your watch file of {ddmm(r['run']['date'])} "
+             f"(elevation gain {r['run']['garmin_summary'].get('elevationGain') or 0:.0f} m"
+             + (f"; the watch measured {total / 1000:.2f} km, scaled to 10 km" if scale != 1 else "") + "). "
+             f"Flat pace {hms(goal_s / (sum(eq) * scale / 1000))} /km. HR caps from your pacing rules with LT HR {lthr}"
+             f" (your watch, {ddmm(lthr_date)}).", "", "## Kilometre plan", "",
+             "| Km | Gain m | Plan pace | Plan split | 2026 pace | Difference | Note |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
+    k, cum = 0, 0.0
+    while k * 1000 < real - 50:
+        a, b = idx(pts, k * 1000 / scale), idx(pts, min((k + 1) * 1000, real) / scale)
+        dist = (pts[b][0] - pts[a][0]) * scale / 1000
+        plan = sec_per_eq * sum(eq[a:b])
+        actual = pts[b][2] - pts[a][2]
+        cum += plan
+        note = []
+        if k == 0:
+            note.append("start no faster than this")
+        if any(c["start_km"] * 1000 < pts[b][0] and c["start_km"] * 1000 + c["length_m"] > pts[a][0]
+               for c in r["climbs"]):
+            note.append(f"climb: HR ≤ {round(RULES['climb_peak'] * lthr) if lthr else '?'}")
+        if k <= 1 and lthr:
+            note.append(f"HR ≤ {round(RULES['early_hr'] * lthr)}")
+        lines.append(f"| {k + 1} | {pts[b][1] - pts[a][1]:+.0f} | {hms(plan / dist)} | {hms(cum)} | "
+                     f"{hms(actual / dist)} | {(actual - plan) / plan * 100:+.0f} % | {'; '.join(note)} |")
+        k += 1
+    if r["climbs"]:
+        lines += ["", "## Climbs", "", "| Start km | m | Gain m | Grade % | Plan pace | 2026 pace | HR cap |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"]
+        for c in r["climbs"]:
+            a, b = idx(pts, c["start_km"] * 1000), idx(pts, c["start_km"] * 1000 + c["length_m"])
+            plan = sec_per_eq * sum(eq[a:b]) / (c["length_m"] * scale / 1000)
+            lines.append(f"| {c['start_km']:.2f} | {c['length_m']} | {c['gain_m']} | {c['grade_pct']} | {hms(plan)} | "
+                         f"{hms(c['pace_s_per_km'] / scale)} | {round(RULES['climb_peak'] * lthr) if lthr else ''} |")
+    lines += ["", "Plan pace = even effort over the course: +3.3 % per 1 % uphill, -1.8 % per 1 % downhill (at most "
+              "10 % faster than flat), calibrated on your Rotseelauf 2026 climbs. 2026 pace = your pace that day on the "
+              "same stretch. "
+              "Difference > 0 = you were slower than the plan, < 0 = faster (spent more than even effort)."]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "autopsy":
+        print(autopsy(sys.argv[2]))
+    elif cmd == "study":
+        print(study())
+    elif cmd == "rehearse":
+        print(rehearse(sys.argv[2], sys.argv[3], " ".join(sys.argv[4:]) or None))
+    else:
+        print(__doc__)
