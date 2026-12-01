@@ -2,7 +2,7 @@
 type: output
 owner: claude
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 tags: []
 source: ""
 publish: false
@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 23:08. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 02.12.2026 00:34. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 74 (39 in 3-Resources). Findings: 8.
+Notes checked: 75 (39 in 3-Resources). Findings: 8.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
 
 ## Summary
