@@ -75,7 +75,7 @@ What each analysis of your Garmin runs does, what it uses, when it runs and wher
 ## Back in scope (01.12.2026)
 - Running dynamics (ground contact time, vertical oscillation, cadence and the like), VO2max, lactate threshold and health trends are no longer left out: you rolled that choice back on 01.12.2026.
 - Proposed new analyses, awaiting your pick:
-  1. Personal heat cost: seconds per km (or bpm) per °C of dew point, from all runs, for race-day pace and HR targets ([[heat-acclimatisation]]).
+  1. Personal heat cost: seconds per km (or bpm) per °C of dew point, from all runs, for race-day pace and HR targets ([[heat-acclimatisation]]). Includes sun: Open-Meteo solar radiation and cloud cover (to be added to the weather fetch and back-filled) and the watch's excess over air temperature as a measured skin-heat signal (on 01.12.2026 it read about 1 °C higher on daytime runs than on early or late ones at the same air temperature and wind, and 0.5–4.6 °C higher on the 7 Sicily runs).
   2. Long-run durability: pace-to-HR drift from the first to the second half of long runs, trended over time.
   3. Running-dynamics fatigue signature: how ground contact time, cadence and vertical oscillation change late in races, after hard climbs and before a blow-up.
   4. Garmin VO2max and LT HR trend against race results, to check what the watch predicts.

@@ -99,3 +99,4 @@ updated: 2026-11-29
 2026-12-01 20:40 | query | New concept notes on heat acclimatisation (Sicily 06.2026) and uphill effort in training, from Garmin data | [[heat-acclimatisation]]
 2026-12-01 20:40 | edit | Rolled back "not analysed" choices; proposed six new analyses in run-analyses; decision in running hub | [[run-analyses]]
 2026-12-01 20:50 | edit | Uphill note: HR cap for long-run climbs in bpm | [[uphill-effort-in-training]]
+2026-12-01 20:55 | edit | Heat-cost analysis proposal now includes sun (solar radiation) and the watch-minus-air signal | [[run-analyses]]
