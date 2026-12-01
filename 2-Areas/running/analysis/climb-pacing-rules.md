@@ -15,7 +15,7 @@ Your personal pacing rules for races and hilly runs, drawn from the [[blowup-stu
 ## Rules
 1. **Start no faster than the plan.** Km 1 no faster than your goal pace for that km. In every 10K where km 1 was faster than the rest, the second half was slower.
 2. **Keep the first 2 km at or under 91 % of LT HR.** At your current LT HR of 182 that is about 166 bpm. The 10Ks at 90–92 % ended even or faster; the ones at 94 % or more slowed.
-3. **On climbs, cap HR at 97 % of LT HR.** At 182 that is about 177 bpm. Slow down on the climb rather than cross it: at Lenzburg you crossed threshold on the first climb and stayed above it to the end; at the Rotseelauf you peaked at 96 % and the race stayed even.
+3. **On climbs, cap HR at 97 % of LT HR.** At 182 that is about 177 bpm. Slow down on the climb rather than cross it: at Lenzburg you crossed threshold on the first climb and spent 16:34 of the race above it; at the Rotseelauf you peaked at 96–97 % on the two climbs and the race stayed even.
 4. **Expect to lose time on 5 % and steeper.** On the plan, a 5 % climb costs about 17 % in pace and a 7 % climb about 23 %. Hold the effort, not the pace.
 
 LT HR comes from your watch (Garmin's auto-detection; it moved from 175 in May to 182 in November 2026), so the bpm figures follow it. On race day, use the lowest value of the last 4 weeks. Go by pace in km 1, because HR lags 1–3 minutes, and by HR from km 2. The race-day checks are in [[heart-rate-race-pacing]].

@@ -115,3 +115,4 @@ updated: 2026-11-29
 2026-12-01 23:20 | edit | Running area regrouped into races/<year>, analysis/, training/; run-analyses renamed run-analyses-criteria; MOC regrouped | [[running]]
 2026-12-01 23:30 | edit | Blow-up study redone with real weather and readiness; heat question in pacing rules answered (no separate rule) | [[blowup-study]]
 2026-12-01 23:05 | lint | blowup-study: Verification section from blind Sonnet and Opus checks | [[blowup-study]]
+2026-12-01 23:50 | edit | Blow-up study and pacing-rules wording corrected after verification (Lenzburg time above LT, Rotseelauf climbs, temperature range, Body Battery); rules unchanged | [[blowup-study]]
