@@ -90,3 +90,4 @@ updated: 2026-11-29
 2026-12-01 19:56 | edit | 01.12.2026 afternoon apple confirmed (owner) | [[2026-12-01-food-log]]
 2026-12-01 19:58 | edit | food log: one thread per day decided | [[food-log]]
 2026-12-01 19:58 | edit | food log: entries go straight to main, no PR (owner) | [[food-log]]
+2026-12-01 20:02 | ingest | 3 breakfast product photos saved unchanged to raw/attachments/; baseline breakfast updated (M-Classic yogurts, Denner Butterkekse, Belle Journée bitter-orange marmalade, 3 heaped teaspoons); yogurt and biscuit photo to-dos done; daily logs 30.11./01.12. aligned; todo-overview updated | [[food-log]]
