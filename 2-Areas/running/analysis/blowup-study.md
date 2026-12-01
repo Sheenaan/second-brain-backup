@@ -86,7 +86,7 @@ Blind check of 01.12.2026 (Routine 5), run twice: Claude Sonnet 5.5 and Claude O
 - Rule 1 (start no faster than the plan): weak, for the reason under finding 1; the autopsy check also tolerates km 1 2 % fast, while the rule says 0 %.
 - Rule 2 (first 2 km at or under 91 % of LT HR): weak. 91 % lies inside the range of the races that ended even (90.1–92.0 %). The bpm figure uses LT HR 182, but the rule's own advice (lowest LT HR of the last 4 weeks, 177) gives about 161 bpm.
 - Rule 3 (climb cap 97 % of LT HR): weak. The data show no break at 97 %, and both examples are flawed (finding 3). With LT HR 177 the cap is about 172 bpm.
-- Rule 4 (5 % costs about 17 %, 7 % about 23 %): weak. The figures are the planning formula's own, calibrated on the Rotseelauf alone; the 42 steady training climbs cost 1.2–2.0 % per 1 % grade.
+- Rule 4 (5 % costs about 17 %, 7 % about 23 %): weak. The figures are the planning formula's own, calibrated on the Rotseelauf alone; the 42 steady training climbs cost only 1.2–2.0 % per 1 % grade (Sonnet run, not at constant effort).
 - Heat paragraph: weak. The +0.4 bpm per °C dew point has a 90 % interval of −0.09 to +1.38, which includes zero.
 
 Not checked: Open-Meteo accuracy, the grade-adjusted pace model, GPS drift, the climb-detection thresholds, and whether the 27.04.2025 effort was a race.
