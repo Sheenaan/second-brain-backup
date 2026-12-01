@@ -69,3 +69,4 @@ updated: 2026-11-29
 2026-12-01 15:45 | edit | Run log and Climb log moved from running-anchoring-log to the new running-run-log; links in running, running-moc, CLAUDE.md | [[running-anchoring-log]]
 2026-12-01 16:00 | edit | weekly running recap: Routine 4 in CLAUDE.md, template, Weekly recaps section in running; scheduled task Mondays 06:39 | [[running]]
 2026-12-01 16:29 | edit | Regrouped 2-Areas and 3-Resources into topic folders (health, running, dnd; bg3, running, cooking, reading), split the reading list into six topic lists, dropped tags that repeat their folder, added scripts/vault_lint.py and the vault-lint workflow writing output/vault-health.md, updated CLAUDE.md rules | [[home-moc]]
+2026-12-01 16:39 | edit | vault_lint.py: count the report itself as a note so the home-moc link to it no longer shows as broken | [[vault-health]]

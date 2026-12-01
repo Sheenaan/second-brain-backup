@@ -10,13 +10,13 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 16:29. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 16:39. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 52 (35 in 3-Resources). Findings: 16.
+Notes checked: 53 (35 in 3-Resources). Findings: 15.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (265 to go).
 
 ## Summary
-- Broken links: 6
+- Broken links: 5
 - Duplicate file names: 0
 - Orphan notes: 0
 - Resource notes in no MOC: 0
@@ -33,7 +33,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (265 to 
 - `2-Areas/running/running-anchoring-plan.md` → `[[food-log]]`
 - `2-Areas/running/running-anchoring-plan.md` → `[[food-log]]`
 - `2-Areas/running/running.md` → `[[food-log]]`
-- `3-Resources/home-moc.md` → `[[vault-health]]`
 - `3-Resources/running/exercise-related-transient-abdominal-pain.md` → `[[food-log]]`
 - `3-Resources/running/running-moc.md` → `[[food-log]]`
 
