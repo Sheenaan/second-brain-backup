@@ -20,6 +20,7 @@ draft: false
 | Humidity | 67.2 → 60.9 % |
 | Dew point | 12.6 °C |
 | Wind | 4.9 km/h |
+| Sun (solar radiation) | 618 → 669 W/m², cloud cover 24.0 % |
 | Weather source | Open-Meteo archive |
 
 | Readiness | |
