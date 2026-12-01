@@ -10,10 +10,10 @@ draft: false
 ---
 # Running trends
 
-Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation joins the heat model after the next sync back-fills it.
+Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation is in the heat model since 01.12.2026.
 
 ## What the data shows
-1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 1 bpm. Cold costs too: about 3 bpm at 5 °C. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]). **Takeaway:** check the dew point, not just the temperature, in the race forecast; from a dew point of 15 °C, keep your HR targets and accept a slower pace (the heat grid below gives the s/km).
+1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 0.5 bpm. Cold costs too: about 3 bpm at 5 °C. Sun adds little: about 0.2 bpm per 100 W/m², so full sun (about 800 W/m²) is worth roughly 1.5 bpm, and that effect is uncertain (its interval includes zero). The watch does feel the sun: at the same air temperature it reads about 1.5 °C warmer in strong sun (600 W/m² or more) and 0.5 °C cooler under cloud. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]). **Takeaway:** check the dew point, not just the temperature, in the race forecast; from a dew point of 15 °C, keep your HR targets and accept a slower pace (the heat grid below gives the s/km).
 2. Durability: your long runs drift a median of about 5 bpm from the first to the last third, unchanged from 2024 to 2026; 10 of 17 drift more than 5 bpm. Neither climbing nor warm weather changes that much. **Takeaway:** durability has not improved in two years; longer steady runs (90 minutes or more) are the usual lever in coaching practice (not shown by your data); ask your coach, and recheck the drift after a block of them.
 3. Running dynamics: no fatigue signature. At equal speed, ground contact time does not rise late in races or long runs, nor after hard climbs (about +1 ms). Your original view that dynamics would add little holds; they are not an early warning for you. **Takeaway:** ignore ground contact time and vertical oscillation in races; watch HR and pace instead.
 4. VO2max and LT HR: the watch's VO2max overstates your race fitness by 8 to 11.5 points every time (your 10K results convert to VDOT 36–43 against watch values of 47–51; the VO2max field was checked against Garmin Connect by you on 01.12.2026). With the usual gap, today's 48.7 means about 50:51 for a flat, cool 10K. The LT HR jump to 182 in November came while VO2max fell, so treat it with care ([[heart-rate-race-pacing]]). **Takeaway:** set race pace from your last race's VDOT, not from the watch's VO2max or race predictor, and use the lowest LT HR of the last 4 weeks.
@@ -25,7 +25,7 @@ Hover over a mark for its values. Rebuilt every Monday at 05:30 with the numbers
 
 ![[heat-grid.svg]]
 
-**Takeaway:** up to about 25 °C with a dew point under 10 °C the weather costs you almost nothing. Humidity is what costs: from a dew point of 15 °C you lose 7–11 s/km at equal HR, and at 20 °C 16–18 s/km. Cold costs too (about 9 s/km at 5 °C). On race morning, find the forecast's cell and lower your pace target by its number, or race on HR and let pace follow. All your 10Ks so far fell in the cheap zone, so heat explains none of them.
+**Takeaway:** up to about 25 °C with a dew point under 10 °C the weather costs you almost nothing. Humidity is what costs: from a dew point of 15 °C you lose 7–11 s/km at equal HR, and at 20 °C 16–18 s/km. Cold costs too (about 11 s/km at 5 °C). The grid leaves out sun, which adds only about 1.5 bpm in full sun. On race morning, find the forecast's cell and lower your pace target by its number, or race on HR and let pace follow. All your 10Ks so far fell in the cheap zone, so heat explains none of them.
 
 ![[race-strips.svg]]
 
@@ -42,26 +42,25 @@ Hover over a mark for its values. Rebuilt every Monday at 05:30 with the numbers
 <!-- trends:start (written by scripts/trends.py; do not edit by hand) -->
 ## Heat cost model
 
-Heart rate in 1036 steady 500 m stretches from 235 runs (races and recovery jogs left out), explained by grade-adjusted speed, minutes into the run, dew point above 10 °C, air temperature, and heat building up over time (°C above 15 x hours). Fitness is held constant within 3-week blocks, so the effect comes from day-to-day weather changes, not from being fitter in summer. 90 % intervals from resampling whole runs.
+Heart rate in 1036 steady 500 m stretches from 235 runs (races and recovery jogs left out), explained by grade-adjusted speed, minutes into the run, dew point above 10 °C, air temperature, and heat building up over time (°C above 15 x hours), plus solar radiation. Fitness is held constant within 3-week blocks, so the effect comes from day-to-day weather changes, not from being fitter in summer. 90 % intervals from resampling whole runs.
 
 | Term | Effect | 90 % interval |
 | --- | --- | --- |
-| bpm per °C dew point above 10 | +0.43 | -0.09 to +1.40 |
-| bpm per °C air (at the start) | -0.28 | -0.53 to -0.06 |
-| bpm per minute running | +0.07 | +0.05 to +0.10 |
-| extra bpm per hour per °C above 15 | +0.48 | +0.12 to +0.88 |
+| bpm per °C dew point above 10 | +0.44 | -0.09 to +1.38 |
+| bpm per °C air (at the start) | -0.31 | -0.57 to -0.09 |
+| bpm per minute running | +0.08 | +0.05 to +0.10 |
+| extra bpm per hour per °C above 15 | +0.47 | +0.12 to +0.88 |
+| bpm per 100 W/m² sun | +0.18 | -0.34 to +0.63 |
 
 Extra heart rate at minute 45 (the end of a 10K) against a 15 °C day with dew point 8 °C, at the same pace, and what holding the same HR costs instead (at 5:00/km, 27 bpm per m/s):
 
 | Day | Extra HR at 45 min | Same HR costs |
 | --- | --- | --- |
-| Cold: 5 °C, dew point 0 | +2.8 bpm | +9 s/km |
-| Zurich summer evening: 20 °C, dew point 12 | +1.3 bpm | +4 s/km |
-| Lenzburg 30.05.2026: 28 °C, dew point 8 | +1.0 bpm | +3 s/km |
-| Sicily: 24 °C, dew point 20 | +5.0 bpm | +17 s/km |
-| Hot and humid: 30 °C, dew point 20 | +5.5 bpm | +19 s/km |
-
-Solar radiation is not in the weather files yet; the next sync back-fills it, then this model adds it.
+| Cold: 5 °C, dew point 0 | +3.1 bpm | +11 s/km |
+| Zurich summer evening: 20 °C, dew point 12 | +1.1 bpm | +4 s/km |
+| Lenzburg 30.05.2026: 28 °C, dew point 8 | +0.5 bpm | +2 s/km |
+| Sicily: 24 °C, dew point 20 | +4.7 bpm | +17 s/km |
+| Hot and humid: 30 °C, dew point 20 | +5.0 bpm | +18 s/km |
 
 Watch signal: after removing the effect of air temperature, the wrist reads +0.6 °C on daytime runs (10–17 h, 151 runs) and -0.5 °C on early or late runs (191).
 
@@ -71,26 +70,26 @@ Heart-rate drift in 17 long runs (12 km or more, races left out): average HR in 
 
 | Date | Run | km | Climb m | Drift | Air / dew point °C |
 | --- | --- | --- | --- | --- | --- |
-| 26.07.2024 | Long Easy Run | 13.0 | 30 | +4.7 bpm | 26 / 15 |
-| 09.08.2024 | Long Easy Run | 12.0 | 19 | +5.3 bpm | 24 / 15 |
+| 26.07.2024 | Long Easy Run | 13.0 | 30 | +4.8 bpm | 26 / 15 |
+| 09.08.2024 | Long Easy Run | 12.0 | 19 | +5.2 bpm | 24 / 15 |
 | 06.07.2025 | Lipolitico 1/2 | 12.4 | 155 | +5.5 bpm | 22 / 6 |
-| 08.08.2025 | Frazionato | 12.4 | 90 | +4.6 bpm | 28 / 14 |
-| 14.09.2025 | Buildrun | 14.4 | 167 | -0.2 bpm | 19 / 11 |
+| 08.08.2025 | Frazionato | 12.4 | 90 | +4.7 bpm | 28 / 14 |
+| 14.09.2025 | Buildrun | 14.4 | 167 | -0.1 bpm | 19 / 11 |
 | 05.10.2025 | SAM 15' | 12.9 | 173 | +7.5 bpm | 9 / 4 |
 | 09.11.2025 | SAM 15' | 13.0 | 152 | +1.0 bpm | 8 / 6 |
 | 15.02.2026 | Steady-State Variato | 12.9 | 144 | +5.6 bpm | 2 / -2 |
-| 20.04.2026 | Lipolitico 1/2 | 12.1 | 137 | +3.2 bpm | 14 / 0 |
+| 20.04.2026 | Lipolitico 1/2 | 12.1 | 137 | +3.3 bpm | 14 / 0 |
 | 08.06.2026 | Temporun 45' | 13.0 | 124 | +7.8 bpm | 21 / 18 |
-| 16.06.2026 | LT2 1500 | 12.9 | 88 | +5.3 bpm | 24 / 20 |
-| 12.07.2026 | LT2 1500 | 12.7 | 140 | -4.1 bpm | 24 / 9 |
+| 16.06.2026 | LT2 1500 | 12.9 | 88 | +5.4 bpm | 24 / 20 |
+| 12.07.2026 | LT2 1500 | 12.7 | 140 | -4.2 bpm | 24 / 9 |
 | 26.07.2026 | LIT | 12.9 | 148 | -1.4 bpm | 25 / 12 |
-| 16.08.2026 | SWSP-LT2 | 13.8 | 162 | +8.0 bpm | 27 / 12 |
+| 16.08.2026 | SWSP-LT2 | 13.8 | 162 | +8.1 bpm | 27 / 12 |
 | 13.09.2026 | RG 2/3/2 | 13.8 | 184 | +5.8 bpm | 23 / 9 |
-| 27.09.2026 | SWSP-LT2 | 14.0 | 166 | +5.1 bpm | 26 / 2 |
+| 27.09.2026 | SWSP-LT2 | 14.0 | 166 | +5.2 bpm | 26 / 2 |
 | 25.10.2026 | LT2-SWSP | 14.3 | 173 | +9.5 bpm | 8 / 7 |
 
 - 2024: median +5.0 bpm over 2 runs.
-- 2025: median +4.6 bpm over 5 runs.
+- 2025: median +4.7 bpm over 5 runs.
 - 2026: median +5.5 bpm over 10 runs.
 - 140 m of climbing or more: median +5.5 bpm (11 runs); less: +5.0 bpm (6).
 - 22 °C or warmer at the start: median +5.2 bpm (10 runs); cooler: +5.6 bpm (7).
@@ -202,23 +201,21 @@ Session quality = average HR in the work stretches against what the heat model e
 | Before the session | Best fifth | Worst fifth |
 | --- | --- | --- |
 | HRV vs own 7-day average | -6 % (11) | -8 % (11) |
-| Resting HR | 53 (11) | 53 (11) |
-| Sleep, hours | 5.5 (11) | 6.3 (11) |
-| Sleep score | 67 (11) | 70 (11) |
-| Body Battery at the start | 59 (3) | 66 (6) |
-| Training load, 7 days before | 503 (11) | 445 (11) |
-| Acute:chronic load (7 d / 28 d x 4) | 1.00 (11) | 0.82 (11) |
+| Resting HR | 52 (11) | 52 (11) |
+| Sleep, hours | 5.3 (11) | 6.4 (11) |
+| Sleep score | 66 (11) | 70 (11) |
+| Body Battery at the start | 79 (3) | 65 (5) |
+| Training load, 7 days before | 518 (11) | 459 (11) |
+| Acute:chronic load (7 d / 28 d x 4) | 1.00 (11) | 0.89 (11) |
 
-Best: 28.07.2025 RGF 20' (-6.0 bpm), 14.09.2025 Buildrun (-4.4 bpm), 22.03.2026 HIIT 2K (-3.9 bpm), 06.07.2025 Lipolitico 1/2 (-3.6 bpm), 16.08.2026 SWSP-LT2 (-3.4 bpm)
+Best: 28.07.2025 RGF 20' (-5.8 bpm), 14.09.2025 Buildrun (-4.1 bpm), 22.03.2026 HIIT 2K (-3.8 bpm), 17.08.2025 SADEC 10' (-3.6 bpm), 21.09.2025 SADEC 10' (-3.3 bpm)
 
-Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 29.06.2026 LT2 SCALA (+5.2 bpm), 16.11.2025 RGF 30' (+6.5 bpm), 30.10.2024 Progression Run (+6.8 bpm), 05.07.2026 RGF 1.5/2.5/1.5 (+8.0 bpm)
+Worst: 10.05.2026 Lipolitico 1/3 (+5.1 bpm), 06.09.2026 LT2-SWSP (+5.1 bpm), 30.10.2024 Progression Run (+6.4 bpm), 16.11.2025 RGF 30' (+6.6 bpm), 05.07.2026 RGF 1.5/2.5/1.5 (+8.3 bpm)
 <!-- trends:end -->
 
 ## To do
-- [ ] #todo 🔼 Rerun the heat model with solar radiation once the sync has back-filled it — reason: sun is the open question from 01.12.2026 📅 2026-12-04
 
 ## Open questions
-- Does sun add to the heat cost beyond air temperature and dew point? Waiting for the solar radiation back-fill.
 - Do carbon shoes shrink the gap between race result and watch VO2max? Only the Südwestzipfel-Lauf of 11.10.2026 was run in carbon shoes (owner, 01.12.2026): gap −8.0 against a median of −10.0 for the six races without them. One race, and also your coolest and best-prepared one, so the 2 points cannot yet be put down to the shoes. From 11.10.2026 every race counts as a carbon-shoe race and every other run as normal shoes (owner, 01.12.2026); revisit once there are 3 carbon races.
 - Is the LT HR of 182 (11.2026) real, or a watch estimate to discount? A lab or field test would settle it.
 
@@ -226,6 +223,7 @@ Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 29.06.2026 LT2 SCALA (+5.2 bpm), 16
 - 01.12.2026: Shoes: races from 11.10.2026 on are run in carbon shoes, all other runs in normal shoes; no shoe logging needed unless that changes (owner). Replaced: a to-do to note shoes per race.
 
 ## Done
+- [x] #todo 🔼 Rerun the heat model with solar radiation once the sync has back-filled it — reason: sun was the open question from 01.12.2026 ✅ 2026-12-01
 - [x] #todo 🔼 Record the shoes for every race so far — reason: carbon-shoe check ✅ 2026-12-01
 
 ## Sources

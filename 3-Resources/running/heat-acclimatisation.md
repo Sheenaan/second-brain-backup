@@ -30,10 +30,8 @@ Does training in heat (Sicily, 08.–19.06.2026) make you stronger, or is it jus
 - Watch HRV and resting HR in the first week of a hot or humid block; expect a dip, and ease off if it lasts beyond 2 weeks.
 
 ## Your heat cost
-- From all your runs, with fitness held fixed ([[running-trends]], 01.12.2026): by minute 45, a dew point of 20 °C adds about 5 bpm (about 17 s/km at equal HR); 28 °C with dry air adds about 1 bpm; 5 °C adds about 3 bpm. Humidity and duration cost more than temperature alone.
+- From all your runs, with fitness held fixed ([[running-trends]], 01.12.2026): by minute 45, a dew point of 20 °C adds about 5 bpm (about 17 s/km at equal HR); 28 °C with dry air adds about 1 bpm; 5 °C adds about 3 bpm. Humidity and duration cost more than temperature alone. Full sun adds only about 1.5 bpm (uncertain). Your watch reads about 1.5 °C warmer in strong sun, so its temperature is a sun gauge rather than an air thermometer; on the Sicily runs (evening, moderate sun) its high readings came from the humid heat on the skin.
 
-## Open questions
-- Does sun add to that? Solar radiation is being back-filled; then the model in [[running-trends]] adds it.
 
 ## Sources
 - Garmin data in `raw/running/garmin/` (runs, Open-Meteo weather, wellness), analysis of 01.12.2026 in [[claude-garmin-analysis-chat-2026-12-01]].
