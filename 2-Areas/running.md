@@ -18,7 +18,7 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 - [[race-plan-2027|Race plan 2027]]: dates, distances, places, start times, registration notes.
 
 ## Run data
-- Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into the Run log in [[running-anchoring-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
+- Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into [[running-run-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
 - Climbs: the sync script finds every climb (≥ 300 m at ≥ 4 %) and computes grade-adjusted pace (GAP, Minetti 2002 energy-cost model), heart rate and blow-up flags (fade in the last third, slowdown in the 500 m after, stop or walk). Purpose: hills are where you have historically quit; holding tempo pace on 60 m over 2 km means roughly 5k-race effort.
 - RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run), filed into the stitch and session logs at ingest.
 - History: the first backfill (01.12.2026) returned 351 runs from 12.07.2024 to 29.11.2026, all with running dynamics (ground contact time, vertical oscillation, vertical ratio, step length, cadence); ground contact time balance is not in any of them. Climbs for these runs come from a one-off "reclimb" run of the workflow.
@@ -26,6 +26,7 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 ## Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]: Lock-in and Push anchors, stitch prevention and protocol, the urge to quit, 8-week build, race day. Open questions, decisions and its to-dos live there.
 - [[running-anchoring-log|Stitch log and session log]]
+- [[running-run-log|Run log and climb log]]: every Garmin run since 12.07.2024 and every climb where you blew up
 
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline.
@@ -62,6 +63,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [x] #todo 🔼 Backfill Garmin history: run the "Garmin sync" workflow manually with a start date — reason: past runs give the baseline for running dynamics 📅 2026-12-13 ✅ 2026-12-01
 
 ## Related
+- [[running-run-log]]
 - [[running-moc]]
 - [[race-plan-2027]]
 - [[running-anchoring-plan]]

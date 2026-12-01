@@ -33,27 +33,14 @@ No entries yet.
 - The anchor fires but feels flat: go back to imagery 3 times a week for two weeks.
 - Week 7 retest: compare RPE at the same pace, not only the finishing time.
 
-## Run log
-Filled at ingest from the daily Garmin sync. Full session and lap data per run in raw/running/garmin/. GCT = ground contact time (ms), VO = vertical oscillation (mm), VR = vertical ratio (%), step length in mm, cadence in steps/min.
-
-| Date | Type | km | Pace /km | HR | Cadence | GCT | GCT balance | VO | VR | Step length |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-No entries yet.
-
-## Climb log
-Filled at ingest from the climbs the sync script finds (≥ 300 m at ≥ 4 %). GAP = grade-adjusted pace (Minetti 2002 energy-cost model; approximate, treadmill-derived). Flags: faded = GAP more than 15 % slower in the last third; slowed after = GAP more than 15 % slower in the 500 m after the climb; stopped/walked = below 1.5 m/s for 10 s. Full list per run in raw/running/garmin/.
-
-| Date | Start km | Length m | Gain m | Grade % | Pace /km | GAP /km | HR start→end | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-No entries yet.
+Runs from the Garmin sync and the climbs where you blew up are in [[running-run-log]].
 
 ## Baseline and retest
 - Week 1 baseline: not yet run.
 - Week 7 retest: not yet run.
 
 ## Related
+- [[running-run-log]]
 - [[running-anchoring-plan]]
 - [[running]]
 - [[running-moc]]

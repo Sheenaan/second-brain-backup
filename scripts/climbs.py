@@ -3,6 +3,9 @@
 GAP uses the energy cost of running by gradient from Minetti et al. (2002), J Appl Physiol 93:1039-1046:
 C(i) = 155.4i^5 - 30.4i^4 - 43.3i^3 + 46.3i^2 + 19.5i + 3.6 (J/kg/m), i = gradient as a fraction.
 A stretch's flat-equivalent distance is its distance x C(i)/C(0); GAP = time / flat-equivalent distance.
+Blow-up flags: faded = GAP in the last third > 15 % slower than in the first third; slowed after = pace in the
+500 m after the climb > 15 % slower than in the 500 m before (descents counted as flat in both); stopped =
+below 1.5 m/s for 10 s in the climb or the 500 m after. Climbs starting in the first km are warm-up, not flagged.
 """
 
 STEP = 10.0          # resampling interval, m
@@ -11,8 +14,9 @@ GRADE_WIN = 100.0    # window for the local gradient, m
 MIN_GRADE = 0.04     # a climb is at least 4 % ...
 MIN_LEN = 300.0      # ... over at least 300 m
 MERGE_GAP = 100.0    # flatter gaps shorter than this do not end a climb
-AFTER = 500.0        # distance checked after the climb for a blow-up
-FADE = 0.15          # GAP slower by more than 15 % counts as a fade
+AFTER = 500.0        # distance compared before and after the climb for a blow-up
+WARMUP = 1000.0      # climbs starting within the first km are warm-up, not flagged
+FADE = 0.15          # more than 15 % slower counts as a fade or slowdown
 STOP_SPEED = 1.5     # m/s; below this for STOP_SECS counts as a stop or walk
 STOP_SECS = 10
 
@@ -66,9 +70,13 @@ def _stopped(raw, t_from, t_to):
     return False
 
 
-def _gap(pts, a, b):
-    """GAP in s/km between resampled indices a and b."""
-    eq = sum(STEP * cost((pts[n + 1][1] - pts[n][1]) / STEP) / cost(0) for n in range(a, b))
+def _gap(pts, a, b, downhill_as_flat=False):
+    """GAP in s/km between resampled indices a and b. With downhill_as_flat, descents get no credit
+    (Minetti's model makes descents look slow, because runners do not exploit the lower energy cost)."""
+    def g(n):
+        i = (pts[n + 1][1] - pts[n][1]) / STEP
+        return max(i, 0.0) if downhill_as_flat else i
+    eq = sum(STEP * cost(g(n)) / cost(0) for n in range(a, b))
     return (pts[b][2] - pts[a][2]) / (eq / 1000) if eq > 0 else None
 
 
@@ -100,17 +108,21 @@ def find_climbs(records):
         third = max(1, (e - s) // 3)
         g_first, g_last = _gap(pts, s, s + third), _gap(pts, e - third, e)
         a_end = min(len(pts) - 1, e + int(AFTER / STEP))
-        g_after = _gap(pts, e, a_end) if a_end > e + 5 else None
+        b_start = s - int(AFTER / STEP)
         g_climb = _gap(pts, s, e)
-        faded = bool(g_first and g_last and g_last > g_first * (1 + FADE))
-        after = bool(g_climb and g_after and g_after > g_climb * (1 + FADE))
-        stop = _stopped(records, pts[s][2], pts[a_end][2])
+        g_after = _gap(pts, e, a_end, downhill_as_flat=True) if a_end > e + 5 else None
+        g_before = _gap(pts, b_start, s, downhill_as_flat=True) if b_start >= 0 else None
+        warmup = pts[s][0] < WARMUP
+        faded = not warmup and bool(g_first and g_last and g_last > g_first * (1 + FADE))
+        after = not warmup and bool(g_before and g_after and g_after > g_before * (1 + FADE))
+        stop = not warmup and _stopped(records, pts[s][2], pts[a_end][2])
         hrs = [p[3] for p in pts[s:e + 1] if p[3] is not None]
         climbs.append({
             "start_km": round(pts[s][0] / 1000, 2), "length_m": round(length), "gain_m": round(gain),
             "grade_pct": round(100 * gain / length, 1), "time_s": round(secs),
             "pace_s_per_km": round(secs / (length / 1000)), "gap_s_per_km": round(g_climb) if g_climb else None,
-            "gap_after_s_per_km": round(g_after) if g_after else None,
+            "gap_before_s_per_km": round(g_before) if g_before else None,
+            "gap_after_s_per_km": round(g_after) if g_after else None, "warmup": warmup,
             "hr_start": round(hrs[0]) if hrs else None, "hr_end": round(hrs[-1]) if hrs else None,
             "hr_max": round(max(hrs)) if hrs else None,
             "faded_in_climb": faded, "slowed_after": after, "stopped_or_walked": stop,
