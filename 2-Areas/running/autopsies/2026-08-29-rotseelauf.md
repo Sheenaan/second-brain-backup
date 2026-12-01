@@ -8,7 +8,7 @@ source: "raw/running/garmin/"
 publish: false
 draft: false
 ---
-# 29.08.2026: Rotseelauf, Ebikon
+# 2026.08.29: Rotseelauf, Ebikon
 
 | Race and weather | |
 | --- | --- |

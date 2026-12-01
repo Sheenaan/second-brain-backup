@@ -8,7 +8,7 @@ source: "raw/running/garmin/"
 publish: false
 draft: false
 ---
-# 12.10.2025: Südwestzipfel-Lauf, Grenzach-Wyhlen
+# 2025.10.12: Südwestzipfel-Lauf, Grenzach-Wyhlen
 
 | Race and weather | |
 | --- | --- |

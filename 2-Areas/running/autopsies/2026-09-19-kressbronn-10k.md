@@ -8,7 +8,7 @@ source: "raw/running/garmin/"
 publish: false
 draft: false
 ---
-# 19.09.2026: 10K Kressbronn am Bodensee
+# 2026.09.19: 10K Kressbronn am Bodensee
 
 | Race and weather | |
 | --- | --- |

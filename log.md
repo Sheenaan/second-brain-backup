@@ -111,3 +111,4 @@ updated: 2026-11-29
 2026-12-01 22:00 | edit | Autopsies: opening data as race/weather and readiness tables | [[2026-05-30-lenzburg-10k]]
 2026-12-01 22:05 | edit | Race analyses: 'Autopsy' dropped from titles; lists newest first grouped by year (MOC, new autopsies/index) | [[running-moc]]
 2026-12-01 22:25 | edit | Heat model with solar radiation (back-fill done); notes and charts updated | [[running-trends]]
+2026-12-01 22:50 | edit | Race page titles and lists as YYYY.MM.DD, newest first | [[running-moc]]
