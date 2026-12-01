@@ -10,7 +10,7 @@ draft: false
 ---
 # Running trends
 
-Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py`; what each one does is in [[run-analyses]]. Solar radiation joins the heat model after the next sync back-fills it.
+Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation joins the heat model after the next sync back-fills it.
 
 ## What the data shows
 1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 1 bpm. Cold costs too: about 3 bpm at 5 °C. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]).
@@ -20,6 +20,18 @@ Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.
 5. Climb effort: hard climbs you add yourself are rare: 23 of 82 climbs outside work steps and recoveries, about 2 a month and 5 minutes. The exception was the Val Gardena trip (08.2026: 31 minutes). So the uphill cap of [[uphill-effort-in-training]] matters mostly on mountain trips.
 6. Readiness: sleep, HRV, resting HR and Body Battery do not separate your best from your worst quality sessions. The better sessions came after somewhat more training (acute:chronic load 1.00 against 0.82): being in rhythm helps, and a low readiness number alone is no reason to skip a session. Small groups (11 sessions each).
 
+## Charts
+Hover over a mark for its values. Rebuilt every Monday at 05:30 with the numbers below.
+
+![[heat-grid.svg]]
+
+![[race-strips.svg]]
+
+![[fitness-timeline.svg]]
+
+![[climb-map.svg]]
+
+<!-- trends:start (written by scripts/trends.py; do not edit by hand) -->
 ## Heat cost model
 
 Heart rate in 1036 steady 500 m stretches from 235 runs (races and recovery jogs left out), explained by grade-adjusted speed, minutes into the run, dew point above 10 °C, air temperature, and heat building up over time (°C above 15 x hours). Fitness is held constant within 3-week blocks, so the effect comes from day-to-day weather changes, not from being fitter in summer. 90 % intervals from resampling whole runs.
@@ -192,6 +204,7 @@ Session quality = average HR in the work stretches against what the heat model e
 Best: 28.07.2025 RGF 20' (-6.0 bpm), 14.09.2025 Buildrun (-4.4 bpm), 22.03.2026 HIIT 2K (-3.9 bpm), 06.07.2025 Lipolitico 1/2 (-3.6 bpm), 16.08.2026 SWSP-LT2 (-3.4 bpm)
 
 Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 29.06.2026 LT2 SCALA (+5.2 bpm), 16.11.2025 RGF 30' (+6.5 bpm), 30.10.2024 Progression Run (+6.8 bpm), 05.07.2026 RGF 1.5/2.5/1.5 (+8.0 bpm)
+<!-- trends:end -->
 
 ## To do
 - [ ] #todo 🔼 Rerun the heat model with solar radiation once the sync has back-filled it — reason: sun is the open question from 01.12.2026 📅 2026-12-04

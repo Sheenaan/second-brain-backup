@@ -105,3 +105,4 @@ updated: 2026-11-29
 2026-12-01 21:10 | edit | VO2max field confirmed by owner; carbon-shoe check added as to-do and open question | [[running-trends]]
 2026-12-01 21:12 | edit | Shoes for past races recorded (carbon only 11.10.2026); shoe to-do for future races | [[running-trends]]
 2026-12-01 21:14 | edit | Shoe to-do removed; decision: races carbon from 11.10.2026, other runs normal | [[running-trends]]
+2026-12-01 21:35 | edit | Four charts added to running trends; weekly rebuild decided (Monday 05:30) | [[running-trends]]

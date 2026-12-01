@@ -45,6 +45,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
 ## Decisions
+- 01.12.2026: Running trends and their four charts rebuild weekly, Monday 05:30, by GitHub Actions (free); Claude updates the summary in [[running-trends]] in the Monday recap only when a conclusion changes (owner). Replaced: on request only.
 - 01.12.2026: Build all six trend analyses: heat cost incl. sun, long-run durability, running-dynamics fatigue signature, VO2max and LT HR against races, climb-effort tracker, load and readiness (owner: "All six"); results in [[running-trends]]. Replaced: proposals pending (same day).
 - 01.12.2026: Running dynamics, VO2max, lactate threshold and health trends are back in scope for analysis (owner: "roll back my choices of items not analysed"); new analyses proposed in [[run-analyses]]. Replaced: no running-dynamics trend analysis; VO2max, LT and health left to the coach's tracker (same day).
 - 01.12.2026: Build all four analyses: blow-up study with personal pacing rules, race and session autopsies, readiness data (sleep, HRV, Body Battery, stress), race-course pacing plans; weather from Open-Meteo at the start and end of each run, watch temperature as fallback (owner: "Build all", "sample also the end"). Climb blow-up flags now ignore planned changes of effort in workouts (88 flags became 13). Replaced: none.
