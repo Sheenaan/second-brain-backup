@@ -109,6 +109,13 @@ Find and list, without fixing:
 - Projects in `1-Projects/` with `updated:` older than 30 days.
 Then propose fixes as a numbered list. Apply only the fixes the owner approves. Fixes to `owner: me` notes remain subject to hard rule 1.
 
+## Routine 4: Weekly running recap
+Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says "running recap".
+1. Run Routine 1 (Ingest) for every `garmin-runs-*.md` and `garmin-climbs-*.md` in `0-Inbox/`.
+2. Write `2-Areas/running-weekly/YYYY-MM-DD-week.md` (date = the Monday the week started) from `templates/running-weekly-recap.md`, covering Monday to Sunday of the week just ended. Use only `running-run-log.md`, `running-anchoring-log.md`, `raw/running/garmin/` and `running-anchoring-plan.md`; never invent RPE, stitch or food data. Anchoring plan week 1 = 07.12.–13.12.2026.
+3. Add the recap at the top of "Weekly recaps" in `running.md`.
+4. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
+
 ## Support for the weekly review
 Trigger: the owner says "weekly review".
 1. List open tasks (`- [ ]`) per project, overdue first.

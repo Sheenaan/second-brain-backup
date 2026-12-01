@@ -23,6 +23,11 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 - RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run), filed into the stitch and session logs at ingest.
 - History: the first backfill (01.12.2026) returned 351 runs from 12.07.2024 to 29.11.2026, all with running dynamics (ground contact time, vertical oscillation, vertical ratio, step length, cadence); ground contact time balance is not in any of them. Climbs for these runs come from a one-off "reclimb" run of the workflow.
 
+## Weekly recaps
+Every Monday at 06:39 the scheduled ingest files the past week's runs and writes a recap here, newest first.
+
+- None yet (first on 07.12.2026, covering 30.11.–06.12.2026).
+
 ## Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]: Lock-in and Push anchors, stitch prevention and protocol, the urge to quit, 8-week build, race day. Open questions, decisions and its to-dos live there.
 - [[running-anchoring-log|Stitch log and session log]]
@@ -37,10 +42,8 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice; goal is now known (10 km), races now in [[race-plan-2027]]; baseline = week 1 test in [[running-anchoring-plan]] 📅 2026-12-20
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
-## Open questions
-- What starts processing: "ingest" on demand or a weekly scheduled run, Monday 07:00 (01.12.2026; Claude recommends weekly).
-
 ## Decisions
+- 01.12.2026: Ingest of synced runs runs weekly as a scheduled task on Mondays at 06:39 (owner: Mondays at 7), followed by a weekly recap note in `2-Areas/running-weekly/`. Replaced: ingest on demand only.
 - 01.12.2026: RPE comes from the watch's post-run prompt; stitch and eating and drinking go into the activity notes in Garmin Connect right after the run (format: `stitch km5 right, 3 min, ran through | banana 60' before, 300 ml water 20' before | RPE half 6`). Replaced: capture method open. Rejected: Claude thread message (extra step).
 - 01.12.2026: Processing of synced runs = run log, subjective data (RPE, stitch, eating and drinking) and a climb log with GAP; VO2max, lactate threshold and health stay with the coach's tracker; no running-dynamics trend analysis (owner: "D would not add much"). Replaced: processing open.
 - 01.12.2026: Garmin runs reach the vault directly from the Garmin Connect Personal API (official key, free since 21.10.2026) via a daily GitHub Actions batch into `0-Inbox/` (owner: fully online, batch, simple, direct to Garmin). Replaced: Intervals.icu as intermediary (same day).
