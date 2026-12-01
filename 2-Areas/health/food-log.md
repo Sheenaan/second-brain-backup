@@ -42,6 +42,8 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 - 01.12.2026: One new Claude thread per day for food logging, to keep each entry cheap. Replaced: one long thread.
 
+- 01.12.2026: Food-log entries are committed straight to `main`, no pull request (owner). Replaced: one PR per entry.
+
 ## Done
 - [x] #todo 🔼 Send a photo of the pear rolls — reason: identify the exact product for the log (assumed) ✅ 2026-11-30
 - [x] #todo 🔼 Send a photo of lunch on 30.11.2026 — reason: record what lunch was (assumed) ✅ 2026-11-30

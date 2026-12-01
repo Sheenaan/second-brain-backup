@@ -89,3 +89,4 @@ updated: 2026-11-29
 2026-12-01 19:56 | ingest | dinner photo saved unchanged to raw/attachments/2026-12-01-dinner-nuggets.jpg; 01.12.2026 dinner logged (Sammeli, 7 Optigal nuggets with BBQ sauce, half red lettuce) | [[2026-12-01-food-log]]
 2026-12-01 19:56 | edit | 01.12.2026 afternoon apple confirmed (owner) | [[2026-12-01-food-log]]
 2026-12-01 19:58 | edit | food log: one thread per day decided | [[food-log]]
+2026-12-01 19:58 | edit | food log: entries go straight to main, no PR (owner) | [[food-log]]
