@@ -16,7 +16,7 @@ concurrency: garmin-sync
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
           OLDEST: ${{ inputs.oldest }}
         run: python scripts/garmin_sync.py
       - name: Commit
+        if: always()   # keep runs already fetched if a long backfill stops part-way
         run: |
           git add -A 0-Inbox raw/running/garmin
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
