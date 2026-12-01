@@ -336,13 +336,13 @@ def extras(client, today):
             if "-climbs" in f.stem or not (FIT / f"{f.stem}.zip").exists():
                 continue
             have = weathermod.weather_file(WEATHER, f.stem)
-            if have and not (have.name == f.name and weathermod.failed(have)):
+            if have and not weathermod.failed(have) and weathermod.has_sun(have):
                 continue
             w = weathermod.weather(fit_messages((FIT / f"{f.stem}.zip").read_bytes()).get("record_mesgs") or [])
-            if have:  # a retry after an Open-Meteo failure: keep the first file, add -2 only if this one worked
+            if have:  # a retry (Open-Meteo failed) or a refetch for sun data: keep the old file, add -3 if this worked
                 if "Open-Meteo failed" in w.get("source", ""):
                     continue
-                out = WEATHER / f"{f.stem}-2.json"
+                out = WEATHER / f"{f.stem}-3.json"
             else:
                 out = WEATHER / f.name
             out.write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")

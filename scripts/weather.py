@@ -1,7 +1,8 @@
 """Weather at the start and end of a run, from Open-Meteo (free, no key; owner's choice 01.12.2026).
 
 Open-Meteo's historical archive (ERA5 reanalysis, hourly) covers the past with a delay of about five days; more recent
-runs use its forecast API, which also serves the recent past. Coordinates are rounded to 0.01° (about 1 km) before
+runs use its forecast API, which also serves the recent past. Solar radiation (shortwave and direct, W/m²) and cloud cover
+were added on 01.12.2026; older files are refetched once into <stem>-3.json. Coordinates are rounded to 0.01° (about 1 km) before
 they leave GitHub. If Open-Meteo cannot be reached, the watch's own temperature over the first and last minute is
 kept instead (it reads high: the sensor sits on the wrist). Standard library only.
 """
@@ -14,7 +15,7 @@ import urllib.request
 ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 FORECAST = "https://api.open-meteo.com/v1/forecast"
 HOURLY = ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "wind_speed_10m",
-          "precipitation"]
+          "precipitation", "shortwave_radiation", "direct_radiation", "cloud_cover"]  # sun added 01.12.2026
 ARCHIVE_DELAY_DAYS = 6
 SEMI = 180 / 2 ** 31  # FIT positions are semicircles
 
@@ -79,14 +80,24 @@ def _at(data, unix):
 
 
 def weather_file(folder, stem):
-    """The run's weather file: a retry file (<stem>-2.json) replaces a first file that fell back to the watch."""
-    retry = folder / f"{stem}-2.json"
-    first = folder / f"{stem}.json"
-    return retry if retry.exists() else (first if first.exists() else None)
+    """The run's newest weather file: <stem>-3.json (refetched with sun data), else <stem>-2.json (a retry after an
+    Open-Meteo failure), else <stem>.json."""
+    for name in (f"{stem}-3.json", f"{stem}-2.json", f"{stem}.json"):
+        if (folder / name).exists():
+            return folder / name
+    return None
 
 
 def failed(path):
     return "Open-Meteo failed" in json.loads(path.read_text()).get("source", "")
+
+
+def has_sun(path):
+    """True if the file has Open-Meteo sun data, or has no Open-Meteo data to add it to (no GPS)."""
+    d = json.loads(path.read_text())
+    if "no GPS" in d.get("source", ""):
+        return True
+    return "shortwave_radiation" in (d.get("start") or {})
 
 
 def weather(records):

@@ -5,3 +5,4 @@ dist/
 .wrangler/
 2-Areas/dnd-vault/
 __pycache__/
+scripts/.cache/
