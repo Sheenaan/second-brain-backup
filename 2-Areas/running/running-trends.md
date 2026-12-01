@@ -13,23 +13,31 @@ draft: false
 Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation joins the heat model after the next sync back-fills it.
 
 ## What the data shows
-1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 1 bpm. Cold costs too: about 3 bpm at 5 °C. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]).
-2. Durability: your long runs drift a median of about 5 bpm from the first to the last third, unchanged from 2024 to 2026; 10 of 17 drift more than 5 bpm. Neither climbing nor warm weather changes that much.
-3. Running dynamics: no fatigue signature. At equal speed, ground contact time does not rise late in races or long runs, nor after hard climbs (about +1 ms). Your original view that dynamics would add little holds; they are not an early warning for you.
-4. VO2max and LT HR: the watch's VO2max overstates your race fitness by 8 to 11.5 points every time (your 10K results convert to VDOT 36–43 against watch values of 47–51; the VO2max field was checked against Garmin Connect by you on 01.12.2026). With the usual gap, today's 48.7 means about 50:51 for a flat, cool 10K. The LT HR jump to 182 in November came while VO2max fell, so treat it with care ([[heart-rate-race-pacing]]).
-5. Climb effort: hard climbs you add yourself are rare: 23 of 82 climbs outside work steps and recoveries, about 2 a month and 5 minutes. The exception was the Val Gardena trip (08.2026: 31 minutes). So the uphill cap of [[uphill-effort-in-training]] matters mostly on mountain trips.
-6. Readiness: sleep, HRV, resting HR and Body Battery do not separate your best from your worst quality sessions. The better sessions came after somewhat more training (acute:chronic load 1.00 against 0.82): being in rhythm helps, and a low readiness number alone is no reason to skip a session. Small groups (11 sessions each).
+1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 1 bpm. Cold costs too: about 3 bpm at 5 °C. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]). **Takeaway:** check the dew point, not just the temperature, in the race forecast; from a dew point of 15 °C, keep your HR targets and accept a slower pace (the heat grid below gives the s/km).
+2. Durability: your long runs drift a median of about 5 bpm from the first to the last third, unchanged from 2024 to 2026; 10 of 17 drift more than 5 bpm. Neither climbing nor warm weather changes that much. **Takeaway:** durability has not improved in two years; longer steady runs (90 minutes or more) are the usual lever in coaching practice (not shown by your data); ask your coach, and recheck the drift after a block of them.
+3. Running dynamics: no fatigue signature. At equal speed, ground contact time does not rise late in races or long runs, nor after hard climbs (about +1 ms). Your original view that dynamics would add little holds; they are not an early warning for you. **Takeaway:** ignore ground contact time and vertical oscillation in races; watch HR and pace instead.
+4. VO2max and LT HR: the watch's VO2max overstates your race fitness by 8 to 11.5 points every time (your 10K results convert to VDOT 36–43 against watch values of 47–51; the VO2max field was checked against Garmin Connect by you on 01.12.2026). With the usual gap, today's 48.7 means about 50:51 for a flat, cool 10K. The LT HR jump to 182 in November came while VO2max fell, so treat it with care ([[heart-rate-race-pacing]]). **Takeaway:** set race pace from your last race's VDOT, not from the watch's VO2max or race predictor, and use the lowest LT HR of the last 4 weeks.
+5. Climb effort: hard climbs you add yourself are rare: 23 of 82 climbs outside work steps and recoveries, about 2 a month and 5 minutes. The exception was the Val Gardena trip (08.2026: 31 minutes). So the uphill cap of [[uphill-effort-in-training]] matters mostly on mountain trips. Measured against the 90 % cap, though, 67 of those 82 added climbs went over it. **Takeaway:** the cap means a real change of habit on long and easy runs: let the pace drop on every climb outside a work step.
+6. Readiness: sleep, HRV, resting HR and Body Battery do not separate your best from your worst quality sessions. The better sessions came after somewhat more training (acute:chronic load 1.00 against 0.82): being in rhythm helps, and a low readiness number alone is no reason to skip a session. Small groups (11 sessions each). **Takeaway:** don't skip or soften a quality session because of a low HRV or Body Battery alone; adjust only when you also feel off.
 
 ## Charts
 Hover over a mark for its values. Rebuilt every Monday at 05:30 with the numbers below.
 
 ![[heat-grid.svg]]
 
+**Takeaway:** up to about 25 °C with a dew point under 10 °C the weather costs you almost nothing. Humidity is what costs: from a dew point of 15 °C you lose 7–11 s/km at equal HR, and at 20 °C 16–18 s/km. Cold costs too (about 9 s/km at 5 °C). On race morning, find the forecast's cell and lower your pace target by its number, or race on HR and let pace follow. All your 10Ks so far fell in the cheap zone, so heat explains none of them.
+
 ![[race-strips.svg]]
+
+**Takeaway:** in the races that started with tall blue bars on km 1–2 (Lenzburg 30.05.2026, Kressbronn 19.09.2026), the bars turned orange later: you paid for the fast start. Your best race, the Südwestzipfel-Lauf 2026, starts orange and ends blue. HR reaches LT by about km 4–6 in every race whatever the start, so the start pace, not the HR, decides whether you hold. Run the first 2 km slightly slower than your target average.
 
 ![[fitness-timeline.svg]]
 
+**Takeaway:** the orange race dots sit 8–11.5 points under the watch line every time, so the watch's VO2max and race predictor are too optimistic for you; your last race is the better guide. LT HR rose steadily from 166 to 175 over two years; the jump to 182 in November breaks that trend and is the number to doubt.
+
 ![[climb-map.svg]]
+
+**Takeaway:** blue points (planned work steps) sit above 95 % as intended. Orange points (added climbs on warm-ups, cool-downs and easy runs) mostly sit between 90 % and 95 %: 67 of 82 are above the 90 % cap. Green points (climbs in recoveries) are often high because HR is still up from the rep. Your target is to move the orange cloud under the 90 % line.
 
 <!-- trends:start (written by scripts/trends.py; do not edit by hand) -->
 ## Heat cost model
