@@ -29,6 +29,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
   - [[2025-10-12-suedwestzipfel-lauf|2025.10.12: Südwestzipfel-Lauf]]
   - [[2025-09-06-zurich-10k|2025.09.06: 10K Zürich]]
   - [[2025-08-02-andezeno-10k|2025.08.02: 10K Andezeno]]
+  - [[2025-04-27-aarau-10k|2025.04.27: 10K Aarau]]
 
 ### Analysis
 - [[run-analyses-criteria|Run analyses criteria: what each analysis does]]

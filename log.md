@@ -120,3 +120,4 @@ updated: 2026-11-29
 2026-12-01 23:50 | edit | CLAUDE.md: verify model choice confirmed by owner | [[CLAUDE]]
 2026-12-01 23:55 | edit | CLAUDE.md: verify runs automatically on changed conclusions (owner chose) | [[CLAUDE]]
 2026-12-01 23:58 | edit | CLAUDE.md: weak ratings must name the missing evidence | [[CLAUDE]]
+2026-12-01 23:40 | ingest | Aarau 10K 27.04.2025 added as a race: race note, races hub, running MOC; blow-up study redone with 8 10Ks, finding 1 on km 1 vs km 2-5, finding 2 reworded, blind verification rerun | [[2025-04-27-aarau-10k]]

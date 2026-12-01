@@ -27,6 +27,7 @@ Your race plans and one analysis per race, newest first. What each analysis cont
 - [[2025-10-12-suedwestzipfel-lauf|2025.10.12: Südwestzipfel-Lauf, Grenzach-Wyhlen]]
 - [[2025-09-06-zurich-10k|2025.09.06: 10K Zürich]]
 - [[2025-08-02-andezeno-10k|2025.08.02: 10K Andezeno]]
+- [[2025-04-27-aarau-10k|2025.04.27: 10K Aarau]]
 
 ## Related
 - [[running]]
