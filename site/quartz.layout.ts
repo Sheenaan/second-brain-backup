@@ -15,7 +15,17 @@ export const sharedPageComponents: SharedLayout = {
 // Explorer: readable names for folders whose lowercase path is an abbreviation (owner's request,
 // 01.12.2026). Display only; paths stay unchanged. The function is serialised to the browser, so it
 // must stay self-contained (no references to outside variables).
+// Dated notes (file names starting YYYY-MM-DD: races, weekly recaps, food-log days) are listed newest first
+// (owner's request, 01.12.2026); everything else stays alphabetical, folders first.
 const explorerOptions = {
+  sortFn: (a: any, b: any) => {
+    if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+    const dated = /^\d{4}-\d{2}-\d{2}/
+    const sa = a.slugSegment ?? ""
+    const sb = b.slugSegment ?? ""
+    if (!a.isFolder && dated.test(sa) && dated.test(sb)) return sb.localeCompare(sa)
+    return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
+  },
   mapFn: (node: any) => {
     const names: Record<string, string> = { bg3: "BG3", dnd: "D&D", "dnd-vault": "D&D vault" }
     if (node.isFolder && names[node.slugSegment]) {

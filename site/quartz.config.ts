@@ -85,7 +85,23 @@ const config: QuartzConfig = {
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
-      Plugin.FolderPage(),
+      // Folder pages: dated notes (file names starting YYYY-MM-DD) newest first, then the rest by title
+      // (owner's request, 01.12.2026). Quartz's default sorts by modified date, which ties for notes updated together.
+      Plugin.FolderPage({
+        sort: (f1: any, f2: any) => {
+          const name = (f: any) => String(f.slug ?? "").split("/").pop() ?? ""
+          const dated = /^\d{4}-\d{2}-\d{2}/
+          const n1 = name(f1)
+          const n2 = name(f2)
+          const d1 = dated.test(n1)
+          const d2 = dated.test(n2)
+          if (d1 && d2) return n2.localeCompare(n1)
+          if (d1 !== d2) return d1 ? -1 : 1
+          const t1 = String(f1.frontmatter?.title ?? n1).toLowerCase()
+          const t2 = String(f2.frontmatter?.title ?? n2).toLowerCase()
+          return t1.localeCompare(t2)
+        },
+      }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
