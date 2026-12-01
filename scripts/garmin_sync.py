@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import zipfile
 
 VAULT = pathlib.Path(__file__).resolve().parent.parent
@@ -142,6 +143,16 @@ def main(client=None):
         client = GarminPersonalApiClient(token.access_token)
     RAW.mkdir(parents=True, exist_ok=True)
     new = []
+    try:
+        fetch_new(client, oldest, today, new)
+    finally:  # a long backfill that stops part-way still gets its inbox note; a rerun resumes after the saved runs
+        if new:
+            print(f"{len(new)} new run(s); wrote {write_note(new, today).relative_to(VAULT)}")
+        else:
+            print(f"No new runs since {oldest}.")
+
+
+def fetch_new(client, oldest, today, new):
     for a in sorted(fetch_runs(client, oldest, today.isoformat()), key=lambda x: x.get("startTimeLocal") or ""):
         start_local = (a.get("startTimeLocal") or "").replace("T", " ")
         f = RAW / f"{start_local[:10]}-{a['activityId']}.json"
@@ -154,10 +165,7 @@ def main(client=None):
         }
         f.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
         new.append((f, rec))
-    if not new:
-        print(f"No new runs since {oldest}.")
-        return
-    print(f"{len(new)} new run(s); wrote {write_note(new, today).relative_to(VAULT)}")
+        time.sleep(1)  # be gentle with Garmin during backfills (no published rate limit)
 
 
 if __name__ == "__main__":

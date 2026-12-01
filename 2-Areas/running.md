@@ -40,6 +40,9 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Backfill Garmin history: run the "Garmin sync" workflow manually with a start date — reason: past runs give the baseline for running dynamics 📅 2026-12-13
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
+## Open questions
+- Processing of synced Garmin runs (01.12.2026): trigger ("ingest" on demand or a weekly scheduled run) and scope (A run log only, B + missing anchor/RPE/stitch, C + weekly summary, D + running-dynamics trend) to be discussed later (owner). Until then, ingest follows the CLAUDE.md rule (run log rows only).
+
 ## Decisions
 - 01.12.2026: Garmin runs reach the vault directly from the Garmin Connect Personal API (official key, free since 21.10.2026) via a daily GitHub Actions batch into `0-Inbox/` (owner: fully online, batch, simple, direct to Garmin). Replaced: Intervals.icu as intermediary (same day).
 - 29.11.2026: Running is handled only in this vault with Claude; Copilot no longer used. Replaced: Copilot chat with its own decision log.
