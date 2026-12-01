@@ -63,3 +63,4 @@ updated: 2026-11-29
 2026-12-01 14:10 | edit | Garmin sync: climb detection with GAP and blow-up flags (scripts/climbs.py), watch RPE and activity notes in the inbox note; Climb log added; processing scope decided (no level D) | [[running-anchoring-log]]
 2026-12-01 13:55 | edit | running: capture decided — watch RPE plus Garmin activity notes for stitch and eating/drinking | [[running]]
 2026-12-01 14:45 | edit | Garmin sync: RPE and notes from the activity detail, personal fields dropped from saved summaries, one-off reclimb mode for the 351 backfilled runs; setup to-dos done | [[running]]
+2026-12-01 15:05 | edit | Garmin sync: original activity files (ZIP with FIT) kept in raw/running/garmin/fit; reclimb saves them for the 351 backfilled runs | [[running]]

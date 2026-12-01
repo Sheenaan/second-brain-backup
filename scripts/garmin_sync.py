@@ -10,6 +10,7 @@ records) with the watch RPE and activity notes from Garmin's summary, and writes
 Environment: GARMIN_PERSONAL_API_KEY (required), OLDEST (YYYY-MM-DD, optional; default 7 days ago),
 RECLIMB=1 (optional: instead of fetching new runs, add climbs to runs saved before climb detection existed;
 writes raw/running/garmin/<date>-<id>-climbs.json and 0-Inbox/garmin-climbs-<today>.md).
+Every downloaded original file is kept in raw/running/garmin/fit/<date>-<id>.zip.
 Packages: garmin-connect-personal-api-python, garmin-fit-sdk (Garmin's official clients).
 """
 import datetime as dt
@@ -25,6 +26,7 @@ from climbs import find_climbs
 
 VAULT = pathlib.Path(__file__).resolve().parent.parent
 RAW = VAULT / "raw" / "running" / "garmin"
+FIT = RAW / "fit"   # Garmin's original activity files, kept as downloaded (ZIP), one per run
 INBOX = VAULT / "0-Inbox"
 DETAIL_LIMIT = 10  # batches up to this size get a lap table per run; larger batches (backfill) get one summary table
 PAGE = 100
@@ -55,6 +57,23 @@ def slim(m):
     if rc is not None:
         out["cadence"] = round((rc + fc) * 2, 1)
     return out
+
+
+def save_fit(date, activity_id, zip_bytes):
+    FIT.mkdir(parents=True, exist_ok=True)
+    f = FIT / f"{date}-{activity_id}.zip"
+    if not f.exists():
+        f.write_bytes(zip_bytes)
+
+
+def get_fit(client, date, activity_id):
+    """The original file from the local copy if saved, else from Garmin (and saved)."""
+    f = FIT / f"{date}-{activity_id}.zip"
+    if f.exists():
+        return f.read_bytes()
+    data = client.download_activity(activity_id)
+    save_fit(date, activity_id, data)
+    return data
 
 
 def decode_fit(zip_bytes):
@@ -223,7 +242,7 @@ def reclimb(client, today):
             if "climbs" in r.get("fit", {}):
                 continue
             from garmin_fit_sdk import Decoder, Stream
-            with zipfile.ZipFile(io.BytesIO(client.download_activity(r["activity_id"]))) as z:
+            with zipfile.ZipFile(io.BytesIO(get_fit(client, r["date"], r["activity_id"]))) as z:
                 data = z.read(next(n for n in z.namelist() if n.lower().endswith(".fit")))
             messages, _ = Decoder(Stream.from_byte_array(bytearray(data))).read()
             climbs = find_climbs(messages.get("record_mesgs") or [])
@@ -268,7 +287,7 @@ def fetch_new(client, oldest, today, new):
             "activity_id": a["activityId"], "name": a.get("activityName") or "Run",
             "type": (a.get("activityType") or {}).get("typeKey"), "date": start_local[:10], "start_local": start_local,
             "subjective": subjective(a, detail), "garmin_summary": {k: v for k, v in a.items() if k not in DROP},
-            "fit": decode_fit(client.download_activity(a["activityId"])),
+            "fit": decode_fit(get_fit(client, start_local[:10], a["activityId"])),
         }
         f.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
         new.append((f, rec))
