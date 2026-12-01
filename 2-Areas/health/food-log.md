@@ -13,7 +13,7 @@ draft: false
 Daily record of what you eat and drink. Scope for now: tracking only. Nutrition analysis follows later, when you decide; the dietary plan will be the reference for it.
 
 ## How to log
-- Tell Claude in a thread what you ate, with photos where useful. Claude writes one note per day in `2-Areas/health/food-log-days/` from `templates/food-log-day.md`.
+- Tell Claude what you ate (one new thread per day), with photos where useful. Claude writes one note per day in `2-Areas/health/food-log-days/` from `templates/food-log-day.md`.
 - Breakfast is assumed to be the baseline below unless you say otherwise.
 - Photos are saved unchanged to `raw/attachments/`; they are not shown on the site.
 
@@ -39,6 +39,10 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 ## Decisions
 - 30.11.2026: Food log as its own Area note with one note per day in `2-Areas/health/food-log-days/`; daily notes are `owner: claude` so Claude can add photos and corrections. Scope: tracking only, analysis later. Replaced: none.
+
+- 01.12.2026: One new Claude thread per day for food logging, to keep each entry cheap. Replaced: one long thread.
+
+- 01.12.2026: Food-log entries are committed straight to `main`, no pull request (owner). Replaced: one PR per entry.
 
 ## Done
 - [x] #todo 🔼 Send a photo of the pear rolls — reason: identify the exact product for the log (assumed) ✅ 2026-11-30
