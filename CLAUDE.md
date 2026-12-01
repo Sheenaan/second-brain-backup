@@ -115,6 +115,39 @@ Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says
 4. Read the rebuilt `running-trends.md`; if a number contradicts its "What the data shows" summary, update that summary and say so in the recap. Otherwise leave it.
 5. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
+## Routine 5: Verify
+Trigger: the owner says "verify" on an analysis note or a structural change. Never run it unasked (token cost).
+Goal: a fresh agent tries to break the finished output, without seeing the reasoning that produced it.
+
+### Blind inputs
+- Start a new subagent. Give it only the inputs below and this routine; never the thread, chat history, `log.md`, commit messages or project memory. Tell it not to read them.
+- Analysis note: the note itself, the notes it cites as sources, the raw data it names, and the script that produced it.
+- Structural change (scripts, workflows, CLAUDE.md, templates, folder moves): the pull request description and diff, and its decision log entry. The entry must state the goal, the assumptions and the rejected alternatives; if one is missing, rate the change `weak` on that ground alone.
+- Model: Opus for both until the owner decides after the Sonnet/Opus test of 01.12.2026 (see the decision log). The owner may name another.
+
+### Checklist for an analysis
+1. List the note's claims: every finding, number and rule it states. Rate each one.
+2. Reproduce: run the named script on the raw data. If the note's numbers are not produced by any committed script, say so; recompute them yourself from the raw data where you can.
+3. Recompute the key numbers: counts, percentages, splits, thresholds. Report each mismatch with both values.
+4. Sample size: count the cases behind each claim. Name any claim drawn from fewer than 10 cases, and any test the note states (p-values, "in every case").
+5. Definitions: check that the measure fits the claim (grade-adjusted vs raw pace, peak vs average HR, start vs whole-run weather) and that bins, cut-offs and filters are not chosen after seeing the data.
+6. Confounders: name what else could explain each finding (another variable moving with it, selection of races or runs, the same runs counted twice).
+7. Known data errors: the watch's temperature reads high in sun and on the wrist; wrist HR lags 1–3 minutes and spikes at starts; GPS distance drifts under trees and between buildings; Garmin's lactate threshold HR is auto-detected and moves over time; weather is for the start point, rounded to about 1 km.
+8. Alternative explanation: for the main conclusion, state one alternative and test it against the data.
+9. Rules drawn from the findings: check that each rule follows from the evidence and that its numbers match.
+
+### Checklist for a structural change
+1. What breaks: name the inputs, files, workflows or notes that fail or change behaviour after the change.
+2. Weakest assumption: name it and say how to test it.
+3. Simpler option: name the simplest alternative that meets the stated goal, and why it was or was not rejected.
+4. Rules: check the change against this file's hard rules and conventions.
+
+### Output
+- Rate each claim `holds`, `weak` (not supported well enough, or uncheckable) or `wrong` (contradicted by the data), with one line of evidence each.
+- Analysis note: add a `## Verification` section before `## To do` (or the next tracking section) with the date, the model, one line per claim, and what was not checked. Leave the rest of the note unchanged.
+- Structural change: post the same list as a comment on the pull request.
+- Anything rated `wrong` goes back to the thread that produced it for a fix; the checker does not fix it.
+
 ## Support for the weekly review
 Trigger: the owner says "weekly review".
 1. List open tasks (`- [ ]`) per project, overdue first.
