@@ -18,6 +18,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 ### Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]
 - [[running-anchoring-log|Anchoring plan: stitch log and session log]]
+- [[running-run-log|Run log and climb log]]
 - [[self-talk|Self-talk]]
 - [[pre-performance-routine|Pre-performance routine]]
 - [[pettlep-imagery|PETTLEP imagery]]

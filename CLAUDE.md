@@ -77,8 +77,8 @@ Trigger: the owner says "ingest", or a scheduled run.
 2. For each item:
    - Article, PDF, book or video: create a note in `3-Resources/sources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
    - Recipe scan or text: follow "Recipe transcription" below.
-   - Garmin runs note (`garmin-runs-*.md`), all in `running-anchoring-log.md`: one Run log row per run; one Climb log row per climb (in a backfill, only flagged climbs); a Stitch log row for each stitch in the Garmin activity notes; RPE, pace and anchor data into the Session log for quality sessions. Copy the owner's notes faithfully; never invent RPE, stitch, food or anchor data, and list quality sessions that lack them for the owner. Then remove the inbox note (the raw JSON stays).
-   - Garmin climbs note (`garmin-climbs-*.md`): one Climb log row per flagged climb in `running-anchoring-log.md`, then remove the inbox note.
+   - Garmin runs note (`garmin-runs-*.md`): in `running-run-log.md`, one Run log row per run and one Climb log row per flagged climb (warm-up climbs are never flagged); in `running-anchoring-log.md`, a Stitch log row for each stitch in the Garmin activity notes, and RPE, pace and anchor data into the Session log for quality sessions. Copy the owner's notes faithfully; never invent RPE, stitch, food or anchor data, and list quality sessions that lack them for the owner. Then remove the inbox note (the raw JSON stays).
+   - Garmin climbs note (`garmin-climbs-*.md`): one Climb log row per flagged climb in `running-run-log.md`, then remove the inbox note. The first reclimb run (01.12.2026) used superseded flags; its climbs were recomputed from the original files.
    - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
    - Task or project idea: do not file it. List it in your reply for the owner to decide.
 3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.

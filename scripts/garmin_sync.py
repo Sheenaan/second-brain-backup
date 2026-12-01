@@ -112,15 +112,17 @@ def subjective(a, detail=None):
 
 
 def climb_rows(climbs, first=None):
-    head = ["Start km", "m", "Gain m", "Grade %", "Pace", "GAP", "GAP 500 m after", "HR start→end", "Flags"]
+    head = ["Start km", "m", "Gain m", "Grade %", "Pace", "GAP", "Before → after", "HR start→end", "Flags"]
     if first:
         head = [first] + head
     out = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for c in climbs:
         flags = ", ".join(n for k, n in (("faded_in_climb", "faded"), ("slowed_after", "slowed after"),
-                                         ("stopped_or_walked", "stopped/walked")) if c.get(k)) or "held"
+                                         ("stopped_or_walked", "stopped/walked")) if c.get(k)) \
+            or ("warm-up" if c.get("warmup") else "held")
         cells = [num(c["start_km"], 2), str(c["length_m"]), str(c["gain_m"]), num(c["grade_pct"]),
-                 hms(c["pace_s_per_km"]), hms(c["gap_s_per_km"]), hms(c["gap_after_s_per_km"]),
+                 hms(c["pace_s_per_km"]), hms(c["gap_s_per_km"]),
+                 f"{hms(c.get('gap_before_s_per_km'))} → {hms(c['gap_after_s_per_km'])}",
                  f"{c['hr_start'] or ''}→{c['hr_end'] or ''}", flags]
         out.append("| " + " | ".join(([c["date"]] if first else []) + cells) + " |")
     return out
@@ -179,7 +181,8 @@ def write_note(new, today):
         f"{len(new)} new run(s) from Garmin Connect. Full session and lap data per run in raw/running/garmin/. "
         "GCT = ground contact time, VO = vertical oscillation, VR = vertical ratio. "
         "Climbs: ≥ 300 m at ≥ 4 %; GAP = grade-adjusted pace (Minetti 2002); flags: GAP > 15 % slower in the last third "
-        "(faded) or in the 500 m after (slowed after), or below 1.5 m/s for 10 s (stopped/walked).", "",
+        "(faded), pace in the 500 m after > 15 % slower than in the 500 m before, descents as flat (slowed after), "
+        "or below 1.5 m/s for 10 s (stopped/walked); climbs in the first km are warm-up.", "",
     ]
     if missing:
         lines += [f"Running dynamics missing in {len(missing)} run(s): not in Garmin's file.", ""]
@@ -261,8 +264,7 @@ def reclimb(client, today):
                      "tags: [running]", 'source: "raw/running/garmin/"', "publish: false", "draft: false", "---",
                      f"# Garmin climbs added {today.strftime('%d.%m.%Y')}", "",
                      f"Climbs for {len(done)} earlier runs: {total} climbs (≥ 300 m at ≥ 4 %), {len(blown)} with a "
-                     "blow-up flag. GAP = grade-adjusted pace (Minetti 2002). Flags: GAP > 15 % slower in the last "
-                     "third (faded) or in the 500 m after (slowed after), or below 1.5 m/s for 10 s (stopped/walked). "
+                     "blow-up flag. GAP = grade-adjusted pace (Minetti 2002). Flags: see scripts/climbs.py. "
                      "All climbs per run in raw/running/garmin/*-climbs.json.", "",
                      "## Climbs with a blow-up flag", ""]
             lines += climb_rows(blown, "Date") if blown else ["None."]

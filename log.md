@@ -64,3 +64,6 @@ updated: 2026-11-29
 2026-12-01 13:55 | edit | running: capture decided — watch RPE plus Garmin activity notes for stitch and eating/drinking | [[running]]
 2026-12-01 14:45 | edit | Garmin sync: RPE and notes from the activity detail, personal fields dropped from saved summaries, one-off reclimb mode for the 351 backfilled runs; setup to-dos done | [[running]]
 2026-12-01 15:05 | edit | Garmin sync: original activity files (ZIP with FIT) kept in raw/running/garmin/fit; reclimb saves them for the 351 backfilled runs | [[running]]
+2026-12-01 15:45 | ingest | Garmin backfill: 351 runs (12.07.2024–29.11.2026) into the new Run log; 35 flagged climbs into the Climb log; both inbox notes removed | [[running-run-log]]
+2026-12-01 15:45 | edit | climb flags corrected: "slowed after" now compares pace before and after the climb with descents as flat (first version flagged 85 % of climbs), climbs in the first km are warm-up; backfill climbs recomputed from the original files | [[running-run-log]]
+2026-12-01 15:45 | edit | Run log and Climb log moved from running-anchoring-log to the new running-run-log; links in running, running-moc, CLAUDE.md | [[running-anchoring-log]]
