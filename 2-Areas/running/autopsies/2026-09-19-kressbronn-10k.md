@@ -10,9 +10,25 @@ draft: false
 ---
 # Autopsy 19.09.2026: 10K Kressbronn am Bodensee
 
-9.97 km in 49:20 · elevation gain 55 m · LT HR 175 · weather 18.9 °C → 19.8 °C, feels like 19.4 → 20.2 °C, humidity 67.2 → 60.9 %, dew point 12.6 °C, wind 4.9 km/h (Open-Meteo archive)
+| Race and weather | |
+| --- | --- |
+| Distance and time | 9.97 km in 49:20 |
+| Elevation gain | 55 m |
+| LT HR (watch) | 175 bpm |
+| Air temperature, start → end | 18.9 → 19.8 °C |
+| Feels like | 19.4 → 20.2 °C |
+| Humidity | 67.2 → 60.9 % |
+| Dew point | 12.6 °C |
+| Wind | 4.9 km/h |
+| Weather source | Open-Meteo archive |
 
-Readiness: sleep 7.9 h (score 80) · HRV 50 ms (normal 38–53, balanced) · resting HR 51 · Body Battery at the start 88 · training load of the 7 days before 366.
+| Readiness | |
+| --- | --- |
+| Sleep | 7.9 h (score 80) |
+| HRV | 50 ms (normal 38–53, balanced) |
+| Resting HR | 51 bpm |
+| Body Battery at the start | 88 |
+| Training load, 7 days before | 366 |
 
 ## Verdict
 

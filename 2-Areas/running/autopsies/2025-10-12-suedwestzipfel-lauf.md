@@ -10,9 +10,24 @@ draft: false
 ---
 # Autopsy 12.10.2025: Südwestzipfel-Lauf, Grenzach-Wyhlen
 
-10.05 km in 49:59 · elevation gain 36 m · LT HR 171 · weather 14.2 °C → 15.2 °C, feels like 12.9 → 14.2 °C, humidity 68.5 → 63.9 %, dew point 8.5 °C, wind 6.1 km/h (Open-Meteo archive)
+| Race and weather | |
+| --- | --- |
+| Distance and time | 10.05 km in 49:59 |
+| Elevation gain | 36 m |
+| LT HR (watch) | 171 bpm |
+| Air temperature, start → end | 14.2 → 15.2 °C |
+| Feels like | 12.9 → 14.2 °C |
+| Humidity | 68.5 → 63.9 % |
+| Dew point | 8.5 °C |
+| Wind | 6.1 km/h |
+| Weather source | Open-Meteo archive |
 
-Readiness: sleep 5.2 h (score 68) · HRV 41 ms (normal 41–62, balanced) · resting HR 51 · training load of the 7 days before 503.
+| Readiness | |
+| --- | --- |
+| Sleep | 5.2 h (score 68) |
+| HRV | 41 ms (normal 41–62, balanced) |
+| Resting HR | 51 bpm |
+| Training load, 7 days before | 503 |
 
 ## Verdict
 

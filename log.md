@@ -108,3 +108,4 @@ updated: 2026-11-29
 2026-12-01 21:35 | edit | Four charts added to running trends; weekly rebuild decided (Monday 05:30) | [[running-trends]]
 2026-12-01 21:45 | edit | Takeaways added to each chart and analysis | [[running-trends]]
 2026-12-01 21:55 | edit | Takeaways added to the seven race autopsies; race-strips takeaway corrected (LT crossing depends on the start) | [[running-trends]]
+2026-12-01 22:00 | edit | Autopsies: opening data as race/weather and readiness tables | [[2026-05-30-lenzburg-10k]]
