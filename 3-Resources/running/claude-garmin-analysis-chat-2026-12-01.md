@@ -35,6 +35,7 @@ A Claude thread on 01.12.2026 that connected your Garmin runs to the vault and b
 - [[heart-rate-race-pacing]]
 
 ## Related
+- [[run-analyses]]
 - [[running-moc]]
 - [[running]]
 - [[blowup-study]]
