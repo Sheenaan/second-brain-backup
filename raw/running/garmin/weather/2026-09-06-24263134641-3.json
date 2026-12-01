@@ -1,0 +1,35 @@
+{
+ "watch": {
+  "start_c": 27.0,
+  "end_c": 26.0
+ },
+ "start": {
+  "temperature_2m": 25.2,
+  "relative_humidity_2m": 40.4,
+  "dew_point_2m": 10.6,
+  "apparent_temperature": 24.1,
+  "wind_speed_10m": 8.6,
+  "precipitation": 0.0,
+  "shortwave_radiation": 314.8,
+  "direct_radiation": 239.9,
+  "cloud_cover": 8.6,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2026-09-06T16:10:52+00:00"
+ },
+ "end": {
+  "temperature_2m": 23.4,
+  "relative_humidity_2m": 44.6,
+  "dew_point_2m": 10.8,
+  "apparent_temperature": 22.4,
+  "wind_speed_10m": 7.8,
+  "precipitation": 0.0,
+  "shortwave_radiation": 85.0,
+  "direct_radiation": 54.5,
+  "cloud_cover": 0.7,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2026-09-06T17:39:19+00:00"
+ },
+ "source": "Open-Meteo archive"
+}

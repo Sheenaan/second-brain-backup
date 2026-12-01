@@ -1,0 +1,35 @@
+{
+ "watch": {
+  "start_c": 24.3,
+  "end_c": 16.9
+ },
+ "start": {
+  "temperature_2m": 11.0,
+  "relative_humidity_2m": 89.4,
+  "dew_point_2m": 9.3,
+  "apparent_temperature": 10.6,
+  "wind_speed_10m": 1.1,
+  "precipitation": 0.0,
+  "shortwave_radiation": 14.5,
+  "direct_radiation": 5.4,
+  "cloud_cover": 100.0,
+  "lat": 47.38,
+  "lon": 8.57,
+  "time_utc": "2025-10-08T17:27:49+00:00"
+ },
+ "end": {
+  "temperature_2m": 11.4,
+  "relative_humidity_2m": 91.7,
+  "dew_point_2m": 10.0,
+  "apparent_temperature": 11.0,
+  "wind_speed_10m": 2.2,
+  "precipitation": 0.0,
+  "shortwave_radiation": 0.0,
+  "direct_radiation": 0.0,
+  "cloud_cover": 100.0,
+  "lat": 47.39,
+  "lon": 8.55,
+  "time_utc": "2025-10-08T18:13:10+00:00"
+ },
+ "source": "Open-Meteo archive"
+}
