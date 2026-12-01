@@ -2,7 +2,7 @@
 
   python scripts/trends.py build            decode every run once into scripts/.cache/trends.json (about 3 min)
   python scripts/trends.py heat|durability|dynamics|fitness|climbs|readiness|all
-  python scripts/trends.py note             rewrite the generated part of 2-Areas/running/running-trends.md
+  python scripts/trends.py note             rewrite the generated part of 2-Areas/running/analysis/running-trends.md
 
 Building blocks
 - Steady windows: 500 m stretches from 1.5 km on, inside one lap, at even speed (variation under 10 %) and close to
@@ -586,7 +586,7 @@ def readiness(runs, wins, _c):
     return "\n".join(out), rows
 
 
-NOTE = pathlib.Path(__file__).resolve().parent.parent / "2-Areas" / "running" / "running-trends.md"
+NOTE = pathlib.Path(__file__).resolve().parent.parent / "2-Areas" / "running" / "analysis" / "running-trends.md"
 START, END = "<!-- trends:start (written by scripts/trends.py; do not edit by hand) -->", "<!-- trends:end -->"
 
 

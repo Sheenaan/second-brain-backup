@@ -41,4 +41,4 @@ Does training in heat (Sicily, 08.–19.06.2026) make you stronger, or is it jus
 - [[running-moc]]
 - [[heart-rate-race-pacing]]
 - [[uphill-effort-in-training]]
-- [[run-analyses]]
+- [[run-analyses-criteria]]

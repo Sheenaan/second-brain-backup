@@ -140,6 +140,10 @@ def resolve(target: str, by_name: dict, by_rel: dict):
     return hits[0] if len(hits) == 1 else (hits if hits else None)
 
 
+ASSET_RE = re.compile(r"\.(svg|png|jpe?g|gif|webp|pdf)$", re.I)
+ASSETS = {p.name for p in ROOT.rglob("*") if p.is_file() and ASSET_RE.search(p.name) and ".git" not in p.parts}
+
+
 def build_report(notes: list[Note]) -> tuple[str, str]:
     today = dt.datetime.now(ZoneInfo("Europe/Zurich"))
     by_name: dict[str, list[Note]] = defaultdict(list)
@@ -155,6 +159,8 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
             if t.startswith(EXTERNAL_PREFIXES):
                 continue
             r = resolve(t, by_name, by_rel)
+            if r is None and ASSET_RE.search(t) and t.split("/")[-1] in ASSETS:
+                continue  # an embedded chart or image that exists in the vault
             if r is None:
                 broken.append(f"`{n.rel}` → `[[{t}]]`")
             elif isinstance(r, list):

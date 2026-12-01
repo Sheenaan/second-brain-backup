@@ -10,7 +10,7 @@ draft: false
 ---
 # Running trends
 
-Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation is in the heat model since 01.12.2026.
+Six trend analyses over all 351 runs from 12.07.2024 to 29.11.2026, built on 01.12.2026 (your choice: "All six"). Produced by `scripts/trends.py` and `scripts/charts.py`, rebuilt every Monday at 05:30 (your choice, 01.12.2026); what each one does is in [[run-analyses-criteria]]. The summary below is written by Claude and updated in the Monday recap when a conclusion changes. Solar radiation is in the heat model since 01.12.2026.
 
 ## What the data shows
 1. Heat: dry heat costs you little over a 10K; humidity and duration cost more. A dew point of 20 °C (Sicily) adds about 5 bpm by minute 45, worth about 17 s/km at equal HR; 28 °C with dry air (Lenzburg 30.05.2026) adds only about 0.5 bpm. Cold costs too: about 3 bpm at 5 °C. Sun adds little: about 0.2 bpm per 100 W/m², so full sun (about 800 W/m²) is worth roughly 1.5 bpm, and that effect is uncertain (its interval includes zero). The watch does feel the sun: at the same air temperature it reads about 1.5 °C warmer in strong sun (600 W/m² or more) and 0.5 °C cooler under cloud. The dew-point effect is uncertain (its interval includes zero); the heat-over-time effect is clearer. Lenzburg's blow-up came from pacing more than from the heat ([[blowup-study]]). **Takeaway:** check the dew point, not just the temperature, in the race forecast; from a dew point of 15 °C, keep your HR targets and accept a slower pace (the heat grid below gives the s/km).
@@ -232,7 +232,7 @@ Worst: 10.05.2026 Lipolitico 1/3 (+5.1 bpm), 06.09.2026 LT2-SWSP (+5.1 bpm), 30.
 
 ## Related
 - [[running]]
-- [[run-analyses]]
+- [[run-analyses-criteria]]
 - [[running-moc]]
 - [[heat-acclimatisation]]
 - [[uphill-effort-in-training]]

@@ -89,8 +89,8 @@ const config: QuartzConfig = {
       // (owner's request, 01.12.2026). Quartz's default sorts by modified date, which ties for notes updated together.
       Plugin.FolderPage({
         sort: (f1: any, f2: any) => {
-          const name = (f: any) => String(f.slug ?? "").split("/").pop() ?? ""
-          const dated = /^\d{4}-\d{2}-\d{2}/
+          const name = (f: any) => String(f.slug ?? "").replace(/\/index$/, "").split("/").pop() ?? ""
+          const dated = /^\d{4}(-\d{2}-\d{2})?$|^\d{4}-\d{2}-\d{2}/
           const n1 = name(f1)
           const n2 = name(f2)
           const d1 = dated.test(n1)

@@ -8,7 +8,7 @@ source: "[[claude-garmin-analysis-chat-2026-12-01]]"
 publish: false
 draft: false
 ---
-# Run analyses
+# Run analyses criteria
 
 What each analysis of your Garmin runs does, what it uses, when it runs and where its results go. Chosen and built on 01.12.2026 (see [[claude-garmin-analysis-chat-2026-12-01]]). The scripts are in `scripts/` in the repository.
 
@@ -47,7 +47,7 @@ What each analysis of your Garmin runs does, what it uses, when it runs and wher
   - A check against each of your [[climb-pacing-rules]].
   - Every climb, and a km-by-km table.
 - **When:** the daily sync adds one to the inbox note for any run whose name or Garmin event type marks it as a race. Ask "autopsy <date>" for any other run.
-- **Where:** `autopsies/` in this area; listed in [[running-moc]].
+- **Where:** `races/<year>/` in this area; listed in [[races|Races]] and [[running-moc]].
 - **Limits:** race detection relies on the run's name (e.g. "10K", "Lauf") or Garmin's "race" type. Pre-race shakeouts named "Pre-Gara" are excluded.
 
 ## 3. Blow-up study (on request: "refresh blow-up study")

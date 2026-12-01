@@ -1,7 +1,7 @@
 """Four SVG charts for the running notes, from the trend analyses (owner's choice 01.12.2026).
 
   python scripts/trends.py build      (once, decodes every run)
-  python scripts/charts.py            writes 2-Areas/running/charts/*.svg
+  python scripts/charts.py            writes 2-Areas/running/analysis/charts/*.svg
 
 1. heat-grid.svg       extra HR at minute 45 by air temperature and dew point, with your races marked
 2. race-strips.svg     every 10K: km-by-km pace against the race average, and HR as % of LT, climbs shaded
@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import run_analysis as ra  # noqa: E402
 import trends as T  # noqa: E402
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "2-Areas" / "running" / "charts"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "2-Areas" / "running" / "analysis" / "charts"
 FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 STYLE = """<style>
 svg{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;
