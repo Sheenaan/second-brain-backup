@@ -1,0 +1,38 @@
+{
+ "activity_id": 16479369075,
+ "date": "2024-07-18",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 1280,
+   "gain_m": 82,
+   "grade_pct": 6.4,
+   "time_s": 671,
+   "pace_s_per_km": 524,
+   "gap_s_per_km": 374,
+   "gap_after_s_per_km": 561,
+   "hr_start": 71,
+   "hr_end": 146,
+   "hr_max": 148,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": true
+  },
+  {
+   "start_km": 3.21,
+   "length_m": 300,
+   "gain_m": 12,
+   "grade_pct": 4.0,
+   "time_s": 101,
+   "pace_s_per_km": 336,
+   "gap_s_per_km": 272,
+   "gap_after_s_per_km": 417,
+   "hr_start": 132,
+   "hr_end": 159,
+   "hr_max": 159,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  }
+ ]
+}

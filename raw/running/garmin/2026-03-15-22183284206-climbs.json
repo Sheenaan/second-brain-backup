@@ -1,0 +1,54 @@
+{
+ "activity_id": 22183284206,
+ "date": "2026-03-15",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 970,
+   "gain_m": 44,
+   "grade_pct": 4.6,
+   "time_s": 413,
+   "pace_s_per_km": 425,
+   "gap_s_per_km": 333,
+   "gap_after_s_per_km": 469,
+   "hr_start": 82,
+   "hr_end": 149,
+   "hr_max": 152,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  },
+  {
+   "start_km": 2.92,
+   "length_m": 300,
+   "gain_m": 13,
+   "grade_pct": 4.4,
+   "time_s": 128,
+   "pace_s_per_km": 427,
+   "gap_s_per_km": 337,
+   "gap_after_s_per_km": 471,
+   "hr_start": 144,
+   "hr_end": 150,
+   "hr_max": 152,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  },
+  {
+   "start_km": 5.16,
+   "length_m": 300,
+   "gain_m": 14,
+   "grade_pct": 4.5,
+   "time_s": 129,
+   "pace_s_per_km": 431,
+   "gap_s_per_km": 338,
+   "gap_after_s_per_km": 475,
+   "hr_start": 148,
+   "hr_end": 152,
+   "hr_max": 154,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  }
+ ]
+}

@@ -18,7 +18,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 - None.
 
 ## Due by 06.12.2026
-- ⏫ Create the Garmin Personal API key, save it as repo secret · [[running]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
 - 🔼 Read the anchoring plan (06.12.) · [[running-anchoring-plan]]
@@ -26,7 +25,6 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 ## Due by 13.12.2026
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
-- 🔼 Backfill Garmin history with a manual sync run · [[running]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
 - 🔼 Start the stitch log, first run of week 1 (07.12.) · [[running-anchoring-plan]]
 - 🔼 Week 1 design: phrases, cues, physical cue · [[running-anchoring-plan]]

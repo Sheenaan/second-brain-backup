@@ -14,19 +14,20 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 ## Vault structure
 - `0-Inbox/`: unprocessed captures from the owner. Process and empty it during ingest.
 - `1-Projects/`: one note per project. A project has a goal and an end date.
-- `2-Areas/`: one note per ongoing responsibility with no end date (e.g. health, finances).
-- `3-Resources/`: the wiki. You maintain it.
-  - `MOCs/`: maps of content (hub notes). `home-moc.md` is the master catalogue and links every other MOC.
-  - `concepts/`: one idea, technique or term per note.
-  - `recipes/`: one recipe per note.
-  - `sources/`: one summary note per ingested source (article, book, PDF, video).
+- `2-Areas/`: ongoing responsibilities with no end date (e.g. health, finances). An area with 2 or more notes gets its own folder (`health/`, `running/`, `dnd/`) holding a hub note named after the area (`health.md`, `running.md`, `dnd.md`); a single-note area stays at the top (`personal.md`). `todo-overview.md` stays at the top.
+- `3-Resources/`: the wiki. You maintain it. `home-moc.md` sits at the top: it is the master catalogue and links every other MOC.
+  - One folder per topic (`bg3/`, `running/`, `cooking/`, `reading/`), holding that topic's MOC (`<topic>-moc.md`) and its concept, recipe and source notes. The note type lives in the `type:` frontmatter field, not in the folder.
+  - Concept note: one idea, technique or term. Recipe note: one recipe. Source note: one summary per ingested source (article, book, PDF, video).
+  - Inside a topic folder, create a type subfolder (e.g. `bg3/guides/`, `cooking/recipes/`) only when 10 or more notes of one type share the topic. Say so in your reply.
+  - A note that fits no topic folder stays at the top of `3-Resources/` until 2 or more notes share its topic; then create the topic folder and its MOC, and say so in your reply.
 - `4-Archive/`: finished projects and inactive notes.
 - `raw/`: original files (scans, PDFs, clippings). `raw/attachments/` holds images.
 - `output/`: answers, briefs and drafts you produce on request.
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
-- `2-Areas/dnd-vault/`: the D&D campaign repo `Sheenaan/TST-goes-DND`, fetched into this path by `site/build.sh` at each site build (not stored in this repo, not a submodule: Cloudflare cannot clone private submodules). Read it from that repo. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd.md`.
-- `scripts/` and `.github/workflows/`: automation. `garmin-sync.yml` runs `scripts/garmin_sync.py` daily (04:15 Zurich): it pulls new runs from the Garmin Connect Personal API (official key, secret `GARMIN_PERSONAL_API_KEY`), decodes each FIT file incl. running dynamics, finds climbs with grade-adjusted pace (`scripts/climbs.py`), picks up the watch RPE and activity notes, and writes `raw/running/garmin/` (one JSON per run: session, laps, climbs, subjective fields) and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. Not on the site. Change only on the owner's instruction.
+- `2-Areas/dnd-vault/`: the D&D campaign repo `Sheenaan/TST-goes-DND`, fetched into this path by `site/build.sh` at each site build (not stored in this repo, not a submodule: Cloudflare cannot clone private submodules). Read it from that repo. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd/dnd.md`.
+- `scripts/` and `.github/workflows/`: automation. `garmin-sync.yml` runs `scripts/garmin_sync.py` daily (04:15 Zurich): it pulls new runs from the Garmin Connect Personal API (official key, secret `GARMIN_PERSONAL_API_KEY`), decodes each FIT file incl. running dynamics, finds climbs with grade-adjusted pace (`scripts/climbs.py`), picks up the watch RPE and activity notes, and writes `raw/running/garmin/` (one JSON per run: session, laps, climbs, subjective fields) plus Garmin's original activity file per run in `raw/running/garmin/fit/` and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. A manual run with `reclimb` adds climbs to runs saved before climb detection existed (`<date>-<id>-climbs.json`, inbox note `garmin-climbs-<date>.md`). Not on the site. Change only on the owner's instruction.
+- Structure checks: `.github/workflows/vault-lint.yml` runs `scripts/vault_lint.py` on every push to `main` and every Monday. It writes `output/vault-health.md` (on the site) with broken links, orphans, notes in no MOC, frontmatter errors, single-use tags, tags that repeat their folder, oversized MOCs and folders, and stale projects. Never edit that file by hand; the monthly lint starts from it.
 - `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works
@@ -41,12 +42,10 @@ Every push to `main` rebuilds a Quartz site on Cloudflare Workers (`wrangler.jso
 - When an ingested item looks like a gift or surprise, set `draft: true` and say so in your reply. Ask if unsure.
 - `draft: true` only hides a note from the site; it stays visible in the GitHub repository.
 
-Create a new subfolder in `3-Resources/` only when at least 5 notes share a type that fits no existing folder. Say so in your reply.
-
 ## Note conventions
 - File names: kebab-case, English, no dates unless the note is dated by nature (e.g. `2026-11-29-weekly-review.md`).
 - Links: Obsidian wikilinks `[[file-name]]` or `[[file-name|Display text]]`. No Markdown links between vault notes.
-- Folders say how actionable a note is. Tags and links say what it is about. Never duplicate a folder name as a tag.
+- Top-level folders say how actionable a note is; subfolders say its main topic. Tags and links carry secondary topics and cross-cutting themes (e.g. `sport-psychology`). Never repeat the note's folder name as a tag.
 - Tags: lowercase, hyphenated, hierarchical where useful (`cuisine/italian`, `course/main`, `ingredient/rice`). Reuse existing tags before creating new ones; check with a search first.
 - Every note starts with YAML frontmatter:
 
@@ -75,9 +74,10 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
 Trigger: the owner says "ingest", or a scheduled run.
 1. List new files in `0-Inbox/` and new files in `raw/` not yet referenced by any `source:` field.
 2. For each item:
-   - Article, PDF, book or video: create a note in `3-Resources/sources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
+   - Article, PDF, book or video: create a source note in the matching topic folder of `3-Resources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
    - Recipe scan or text: follow "Recipe transcription" below.
-   - Garmin runs note (`garmin-runs-*.md`), all in `running-anchoring-log.md`: one Run log row per run; one Climb log row per climb (in a backfill, only flagged climbs); a Stitch log row for each stitch in the Garmin activity notes; RPE, pace and anchor data into the Session log for quality sessions. Copy the owner's notes faithfully; never invent RPE, stitch, food or anchor data, and list quality sessions that lack them for the owner. Then remove the inbox note (the raw JSON stays).
+   - Garmin runs note (`garmin-runs-*.md`): in `running-run-log.md`, one Run log row per run and one Climb log row per flagged climb (warm-up climbs are never flagged); in `running-anchoring-log.md`, a Stitch log row for each stitch in the Garmin activity notes, and RPE, pace and anchor data into the Session log for quality sessions. Copy the owner's notes faithfully; never invent RPE, stitch, food or anchor data, and list quality sessions that lack them for the owner. Then remove the inbox note (the raw JSON stays).
+   - Garmin climbs note (`garmin-climbs-*.md`): one Climb log row per flagged climb in `running-run-log.md`, then remove the inbox note. The first reclimb run (01.12.2026) used superseded flags; its climbs were recomputed from the original files.
    - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
    - Task or project idea: do not file it. List it in your reply for the owner to decide.
 3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.
@@ -85,7 +85,7 @@ Trigger: the owner says "ingest", or a scheduled run.
 5. Report: notes created, notes updated, MOCs touched, items left for the owner.
 
 ### Recipe transcription
-- Create one file per recipe in `3-Resources/recipes/`, named after the title in kebab-case, from `templates/recipe.md`.
+- Create one file per recipe in `3-Resources/cooking/` (in `cooking/recipes/` once 10 recipes exist), named after the title in kebab-case, from `templates/recipe.md`.
 - Fill frontmatter: title, source, servings, prep_time, cook_time, tags (`cuisine/…`, `course/…`, `ingredient/…`).
 - Ingredients: bulleted list in metric units. If you convert, keep the original unit in brackets.
 - Method: numbered steps. Notes: anything else on the page.
@@ -101,12 +101,17 @@ Trigger: the owner asks a question about the vault's content.
 ## Routine 3: Lint (monthly)
 Trigger: the owner says "lint", or a scheduled monthly run.
 Find and list, without fixing:
-- Orphan notes (no incoming links) and broken wikilinks.
-- Duplicate or near-duplicate notes, and contradictions between notes.
-- MOCs with more than 30 entries that should be split.
-- Notes with missing or invalid frontmatter, and tags used only once.
-- Projects in `1-Projects/` with `updated:` older than 30 days.
+1. Start from `output/vault-health.md` (written by `scripts/vault_lint.py`): it already lists orphans, broken wikilinks, notes in no MOC, missing or invalid frontmatter, tags used only once, tags that repeat their folder, MOCs over 30 entries, folders over 15 notes at one level, and projects in `1-Projects/` with `updated:` older than 30 days. Do not recount these by hand.
+2. Add the judgement checks the script cannot do: duplicate or near-duplicate notes, contradictions between notes, notes filed under the wrong topic folder, and topics that deserve their own folder or MOC. Read the index of paths, titles and tags first; open a note only when the index suggests a problem.
+3. When the report says `3-Resources/` has passed 300 notes, propose adding embedding-based clustering to the script (deferred until then, owner's decision 01.12.2026).
 Then propose fixes as a numbered list. Apply only the fixes the owner approves. Fixes to `owner: me` notes remain subject to hard rule 1.
+
+## Routine 4: Weekly running recap
+Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says "running recap".
+1. Run Routine 1 (Ingest) for every `garmin-runs-*.md` and `garmin-climbs-*.md` in `0-Inbox/`.
+2. Write `2-Areas/running/running-weekly/YYYY-MM-DD-week.md` (date = the Monday the week started) from `templates/running-weekly-recap.md`, covering Monday to Sunday of the week just ended. Use only `running-run-log.md`, `running-anchoring-log.md`, `raw/running/garmin/` and `running-anchoring-plan.md`; never invent RPE, stitch or food data. Anchoring plan week 1 = 07.12.–13.12.2026.
+3. Add the recap at the top of "Weekly recaps" in `running.md`.
+4. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
 ## Support for the weekly review
 Trigger: the owner says "weekly review".
