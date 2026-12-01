@@ -10,10 +10,10 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 20:09. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 20:33. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 70 (37 in 3-Resources). Findings: 9.
-Embedding-based clustering: deferred until 3-Resources passes 300 notes (263 to go).
+Notes checked: 72 (39 in 3-Resources). Findings: 8.
+Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
 
 ## Summary
 - Broken links: 0
@@ -22,7 +22,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (263 to 
 - Resource notes in no MOC: 0
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
-- Tags used only once: 9
+- Tags used only once: 8
 - Tags that repeat their folder: 0
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
@@ -33,7 +33,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (263 to 
 - `contacts` in `2-Areas/health/health-contacts.md`
 - `digitisation` in `1-Projects/onedrive-sort.md`
 - `game/bg3` in `1-Projects/bg3-playthrough.md`
-- `health` in `3-Resources/running/exercise-related-transient-abdominal-pain.md`
 - `nitrate` in `3-Resources/running/dietary-nitrate.md`
 - `nutrition` in `2-Areas/health/food-log.md`
 - `onedrive` in `1-Projects/onedrive-sort.md`
