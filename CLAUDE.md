@@ -123,7 +123,7 @@ Goal: a fresh agent tries to break the finished output, without seeing the reaso
 - Start a new subagent. Give it only the inputs below and this routine; never the thread, chat history, `log.md`, commit messages or project memory. Tell it not to read them.
 - Analysis note: the note itself, the notes it cites as sources, the raw data it names, and the script that produced it.
 - Structural change (scripts, workflows, CLAUDE.md, templates, folder moves): the pull request description and diff, and its decision log entry. The entry must state the goal, the assumptions and the rejected alternatives; if one is missing, rate the change `weak` on that ground alone.
-- Model: Sonnet for analysis notes, Opus for structural changes (proposed after the Sonnet/Opus test of 01.12.2026; see the decision log). The owner may name another.
+- Model: Sonnet for analysis notes, Opus for structural changes (owner's decision of 01.12.2026, after a Sonnet/Opus test on the blow-up study). The owner may name another.
 
 ### Checklist for an analysis
 1. List the note's claims: every finding, number and rule it states. Rate each one.
