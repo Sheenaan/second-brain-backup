@@ -26,6 +26,7 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
 - `2-Areas/dnd-vault/`: the D&D campaign repo `Sheenaan/TST-goes-DND`, fetched into this path by `site/build.sh` at each site build (not stored in this repo, not a submodule: Cloudflare cannot clone private submodules). Read it from that repo. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd.md`.
+- `scripts/` and `.github/workflows/`: automation. `intervals-sync.yml` runs `scripts/intervals_sync.py` daily (04:15 Zurich): it pulls new runs from Intervals.icu (Garmin data incl. running dynamics) into `raw/running/intervals/` (one JSON per run) and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. Not on the site. Change only on the owner's instruction.
 - `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works
@@ -72,6 +73,7 @@ Trigger: the owner says "ingest", or a scheduled run.
 2. For each item:
    - Article, PDF, book or video: create a note in `3-Resources/sources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
    - Recipe scan or text: follow "Recipe transcription" below.
+   - Garmin runs note (`garmin-runs-*.md`): add one row per run to the Run log in `running-anchoring-log.md`; for a quality session, also fill Pace in its Session log row if that row exists. Do not invent anchor, RPE or stitch data: list runs that lack them for the owner. Then remove the inbox note (the raw JSON stays).
    - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
    - Task or project idea: do not file it. List it in your reply for the owner to decide.
 3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.

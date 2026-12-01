@@ -1,0 +1,33 @@
+# Daily batch: pull new runs from Intervals.icu into 0-Inbox and raw/running/intervals, then commit to main.
+# Needs repository secret INTERVALS_API_KEY. Run manually with "oldest" (YYYY-MM-DD) to backfill history.
+name: Intervals.icu sync
+on:
+  schedule:
+    - cron: "15 3 * * *"   # 04:15 Zurich in winter, 05:15 in summer
+  workflow_dispatch:
+    inputs:
+      oldest:
+        description: "Backfill from this date (YYYY-MM-DD); empty = last 7 days"
+        required: false
+permissions:
+  contents: write
+concurrency: intervals-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull runs
+        env:
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+          OLDEST: ${{ inputs.oldest }}
+        run: python3 scripts/intervals_sync.py
+      - name: Commit
+        run: |
+          git add -A 0-Inbox raw/running/intervals
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "intervals-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Intervals.icu sync: new runs to inbox"
+          git push

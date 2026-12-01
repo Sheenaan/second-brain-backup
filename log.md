@@ -50,3 +50,5 @@ updated: 2026-11-29
 2026-11-30 23:05 | edit | race plan 2027: 10 registration to-dos with deadlines (sheet deadlines where given, others marked assumed); todo-overview updated | [[race-plan-2027]]
 2026-11-30 23:20 | edit | race plan 2027: registration links added and deadlines checked online (Sempach 25.04., Rotsee 20.08., Greifensee 12.09. now from organisers); registration check section added | [[race-plan-2027]]
 2026-11-30 23:08 | edit | anchoring plan: target race NightRun Zürich 13.03.2027 confirmed by owner | [[running-anchoring-plan]]
+2026-12-01 07:10 | edit | Intervals.icu sync: daily GitHub Actions batch (scripts/intervals_sync.py) writes runs to raw/running/intervals and 0-Inbox; site excludes scripts/ and .github/; ingest rule added to CLAUDE.md | [[running]]
+2026-12-01 07:10 | edit | running: Run data section, 2 setup to-dos for Intervals.icu; Run log table added to the stitch/session log; todo-overview refreshed | [[running-anchoring-log]]

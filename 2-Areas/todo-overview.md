@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-01
 tags: []
 source: ""
 publish: false
@@ -12,12 +12,13 @@ draft: false
 
 All open to-dos in the vault, in one place, by deadline. Claude refreshes this note whenever a to-do is added or closed. The checkboxes themselves live in the linked notes; tick them there. On the site, the `todo` tag page lists the same notes.
 
-Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
+Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 01.12.2026.
 
 ## Overdue
 - None.
 
 ## Due by 06.12.2026
+- ⏫ Set up Intervals.icu and save the API key as repo secret · [[running]]
 - 🔼 Confirm or place the Beet It Nitrate 400 order · [[running]]
 - 🔼 Re-verify nutri-direct.ch price and stock · [[running]]
 - 🔼 Read the anchoring plan (06.12.) · [[running-anchoring-plan]]
@@ -25,6 +26,7 @@ Priorities: ⏫ high, 🔼 medium, 🔽 low. Snapshot: 30.11.2026.
 ## Due by 13.12.2026
 - ⏫ Have Claude write the OneDrive inventory script · [[onedrive-sort]]
 - ⏫ Decide where the OneDrive scripts run and how they sign in · [[onedrive-sort]]
+- 🔼 Import Garmin history into Intervals.icu, run a backfill sync · [[running]]
 - 🔼 Define the nitrate dosing protocol · [[running]]
 - 🔼 Start the stitch log, first run of week 1 (07.12.) · [[running-anchoring-plan]]
 - 🔼 Week 1 design: phrases, cues, physical cue · [[running-anchoring-plan]]

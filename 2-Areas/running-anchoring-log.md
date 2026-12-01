@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [running, sport-psychology]
 source: "[[running-anchoring-plan]]"
 publish: false
@@ -32,6 +32,14 @@ No entries yet.
 - Rated 2 or below for most sessions by the end of week 4: change the phrase and keep the physical cue.
 - The anchor fires but feels flat: go back to imagery 3 times a week for two weeks.
 - Week 7 retest: compare RPE at the same pace, not only the finishing time.
+
+## Run log
+Filled at ingest from the daily Intervals.icu sync (Garmin). Full data per run in raw/running/intervals/. GCT = ground contact time, VO = vertical oscillation, VR = vertical ratio; units as Intervals.icu reports them.
+
+| Date | Type | km | Pace /km | HR | Cadence | GCT | GCT balance | VO | VR | Step length |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+No entries yet.
 
 ## Baseline and retest
 - Week 1 baseline: not yet run.
