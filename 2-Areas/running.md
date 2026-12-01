@@ -20,7 +20,7 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 ## Run data
 - Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into the Run log in [[running-anchoring-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
 - Climbs: the sync script finds every climb (≥ 300 m at ≥ 4 %) and computes grade-adjusted pace (GAP, Minetti 2002 energy-cost model), heart rate and blow-up flags (fade in the last third, slowdown in the 500 m after, stop or walk). Purpose: hills are where you have historically quit; holding tempo pace on 60 m over 2 km means roughly 5k-race effort.
-- RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (field names unverified until the first real run), filed into the stitch and session logs at ingest.
+- RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run), filed into the stitch and session logs at ingest.
 - Older history: one manual run of the "Garmin sync" workflow with a backfill date. How far back Garmin's API goes is not documented; if it stops short, use Garmin's full data export.
 
 ## Mental training
@@ -39,10 +39,10 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
 ## Open questions
-- How to record RPE, stitch and eating and drinking after a run: Garmin watch and activity notes, a Claude thread message, or both (01.12.2026; Claude recommends both).
 - What starts processing: "ingest" on demand or a weekly scheduled run, Monday 07:00 (01.12.2026; Claude recommends weekly).
 
 ## Decisions
+- 01.12.2026: RPE comes from the watch's post-run prompt; stitch and eating and drinking go into the activity notes in Garmin Connect right after the run (format: `stitch km5 right, 3 min, ran through | banana 60' before, 300 ml water 20' before | RPE half 6`). Replaced: capture method open. Rejected: Claude thread message (extra step).
 - 01.12.2026: Processing of synced runs = run log, subjective data (RPE, stitch, eating and drinking) and a climb log with GAP; VO2max, lactate threshold and health stay with the coach's tracker; no running-dynamics trend analysis (owner: "D would not add much"). Replaced: processing open.
 - 01.12.2026: Garmin runs reach the vault directly from the Garmin Connect Personal API (official key, free since 21.10.2026) via a daily GitHub Actions batch into `0-Inbox/` (owner: fully online, batch, simple, direct to Garmin). Replaced: Intervals.icu as intermediary (same day).
 - 29.11.2026: Running is handled only in this vault with Claude; Copilot no longer used. Replaced: Copilot chat with its own decision log.

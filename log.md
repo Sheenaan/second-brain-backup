@@ -61,3 +61,4 @@ updated: 2026-11-29
 2026-12-01 13:08 | edit | running: Current state removed (target, obstacle and race calendar into the intro; purchase status already a to-do, nitrate choice already a decision) | [[running]]
 2026-12-01 13:08 | edit | CLAUDE.md and project/area templates: Sources section before Related, no Current state section, key dates in the intro | [[home-moc]]
 2026-12-01 14:10 | edit | Garmin sync: climb detection with GAP and blow-up flags (scripts/climbs.py), watch RPE and activity notes in the inbox note; Climb log added; processing scope decided (no level D) | [[running-anchoring-log]]
+2026-12-01 13:55 | edit | running: capture decided — watch RPE plus Garmin activity notes for stitch and eating/drinking | [[running]]
