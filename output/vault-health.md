@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 16:40. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 01.12.2026 16:45. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 56 (35 in 3-Resources). Findings: 11.
+Notes checked: 56 (35 in 3-Resources). Findings: 9.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (265 to go).
 
 ## Summary
@@ -23,7 +23,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (265 to 
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
 - Tags used only once: 9
-- Tags that repeat their folder: 2
+- Tags that repeat their folder: 0
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
 - Projects not updated for 30 days: 0
@@ -39,10 +39,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (265 to 
 - `onedrive` in `1-Projects/onedrive-sort.md`
 - `supplements` in `3-Resources/running/dietary-nitrate.md`
 - `work-pkm` in `output/work-pkm-handoff.md`
-
-## Tags that repeat their folder
-- `2-Areas/dnd/bloodaxe-mercenary-company.md`: tag `dnd` repeats its folder
-- `2-Areas/dnd/kharn-character-draft.md`: tag `dnd` repeats its folder
 
 ## Related
 - [[home-moc]]

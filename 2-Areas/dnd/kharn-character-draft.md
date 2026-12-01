@@ -2,8 +2,8 @@
 type: area
 owner: me
 created: 2026-11-30
-updated: 2026-11-30
-tags: [dnd, dnd/character-draft]
+updated: 2026-12-01
+tags: [dnd/character-draft]
 source: ""
 publish: false
 draft: false
