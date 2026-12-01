@@ -148,6 +148,7 @@ Goal: a fresh agent tries to break the finished output, without seeing the reaso
 
 ### Output
 - Rate each claim `holds`, `weak` (not supported well enough, or uncheckable) or `wrong` (contradicted by the data), with one line of evidence each.
+- Rate `weak` only when you can name the specific evidence that is missing (e.g. "4 cases", "no script produces it", "confounded with X"); otherwise rate `holds`. Do not rate style or wording.
 - Analysis note: add a `## Verification` section before `## To do` (or the next tracking section) with the date, the model, one line per claim, and what was not checked. Leave the rest of the note unchanged.
 - Structural change: post the same list as a comment on the pull request.
 - Anything rated `wrong` goes back to the thread that produced it for a fix; the checker does not fix it.
