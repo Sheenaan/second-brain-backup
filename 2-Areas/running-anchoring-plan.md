@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [running, sport-psychology]
 source: "[[claude-anchoring-chat-2026-11-01]]"
 publish: false
@@ -17,42 +17,9 @@ Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: 
 - Background: [[claude-anchoring-chat-2026-11-01]] (the chat behind the plan).
 
 ## Current state (as of 30.11.2026)
-- Plan written 01.11.2026. You read it in the week of 30.11.2026; the 8-week build runs 07.12.2026–31.01.2027. Target race (assumed): NightRun Zürich, Sat 13.03.2027, 19:50, the first race in [[race-plan-2027]].
+- Plan written 01.11.2026. You read it in the week of 30.11.2026; the 8-week build runs 07.12.2026–31.01.2027. Target race: NightRun Zürich, Sat 13.03.2027, 19:50, the first race in [[race-plan-2027]].
 - Anchors, phrases and physical cue: not yet chosen (week 1 task).
 - Stitch log and session log: set up, no entries yet.
-
-## Open questions
-1. Whether NightRun Zürich (13.03.2027) is the target race: assumed so; the build itself ends six weeks earlier (see Decisions).
-2. Your four motivational statements and two technique cues: to come from the week 1 design session.
-3. Physical cue: the plan proposes one long exhale + thumb pressed to index finger. Confirm or replace in week 1.
-4. Which steps of the stitch protocol ease your stitch: to be tested in training and read from the stitch log.
-5. Downgrade option: the plan gives 5–10 s/km slower for one km. The exact value is to be agreed before the first race-tempo session.
-6. Orange juice: your baseline breakfast in [[food-log]] includes a glass of orange juice, and the plan says to avoid juice before running. Relevant on days with a run within 2–3 hours of breakfast; the planned swap to a whole fruit is still open in the food log.
-7. Pacing plan for the 10 km (target time, km splits): not yet recorded.
-
-## To do
-Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Week 1 runs 07.12.–13.12.2026.
-
-- [ ] #todo 🔼 Read the plan — reason: week 1 starts 07.12.2026 📅 2026-12-06
-- [ ] #todo 🔼 Week 1 design: spend 30 minutes listing past self-talk, pick four statements and two technique cues, choose the physical cue — reason: week 1 of the 8-week build 📅 2026-12-13
-- [ ] #todo 🔼 Week 1 baseline: 5 km time trial or fixed interval set, log RPE at halfway and at the end — reason: week 7 retest compares against it 📅 2026-12-13
-- [ ] #todo 🔼 Start trunk strength work, 10–15 minutes 2–3 times a week (planks, side planks, dead bugs) — reason: stitch prevention; the plan says to start this week; first session in week 1 📅 2026-12-13
-- [ ] #todo 🔼 Log every stitch in [[running-anchoring-log]]: km at onset, what you ate or drank and when, which step eased it — reason: the pattern usually shows after 4–6 weeks; from the first run of week 1 📅 2026-12-07
-
-## Decisions
-- 01.11.2026: Plan based on self-talk, pre-performance routines and imagery; NLP anchoring used only as the idea of an anchor. Replaced: none.
-- 01.11.2026: Target = 10 km race plus race-tempo blocks in long runs; Push starts at about 7 km. Replaced: assumed range of 5 km to marathon.
-- 01.11.2026: The pain is a stitch (ETAP) (your words: "Sure it's a stitch, but good self-talk makes it bearable."). The target is the urge to quit, not the stitch itself. Replaced: none.
-- 30.11.2026: Keep the 8-week build from 07.12.2026 as written: weeks 1–2 07.12.–20.12.2026, weeks 3–4 21.12.2026–03.01.2027, weeks 5–6 04.01.–17.01.2027, week 7 (race simulation and retest) 18.01.–24.01.2027, week 8 25.01.–31.01.2027. NightRun Zürich (13.03.2027) falls six weeks after the build. Replaced: build timing open.
-- 30.11.2026: Race calendar = [[race-plan-2027]] (your spreadsheet). Target race for the build assumed to be the first race, NightRun Zürich, 13.03.2027. Replaced: race date unknown.
-- 30.11.2026: Week 1 starts Monday 07.12.2026; you read the plan beforehand (your words: "Will read it this week and start next one"). Race date left open. Replaced: start date not set.
-- 30.11.2026: Plan kept in the vault under [[running]], with open questions, decisions, to-dos and logs, as an ongoing discussion. Replaced: plan only as a chat document.
-
-## Rejected options
-- Stretching the build so week 7 and week 8 fall on 01.03.–13.03.2027: not chosen (30.11.2026).
-- Moving week 1 to 18.01.2027 so the build ends on race day: not chosen (30.11.2026).
-- Classic NLP anchoring protocol: a systematic review found insufficient evidence to recommend it outside research.
-- If-then plan to ignore exertion ("then I ignore it"): in one study it raised perceived effort and gave no performance gain.
 
 ## The plan (01.11.2026, unchanged)
 
@@ -185,8 +152,40 @@ The plan borrows the idea of an anchor but rests on self-talk, pre-performance r
 - [Pain perception, self-efficacy and coping in marathon runners (Auckland)](https://researchspace.auckland.ac.nz/handle/2292/18381)
 - [Pain catastrophizing and expectations in triathletes, Psychology of Sport and Exercise 2021](https://lida.sport-iat.de/svd/Record/4069783)
 
+## To do
+Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Week 1 runs 07.12.–13.12.2026.
+
+- [ ] #todo 🔼 Read the plan — reason: week 1 starts 07.12.2026 📅 2026-12-06
+- [ ] #todo 🔼 Week 1 design: spend 30 minutes listing past self-talk, pick four statements and two technique cues, choose the physical cue — reason: week 1 of the 8-week build 📅 2026-12-13
+- [ ] #todo 🔼 Week 1 baseline: 5 km time trial or fixed interval set, log RPE at halfway and at the end — reason: week 7 retest compares against it 📅 2026-12-13
+- [ ] #todo 🔼 Start trunk strength work, 10–15 minutes 2–3 times a week (planks, side planks, dead bugs) — reason: stitch prevention; the plan says to start this week; first session in week 1 📅 2026-12-13
+- [ ] #todo 🔼 Log every stitch in [[running-anchoring-log]]: km at onset, what you ate or drank and when, which step eased it — reason: the pattern usually shows after 4–6 weeks; from the first run of week 1 📅 2026-12-07
+
+## Open questions
+1. Your four motivational statements and two technique cues: to come from the week 1 design session.
+2. Physical cue: the plan proposes one long exhale + thumb pressed to index finger. Confirm or replace in week 1.
+3. Which steps of the stitch protocol ease your stitch: to be tested in training and read from the stitch log.
+4. Downgrade option: the plan gives 5–10 s/km slower for one km. The exact value is to be agreed before the first race-tempo session.
+5. Orange juice: your baseline breakfast in [[food-log]] includes a glass of orange juice, and the plan says to avoid juice before running. Relevant on days with a run within 2–3 hours of breakfast; the planned swap to a whole fruit is still open in the food log.
+6. Pacing plan for the 10 km (target time, km splits): not yet recorded.
+
+## Decisions
+- 01.11.2026: Plan based on self-talk, pre-performance routines and imagery; NLP anchoring used only as the idea of an anchor. Replaced: none.
+- 01.11.2026: Target = 10 km race plus race-tempo blocks in long runs; Push starts at about 7 km. Replaced: assumed range of 5 km to marathon.
+- 01.11.2026: The pain is a stitch (ETAP) (your words: "Sure it's a stitch, but good self-talk makes it bearable."). The target is the urge to quit, not the stitch itself. Replaced: none.
+- 30.11.2026: Keep the 8-week build from 07.12.2026 as written: weeks 1–2 07.12.–20.12.2026, weeks 3–4 21.12.2026–03.01.2027, weeks 5–6 04.01.–17.01.2027, week 7 (race simulation and retest) 18.01.–24.01.2027, week 8 25.01.–31.01.2027. NightRun Zürich (13.03.2027) falls six weeks after the build. Replaced: build timing open.
+- 30.11.2026: Race calendar = [[race-plan-2027]] (your spreadsheet). Target race for the build assumed to be the first race, NightRun Zürich, 13.03.2027; confirmed by you on 30.11.2026. Replaced: race date unknown.
+- 30.11.2026: Week 1 starts Monday 07.12.2026; you read the plan beforehand (your words: "Will read it this week and start next one"). Race date left open. Replaced: start date not set.
+- 30.11.2026: Plan kept in the vault under [[running]], with open questions, decisions, to-dos and logs, as an ongoing discussion. Replaced: plan only as a chat document.
+
+## Rejected options
+- Stretching the build so week 7 and week 8 fall on 01.03.–13.03.2027: not chosen (30.11.2026).
+- Moving week 1 to 18.01.2027 so the build ends on race day: not chosen (30.11.2026).
+- Classic NLP anchoring protocol: a systematic review found insufficient evidence to recommend it outside research.
+- If-then plan to ignore exertion ("then I ignore it"): in one study it raised perceived effort and gave no performance gain.
+
 ## Done
-- [x] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it ✅ 2026-11-30 (first race NightRun Zürich 13.03.2027, from [[race-plan-2027]]; target race assumed)
+- [x] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it ✅ 2026-11-30 (first race NightRun Zürich 13.03.2027, from [[race-plan-2027]], confirmed 30.11.2026)
 
 ## Related
 - [[running]]

@@ -24,7 +24,12 @@ Ongoing campaign with no end date. Character: Aelvaren (Wood Elf War Cleric / Ar
 ## Sessions
 Recaps appear under `2-Areas/dnd-vault/3-sessions/` as sessions are debriefed.
 
+## Other characters (drafts)
+- [[kharn-character-draft|Kharn the betrayer, the orc slayer]] (Soldier, member of [[bloodaxe-mercenary-company|the Bloodaxe Mercenary Company]])
+
 ## My notes
 
 ## Related
 - [[home-moc]]
+- [[kharn-character-draft]]
+- [[bloodaxe-mercenary-company]]

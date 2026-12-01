@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [running]
 source: "[[copilot-running-chat-2026-10-29]]"
 publish: false
@@ -21,6 +21,10 @@ Ongoing training, nutrition, supplements and gear. Based in Zurich.
 ## Races
 - [[race-plan-2027|Race plan 2027]]: dates, distances, places, start times, registration notes.
 
+## Run data
+- Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into the Run log in [[running-anchoring-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
+- Older history: one manual run of the "Garmin sync" workflow with a backfill date. How far back Garmin's API goes is not documented; if it stops short, use Garmin's full data export.
+
 ## Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]: Lock-in and Push anchors, stitch prevention and protocol, the urge to quit, 8-week build, race day. Open questions, decisions and its to-dos live there.
 - [[running-anchoring-log|Stitch log and session log]]
@@ -32,12 +36,22 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Re-verify nutri-direct.ch price and stock before ordering — reason: prices date from 29.10.2026, now older than 30 days 📅 2026-12-06
 - [ ] #todo 🔼 Define the nitrate dosing protocol: amount, timing before sessions, loading period — reason: not covered in the original discussion 📅 2026-12-13
 - [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice; goal is now known (10 km), races now in [[race-plan-2027]]; baseline = week 1 test in [[running-anchoring-plan]] 📅 2026-12-20
+- [ ] #todo ⏫ Create a Garmin Personal API key (1-year expiry) and save it as repository secret `GARMIN_PERSONAL_API_KEY` in Sheenaan/second-brain — reason: week 1 runs from 07.12. should sync automatically 📅 2026-12-06
+- [ ] #todo 🔼 Backfill Garmin history: run the "Garmin sync" workflow manually with a start date — reason: past runs give the baseline for running dynamics 📅 2026-12-13
+- [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
+
+## Open questions
+- Processing of synced Garmin runs (01.12.2026): trigger ("ingest" on demand or a weekly scheduled run) and scope (A run log only, B + missing anchor/RPE/stitch, C + weekly summary, D + running-dynamics trend) to be discussed later (owner). Until then, ingest follows the CLAUDE.md rule (run log rows only).
 
 ## Decisions
+- 01.12.2026: Garmin runs reach the vault directly from the Garmin Connect Personal API (official key, free since 21.10.2026) via a daily GitHub Actions batch into `0-Inbox/` (owner: fully online, batch, simple, direct to Garmin). Replaced: Intervals.icu as intermediary (same day).
 - 29.11.2026: Running is handled only in this vault with Claude; Copilot no longer used. Replaced: Copilot chat with its own decision log.
 - 29.10.2026: Beet It Sport Nitrate 400 from nutri-direct.ch as cheapest reliable nitrate source shipping to Zurich (≈ CHF 2.62–3.26 per 400 mg dose). Replaced: none.
 
 ## Rejected options
+- Intervals.icu as intermediary: it plans to block Garmin-sourced data in its API (staff, 09.10. and 22.10.2026); one more account for no gain now that Garmin offers personal keys.
+- Unofficial Garmin libraries with email and password: against Garmin's terms, full-account credential, breaks with login changes.
+- Strava: no running dynamics.
 - eBay.ch Beet It listings: seller and storage conditions unknown.
 - Beet It UK direct: shipping, customs and VAT likely cancel the unit-price saving (not verified).
 - Sponser Red Beet Vinitrox: nitrate mg not stated; extra ingredients.

@@ -17,6 +17,7 @@ Master catalogue of the vault. Every MOC is linked here.
 - [[running-moc|Running]]
 
 ## Health and sport
+- [[health|Health]]: [[health-contacts|Health contacts]]
 - [[running|Running]]: [[running-anchoring-plan|Anchoring plan]], [[dietary-nitrate|Dietary nitrate]]; all notes in [[running-moc|Running MOC]]
 - [[food-log|Food log]] (daily eating record)
 

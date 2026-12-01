@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Pull new runs from the Garmin Connect Personal API into the vault (run by .github/workflows/garmin-sync.yml).
+
+For each running activity not yet in raw/running/garmin/, it downloads Garmin's original FIT file,
+decodes the session and laps (incl. running dynamics) with Garmin's FIT SDK, saves them as
+raw/running/garmin/<date>-<id>.json (no per-second records), and writes one inbox note per batch,
+0-Inbox/garmin-runs-<today>.md, for Claude to ingest.
+
+Environment: GARMIN_PERSONAL_API_KEY (required), OLDEST (YYYY-MM-DD, optional; default 7 days ago).
+Packages: garmin-connect-personal-api-python, garmin-fit-sdk (Garmin's official clients).
+"""
+import datetime as dt
+import io
+import json
+import os
+import pathlib
+import sys
+import time
+import zipfile
+
+VAULT = pathlib.Path(__file__).resolve().parent.parent
+RAW = VAULT / "raw" / "running" / "garmin"
+INBOX = VAULT / "0-Inbox"
+DETAIL_LIMIT = 10  # batches up to this size get a lap table per run; larger batches (backfill) get one summary table
+PAGE = 100
+
+# Columns from FIT session/lap messages (Garmin FIT SDK field names and units).
+DYNAMICS = [
+    ("cadence", "Cad spm"),                     # derived: (avg_running_cadence + avg_fractional_cadence) x 2
+    ("avg_stance_time", "GCT ms"),
+    ("avg_stance_time_balance", "GCT bal % L"),
+    ("avg_vertical_oscillation", "VO mm"),
+    ("avg_vertical_ratio", "VR %"),
+    ("avg_step_length", "Step mm"),
+]
+KEEP = {
+    "start_time", "timestamp", "sport", "sub_sport", "total_distance", "total_timer_time", "total_elapsed_time",
+    "avg_cadence", "avg_speed", "enhanced_avg_speed", "max_speed", "enhanced_max_speed", "avg_heart_rate", "max_heart_rate",
+    "avg_running_cadence", "max_running_cadence", "avg_fractional_cadence", "avg_stance_time",
+    "avg_stance_time_percent", "avg_stance_time_balance", "avg_vertical_oscillation", "avg_vertical_ratio",
+    "avg_step_length", "total_ascent", "total_descent", "total_calories", "avg_power", "normalized_power",
+    "total_training_effect", "total_anaerobic_training_effect", "intensity", "lap_trigger",
+}
+
+
+def slim(m):
+    out = {k: v for k, v in m.items() if k in KEEP and v is not None}
+    rc = m.get("avg_running_cadence", m.get("avg_cadence"))  # running cadence is a sub-field of avg_cadence
+    fc = m.get("avg_fractional_cadence") or 0
+    if rc is not None:
+        out["cadence"] = round((rc + fc) * 2, 1)
+    return out
+
+
+def decode_fit(zip_bytes):
+    from garmin_fit_sdk import Decoder, Stream
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".fit"))
+        data = z.read(name)
+    messages, errors = Decoder(Stream.from_byte_array(bytearray(data))).read()
+    if errors:
+        print(f"FIT decode warnings: {errors}", file=sys.stderr)
+    sessions = messages.get("session_mesgs") or [{}]
+    return {"session": slim(sessions[0]), "laps": [slim(l) for l in messages.get("lap_mesgs") or []]}
+
+
+def is_run(a):
+    return "running" in ((a.get("activityType") or {}).get("typeKey") or "")
+
+
+def hms(s):
+    if not s:
+        return ""
+    s = int(round(s))
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def num(v, nd=1):
+    if v is None or v == "":
+        return ""
+    return f"{v:.{nd}f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+
+
+def row(m, first):
+    d, t = m.get("total_distance") or 0, m.get("total_timer_time") or 0
+    cells = [first, num(d / 1000, 2), hms(t), hms(t / (d / 1000)) if d and t else "", num(m.get("avg_heart_rate"), 0)]
+    cells += [num(m.get(f)) for f, _ in DYNAMICS]
+    return "| " + " | ".join(cells) + " |"
+
+
+def header(first):
+    cols = [first, "km", "Time", "Pace /km", "HR"] + [h for _, h in DYNAMICS]
+    return "| " + " | ".join(cols) + " |\n|" + " --- |" * len(cols)
+
+
+def fetch_runs(client, oldest, newest):
+    runs, start = [], 0
+    while True:
+        page = client.search_activities(start=start, limit=PAGE, start_date=oldest, end_date=newest) or []
+        runs += [a for a in page if is_run(a)]
+        if len(page) < PAGE:
+            return runs
+        start += PAGE
+
+
+def write_note(new, today):
+    note = INBOX / f"garmin-runs-{today.isoformat()}.md"
+    n = 1
+    while note.exists():
+        n += 1
+        note = INBOX / f"garmin-runs-{today.isoformat()}-{n}.md"
+    missing = [r for _, r in new if r["fit"]["session"].get("avg_stance_time") is None]
+    lines = [
+        "---", "type: source", "owner: claude", f"created: {today}", f"updated: {today}",
+        "tags: [running]", 'source: "raw/running/garmin/"', "publish: false", "draft: false", "---",
+        f"# Garmin runs synced {today.strftime('%d.%m.%Y')}", "",
+        f"{len(new)} new run(s) from Garmin Connect. Full session and lap data per run in raw/running/garmin/. "
+        "GCT = ground contact time, VO = vertical oscillation, VR = vertical ratio.", "",
+    ]
+    if missing:
+        lines += [f"Running dynamics missing in {len(missing)} run(s): not in Garmin's file.", ""]
+    if len(new) > DETAIL_LIMIT:
+        lines += [header("Date")] + [row(r["fit"]["session"], r["date"]) for _, r in new]
+    else:
+        for f, r in new:
+            s, sd = r["fit"]["session"], r["start_local"]
+            lines += [f"## {sd[8:10]}.{sd[5:7]}.{sd[:4]} {sd[11:16]} · {r['name']}", "",
+                      f"Raw: {f.relative_to(VAULT)} · {r['type']} · elevation gain {num(s.get('total_ascent'), 0)} m"
+                      f" · max HR {num(s.get('max_heart_rate'), 0)}", "",
+                      header("Lap"), row(s, "Total")]
+            lines += [row(lap, str(i)) for i, lap in enumerate(r["fit"]["laps"], 1)]
+            lines.append("")
+    note.write_text("\n".join(lines).rstrip() + "\n")
+    return note
+
+
+def main(client=None):
+    today = dt.date.today()
+    oldest = os.environ.get("OLDEST") or (today - dt.timedelta(days=7)).isoformat()
+    if client is None:
+        from garmin_personal_api import GarminPersonalApiClient, PersonalApiAuthenticator
+        token = PersonalApiAuthenticator().obtain_token(os.environ["GARMIN_PERSONAL_API_KEY"])
+        client = GarminPersonalApiClient(token.access_token)
+    RAW.mkdir(parents=True, exist_ok=True)
+    new = []
+    try:
+        fetch_new(client, oldest, today, new)
+    finally:  # a long backfill that stops part-way still gets its inbox note; a rerun resumes after the saved runs
+        if new:
+            print(f"{len(new)} new run(s); wrote {write_note(new, today).relative_to(VAULT)}")
+        else:
+            print(f"No new runs since {oldest}.")
+
+
+def fetch_new(client, oldest, today, new):
+    for a in sorted(fetch_runs(client, oldest, today.isoformat()), key=lambda x: x.get("startTimeLocal") or ""):
+        start_local = (a.get("startTimeLocal") or "").replace("T", " ")
+        f = RAW / f"{start_local[:10]}-{a['activityId']}.json"
+        if f.exists():
+            continue
+        rec = {
+            "activity_id": a["activityId"], "name": a.get("activityName") or "Run",
+            "type": (a.get("activityType") or {}).get("typeKey"), "date": start_local[:10], "start_local": start_local,
+            "garmin_summary": a, "fit": decode_fit(client.download_activity(a["activityId"])),
+        }
+        f.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
+        new.append((f, rec))
+        time.sleep(1)  # be gentle with Garmin during backfills (no published rate limit)
+
+
+if __name__ == "__main__":
+    main()

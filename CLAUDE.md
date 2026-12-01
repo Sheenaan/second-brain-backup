@@ -26,6 +26,7 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `templates/`: note templates. Use the matching template for every new note.
 - `log.md`: chronological record of your changes.
 - `2-Areas/dnd-vault/`: the D&D campaign repo `Sheenaan/TST-goes-DND`, fetched into this path by `site/build.sh` at each site build (not stored in this repo, not a submodule: Cloudflare cannot clone private submodules). Read it from that repo. Read-only here: never edit, ingest, lint or re-file its files from this vault; changes go through that repo under its own CLAUDE.md. Link to its files with full-path wikilinks (`[[2-Areas/dnd-vault/...|Title]]`), because names like `README` repeat. The hub note is `2-Areas/dnd.md`.
+- `scripts/` and `.github/workflows/`: automation. `garmin-sync.yml` runs `scripts/garmin_sync.py` daily (04:15 Zurich): it pulls new runs from the Garmin Connect Personal API (official key, secret `GARMIN_PERSONAL_API_KEY`), decodes each FIT file incl. running dynamics, and writes `raw/running/garmin/` (one JSON per run: session and laps) and one inbox note `0-Inbox/garmin-runs-<date>.md` per batch. Not on the site. Change only on the owner's instruction.
 - `site/` and `wrangler.jsonc`: build script, Quartz and Cloudflare configuration for the private website. Change only on the owner's instruction.
 
 ## How the owner works
@@ -64,6 +65,8 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
 
 - Frontmatter dates use YYYY-MM-DD (required by Obsidian properties and the Tasks plugin). In body text, write dates as DD.MM.YYYY, metric units, CHF, 24-hour time, British English.
 - Every note you create ends with a `## Related` section listing its links to MOCs and sibling notes.
+- Page layout: the title (`# Title`, the first line of the body; the site shows it as the page title), a one- or two-line intro, then the main content. Tracking sections come after the main content, in this order and with these exact headings: `## To do`, `## Open questions`, `## Decisions`, `## Rejected options`, `## Done`, `## Related`. Leave out the ones a note does not need.
+- Status line: the site shows a "Status" box under each page title, e.g. "3 open to-dos · 7 decisions · 6 open questions", each count linking to its section. It is computed at every site build (`site/plugins/statusCounter.ts`), so never write or update it by hand. It counts every unchecked checkbox on the page; top-level list items under `## Decisions`; and top-level list items under `## Open questions` (also `## Open checks` or `## Open points`). Write one decision or question per top-level list item so the counts stay right.
 - Set `owner: claude` on notes you create. Set `owner: me` on notes the owner wrote or dictated.
 
 ## Routine 1: Ingest
@@ -72,6 +75,7 @@ Trigger: the owner says "ingest", or a scheduled run.
 2. For each item:
    - Article, PDF, book or video: create a note in `3-Resources/sources/` with a summary (5–10 bullets), key claims and a link to the raw file. Then create or update concept notes for each important idea, linking back to the source note.
    - Recipe scan or text: follow "Recipe transcription" below.
+   - Garmin runs note (`garmin-runs-*.md`): add one row per run to the Run log in `running-anchoring-log.md`; for a quality session, also fill Pace in its Session log row if that row exists. Do not invent anchor, RPE or stitch data: list runs that lack them for the owner. Then remove the inbox note (the raw JSON stays).
    - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
    - Task or project idea: do not file it. List it in your reply for the owner to decide.
 3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.

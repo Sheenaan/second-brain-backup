@@ -24,6 +24,12 @@ fi
 
 cp "$VAULT/site/quartz.config.ts" "$QZ/quartz.config.ts"
 cp "$VAULT/site/quartz.layout.ts" "$QZ/quartz.layout.ts"
+# Own additions to Quartz: page title from the first heading, the status line under each title
+# (counter + component) and the readability styles.
+cp "$VAULT/site/plugins/statusCounter.ts" "$QZ/quartz/plugins/transformers/statusCounter.ts"
+cp "$VAULT/site/plugins/titleFromHeading.ts" "$QZ/quartz/plugins/transformers/titleFromHeading.ts"
+cp "$VAULT/site/components/StatusBox.tsx" "$QZ/quartz/components/StatusBox.tsx"
+cp "$VAULT/site/custom.scss" "$QZ/quartz/styles/custom.scss"
 
 # D&D vault (repo Sheenaan/TST-goes-DND), placed at 2-Areas/dnd-vault at build time. Not a submodule:
 # Cloudflare's clone step fails on private submodules. The latest main is fetched with the read-only
@@ -46,7 +52,7 @@ rm -rf "$QZ/content"
 mkdir -p "$QZ/content"
 ( cd "$VAULT" && tar \
     --exclude=./.git --exclude=./.site-build --exclude=./.trash \
-    --exclude=./site --exclude=./dist --exclude=./templates --exclude=./2-Areas/dnd-vault \
+    --exclude=./site --exclude=./scripts --exclude=./.github --exclude=./dist --exclude=./templates --exclude=./2-Areas/dnd-vault \
     --exclude=./CLAUDE.md --exclude=./README.md --exclude=./log.md \
     --exclude=./raw --exclude=./4-Archive/tasks-overview.md --exclude='.gitkeep' --exclude='.gitignore' --exclude='.node-version' \
     -cf - . ) | ( cd "$QZ/content" && tar -xf - )
