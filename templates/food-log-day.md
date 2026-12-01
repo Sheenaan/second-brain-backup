@@ -34,6 +34,5 @@ Baseline unless noted otherwise (see [[food-log]]).
 Photos, saved unchanged in `raw/attachments/` (not shown on the site).
 - 
 
-
 ## Related
 - [[food-log]]
