@@ -12,6 +12,18 @@ export const sharedPageComponents: SharedLayout = {
   }),
 }
 
+// Explorer: readable names for folders whose lowercase path is an abbreviation (owner's request,
+// 01.12.2026). Display only; paths stay unchanged. The function is serialised to the browser, so it
+// must stay self-contained (no references to outside variables).
+const explorerOptions = {
+  mapFn: (node: any) => {
+    const names: Record<string, string> = { bg3: "BG3", dnd: "D&D", "dnd-vault": "D&D vault" }
+    if (node.isFolder && names[node.slugSegment]) {
+      node.displayName = names[node.slugSegment]
+    }
+  },
+}
+
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
@@ -38,7 +50,7 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer(explorerOptions),
   ],
   right: [
     Component.Graph(),
@@ -62,7 +74,7 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer(explorerOptions),
   ],
   right: [],
 }
