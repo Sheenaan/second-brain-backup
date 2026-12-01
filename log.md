@@ -100,3 +100,5 @@ updated: 2026-11-29
 2026-12-01 20:40 | edit | Rolled back "not analysed" choices; proposed six new analyses in run-analyses; decision in running hub | [[run-analyses]]
 2026-12-01 20:50 | edit | Uphill note: HR cap for long-run climbs in bpm | [[uphill-effort-in-training]]
 2026-12-01 20:55 | edit | Heat-cost analysis proposal now includes sun (solar radiation) and the watch-minus-air signal | [[run-analyses]]
+2026-12-01 21:30 | query | Six trend analyses over all runs (scripts in PR #36); results note | [[running-trends]]
+2026-12-01 21:30 | edit | run-analyses, running hub, MOC, heat and uphill notes updated with trend results | [[run-analyses]]

@@ -16,6 +16,7 @@ Is it worth not slowing down on uphills, gritting your teeth? Short answer: on p
 - Long runs of 12 km or more with climbs (26 runs, mostly LT2, SAM and RG sessions): 39 of 88 climbs reached 97 % of your LT HR or more. None of them led to a blow-up later in the run.
 - The morning after: HRV against the 7-day average was a median −6 % after long runs with a hard climb (19 runs) and +2 % after those without (7 runs). A small sample, and inside normal day-to-day variation: a hint, not proof.
 - Many of those hard climbs fell inside planned threshold blocks, where hard was the plan. The data cannot yet tell planned from added effort.
+- Climb-effort tracker ([[running-trends]]): hard climbs you add outside work steps are rare, 23 of 82, about 2 a month and 5 minutes; the Val Gardena trip (08.2026) was the exception with 31 minutes.
 - Easy runs: only 4 of 29 easy runs with climbs had a climb at 97 % LT or more (8 % of their climbs). On easy days you already back off.
 - Races: an early climb at or above 97 % LT went with a blow-up (see [[blowup-study]] and [[2026-05-30-lenzburg-10k|Lenzburg]]).
 
@@ -29,7 +30,7 @@ Is it worth not slowing down on uphills, gritting your teeth? Short answer: on p
 - Long runs and easy runs: hold effort, let pace drop; keep HR under 90 % of LT on the climb (164 bpm at your current LT HR of 182; the race rule's push limit) and run the top and the first 200 m after it steadily.
 
 ## Open questions
-- Which hard climbs were planned and which added? Proposed analysis: a climb-effort tracker per run type in [[run-analyses]].
+- Does the next quality session suffer after a long run with added hard climbs? Too few cases yet (about 2 a month).
 
 ## Sources
 - Garmin data in `raw/running/garmin/`, analysis of 01.12.2026 in [[claude-garmin-analysis-chat-2026-12-01]].

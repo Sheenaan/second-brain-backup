@@ -17,6 +17,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 
 ### Pacing and race analysis
 - [[run-analyses|Run analyses: what each one does]]
+- [[running-trends|Running trends: heat, durability, dynamics, VO2max, climbs, readiness]]
 - [[heart-rate-race-pacing|Heart-rate race pacing: threshold, HR lag, race-day checks]]
 - [[climb-pacing-rules|Climb and race pacing rules]]
 - [[uphill-effort-in-training|Uphill effort in training: push or hold back?]]

@@ -72,15 +72,15 @@ What each analysis of your Garmin runs does, what it uses, when it runs and wher
 - **Where:** the readiness line of each autopsy; the study will compare it across races.
 - **Limits:** one early counter-example: before your best 10K your HRV was 34 ms, below your normal 40–55 ms.
 
-## Back in scope (01.12.2026)
-- Running dynamics (ground contact time, vertical oscillation, cadence and the like), VO2max, lactate threshold and health trends are no longer left out: you rolled that choice back on 01.12.2026.
-- Proposed new analyses, awaiting your pick:
-  1. Personal heat cost: seconds per km (or bpm) per °C of dew point, from all runs, for race-day pace and HR targets ([[heat-acclimatisation]]). Includes sun: Open-Meteo solar radiation and cloud cover (to be added to the weather fetch and back-filled) and the watch's excess over air temperature as a measured skin-heat signal (on 01.12.2026 it read about 1 °C higher on daytime runs than on early or late ones at the same air temperature and wind, and 0.5–4.6 °C higher on the 7 Sicily runs).
-  2. Long-run durability: pace-to-HR drift from the first to the second half of long runs, trended over time.
-  3. Running-dynamics fatigue signature: how ground contact time, cadence and vertical oscillation change late in races, after hard climbs and before a blow-up.
-  4. Garmin VO2max and LT HR trend against race results, to check what the watch predicts.
-  5. Climb-effort tracker: share of climbs at or above 95 % LT per run type each week, planned or added ([[uphill-effort-in-training]]).
-  6. Load and readiness: training load and HRV status before your best and worst sessions and races.
+## Trend analyses (built 01.12.2026)
+Results: [[running-trends]]. Script: `scripts/trends.py` (`build`, then `heat`, `durability`, `dynamics`, `fitness`, `climbs`, `readiness` or `all`). Running dynamics, VO2max, lactate threshold and health trends are back in scope since 01.12.2026 (you rolled back the earlier choice).
+- Steady stretches: 500 m pieces from 1.5 km on, inside one lap, at even speed and close to the speed of the 500 m before, so HR has settled; speed is grade-adjusted with the linear model of the pacing plans.
+- Heat cost: HR in those stretches explained by speed, minutes into the run, dew point, air temperature and heat building over time (and solar radiation once back-filled), with fitness held fixed within 3-week blocks so summer fitness cannot pass for heat tolerance. Gives extra bpm, and s/km at equal HR, for typical race days. Also the watch's excess over air temperature as a skin-heat signal.
+- Long-run durability: in runs of 12 km or more, HR in the last third against the first third at equal grade-adjusted speed, net of weather and fitness.
+- Running-dynamics fatigue signature: ground contact time, vertical oscillation, cadence and step length late in races and long runs and after hard climbs, against early on, at equal speed (each run gets its own contact-time-against-speed line).
+- VO2max and LT HR against races: Garmin's own values from each run's file (VO2max decoded from an undocumented FIT message) by month, against each race's VDOT, plus a 10K estimate from today's VO2max and your usual gap.
+- Climb-effort tracker: climbs reaching 95 % of LT HR, split into planned (inside a work step of the coach's workout), added (warm-up, cool-down, easy step, no workout) and recovery (HR still high from the rep).
+- Load and readiness: each quality session scored by its HR against what the heat model expects; sleep, HRV, resting HR, Body Battery and training load before the best and worst fifth.
 
 ## Sources
 - [[claude-garmin-analysis-chat-2026-12-01]]
@@ -93,3 +93,4 @@ What each analysis of your Garmin runs does, what it uses, when it runs and wher
 - [[climb-pacing-rules]]
 - [[heart-rate-race-pacing]]
 - [[running-moc]]
+- [[running-trends]]
