@@ -41,6 +41,14 @@ Filled at ingest from the daily Garmin sync. Full session and lap data per run i
 
 No entries yet.
 
+## Climb log
+Filled at ingest from the climbs the sync script finds (≥ 300 m at ≥ 4 %). GAP = grade-adjusted pace (Minetti 2002 energy-cost model; approximate, treadmill-derived). Flags: faded = GAP more than 15 % slower in the last third; slowed after = GAP more than 15 % slower in the 500 m after the climb; stopped/walked = below 1.5 m/s for 10 s. Full list per run in raw/running/garmin/.
+
+| Date | Start km | Length m | Gain m | Grade % | Pace /km | GAP /km | HR start→end | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+No entries yet.
+
 ## Baseline and retest
 - Week 1 baseline: not yet run.
 - Week 7 retest: not yet run.
