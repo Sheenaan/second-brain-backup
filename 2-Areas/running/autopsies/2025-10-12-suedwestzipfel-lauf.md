@@ -8,7 +8,7 @@ source: "raw/running/garmin/"
 publish: false
 draft: false
 ---
-# Autopsy 12.10.2025: Südwestzipfel-Lauf, Grenzach-Wyhlen
+# 12.10.2025: Südwestzipfel-Lauf, Grenzach-Wyhlen
 
 | Race and weather | |
 | --- | --- |

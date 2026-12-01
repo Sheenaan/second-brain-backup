@@ -23,14 +23,16 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 - [[uphill-effort-in-training|Uphill effort in training: push or hold back?]]
 - [[heat-acclimatisation|Heat acclimatisation: Sicily, June 2026]]
 - [[blowup-study|Blow-up study]]
-- Race autopsies:
-  - [[2025-08-02-andezeno-10k|10K Andezeno, 02.08.2025]]
-  - [[2025-09-06-zurich-10k|10K Zürich, 06.09.2025]]
-  - [[2025-10-12-suedwestzipfel-lauf|Südwestzipfel-Lauf, 12.10.2025]]
-  - [[2026-05-30-lenzburg-10k|10K Lenzburg, 30.05.2026]]
-  - [[2026-08-29-rotseelauf|Rotseelauf, 29.08.2026]]
-  - [[2026-09-19-kressbronn-10k|10K Kressbronn, 19.09.2026]]
-  - [[2026-10-11-suedwestzipfel-lauf|Südwestzipfel-Lauf, 11.10.2026]]
+- Races (analysis of each 10K, newest first):
+  - 2026
+    - [[2026-10-11-suedwestzipfel-lauf|11.10.2026: Südwestzipfel-Lauf]]
+    - [[2026-09-19-kressbronn-10k|19.09.2026: 10K Kressbronn]]
+    - [[2026-08-29-rotseelauf|29.08.2026: Rotseelauf]]
+    - [[2026-05-30-lenzburg-10k|30.05.2026: 10K Lenzburg]]
+  - 2025
+    - [[2025-10-12-suedwestzipfel-lauf|12.10.2025: Südwestzipfel-Lauf]]
+    - [[2025-09-06-zurich-10k|06.09.2025: 10K Zürich]]
+    - [[2025-08-02-andezeno-10k|02.08.2025: 10K Andezeno]]
 - [[rotseelauf-2027-pacing-plan|Rotseelauf 2027: pacing plan]]
 - [[suedwestzipfel-lauf-2027-pacing-plan|Südwestzipfel-Lauf 2027: pacing plan]]
 

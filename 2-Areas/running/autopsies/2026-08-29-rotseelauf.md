@@ -8,7 +8,7 @@ source: "raw/running/garmin/"
 publish: false
 draft: false
 ---
-# Autopsy 29.08.2026: Rotseelauf, Ebikon
+# 29.08.2026: Rotseelauf, Ebikon
 
 | Race and weather | |
 | --- | --- |
