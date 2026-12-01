@@ -67,3 +67,4 @@ updated: 2026-11-29
 2026-12-01 15:45 | ingest | Garmin backfill: 351 runs (12.07.2024–29.11.2026) into the new Run log; 35 flagged climbs into the Climb log; both inbox notes removed | [[running-run-log]]
 2026-12-01 15:45 | edit | climb flags corrected: "slowed after" now compares pace before and after the climb with descents as flat (first version flagged 85 % of climbs), climbs in the first km are warm-up; backfill climbs recomputed from the original files | [[running-run-log]]
 2026-12-01 15:45 | edit | Run log and Climb log moved from running-anchoring-log to the new running-run-log; links in running, running-moc, CLAUDE.md | [[running-anchoring-log]]
+2026-12-01 16:00 | edit | weekly running recap: Routine 4 in CLAUDE.md, template, Weekly recaps section in running; scheduled task Mondays 06:39 | [[running]]
