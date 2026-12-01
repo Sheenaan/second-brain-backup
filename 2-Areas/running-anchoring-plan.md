@@ -12,14 +12,7 @@ draft: false
 
 Mental coaching plan for the 10 km race and the race-tempo blocks of long runs: two anchors, **Lock-in** (focus) and **Push** (pain cave), plus stitch prevention, a stitch protocol and a plan for the urge to quit. Part of [[running]]. An ongoing discussion: new findings, decisions and log results are added here as they come.
 
-- Plan text: copied unchanged from the plan of 01.11.2026 (section "The plan" below). Raw files: `raw/running/anchoring-plan-running.md` and `raw/running/chat-anchoring-plan-running.md`.
-- Logs: [[running-anchoring-log]] (stitch log and session log).
-- Background: [[claude-anchoring-chat-2026-11-01]] (the chat behind the plan).
-
-## Current state (as of 30.11.2026)
-- Plan written 01.11.2026. You read it in the week of 30.11.2026; the 8-week build runs 07.12.2026–31.01.2027. Target race: NightRun Zürich, Sat 13.03.2027, 19:50, the first race in [[race-plan-2027]].
-- Anchors, phrases and physical cue: not yet chosen (week 1 task).
-- Stitch log and session log: set up, no entries yet.
+8-week build 07.12.2026–31.01.2027 for NightRun Zürich, Sat 13.03.2027, 19:50, the first race in [[race-plan-2027]].
 
 ## The plan (01.11.2026, unchanged)
 
@@ -186,6 +179,11 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 ## Done
 - [x] #todo 🔼 Set the race date — reason: race week and the week 7 retest are timed from it ✅ 2026-11-30 (first race NightRun Zürich 13.03.2027, from [[race-plan-2027]], confirmed 30.11.2026)
+
+## Sources
+- Plan text: copied unchanged from the plan of 01.11.2026 (section "The plan" above). Raw files: `raw/running/anchoring-plan-running.md` and `raw/running/chat-anchoring-plan-running.md`.
+- Background: [[claude-anchoring-chat-2026-11-01]] (the chat behind the plan).
+- Logs: [[running-anchoring-log]] (stitch log and session log).
 
 ## Related
 - [[running]]

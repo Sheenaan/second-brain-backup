@@ -12,11 +12,7 @@ draft: false
 
 Ongoing training, nutrition, supplements and gear. Based in Zurich.
 
-## Current state (as of 29.11.2026)
-- Nitrate supplement of choice: Beet It Sport Nitrate 400 from nutri-direct.ch (see [[dietary-nitrate]]).
-- Purchase status: unknown.
-- Target (from the anchoring chat, 01.11.2026): a 10 km race, plus race-tempo blocks within long runs. Race calendar: [[race-plan-2027]], 10 races from NightRun Zürich (13.03.2027) to THE ZRH 10K (13.11.2027, estimate). Baseline: week 1 test in [[running-anchoring-plan]].
-- Main obstacle: stitch (ETAP) at race tempo, which sometimes makes you want to quit. See [[running-anchoring-plan]].
+Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 01.11.2026). Main obstacle: stitch (ETAP) at race tempo, which sometimes makes you want to quit; see [[running-anchoring-plan]]. Race calendar: [[race-plan-2027]], 10 races from NightRun Zürich (13.03.2027) to THE ZRH 10K (13.11.2027, estimate).
 
 ## Races
 - [[race-plan-2027|Race plan 2027]]: dates, distances, places, start times, registration notes.

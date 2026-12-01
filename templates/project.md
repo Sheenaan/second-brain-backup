@@ -11,7 +11,7 @@ draft: false
 ---
 # {{title}}
 
-One or two lines: what this project is.
+One or two lines: what this project is, plus key dates (deadline, target).
 
 ## Goal
 What "done" looks like, and by when.
@@ -26,6 +26,8 @@ What "done" looks like, and by when.
 ## Decisions
 
 ## Done
+
+## Sources
 
 ## Related
 - 

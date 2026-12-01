@@ -9,7 +9,7 @@ draft: false
 ---
 # {{title}}
 
-One or two lines: what this area covers.
+One or two lines: what this area covers, plus key dates (deadline, target).
 
 ## Standard to maintain
 
@@ -23,6 +23,8 @@ One or two lines: what this area covers.
 ## Decisions
 
 ## Done
+
+## Sources
 
 ## Related
 - 
