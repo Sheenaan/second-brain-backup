@@ -318,7 +318,7 @@ def autopsy(ref):
         return f"Run {ref} is too short for an autopsy."
     m["_climbs"] = [c for c in r["climbs"] if not c["warmup"]]
     s = run["garmin_summary"]
-    title = f"Autopsy {ddmm(run['date'])}: {run['name']}"
+    title = f"{ddmm(run['date'])}: {run['name']}"
     lines = [f"# {title}", ""] + data_tables(r, m) + ["", "## Verdict", ""]
     v = []
     if m["km1_vs_rest"] is not None:
