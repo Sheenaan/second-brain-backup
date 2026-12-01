@@ -86,3 +86,4 @@ updated: 2026-11-29
 2026-12-01 17:43 | edit | Climb detection version 3 (climbs from 10 m at 3 %, hill reps, faded-later and over-LT flags); backfill recomputed, Climb log rebuilt, Hill-rep log and Run log Reps and At/above LT columns added | [[running-run-log]]
 2026-12-01 18:58 | edit | Blow-up study, climb and race pacing rules, Lenzburg autopsy, Rotseelauf and Südwestzipfel-Lauf 2027 pacing plans; sync adds weather, readiness data and race autopsies; climb flags ignore planned workout changes (Climb log 88 → 13) | [[blowup-study]]
 2026-12-01 19:40 | edit | Autopsies for all seven 10K races (08.2025–10.2026) with Open-Meteo weather; weather retry fix | [[running-moc]]
+2026-12-01 19:56 | ingest | dinner photo saved unchanged to raw/attachments/2026-12-01-dinner-nuggets.jpg; 01.12.2026 dinner logged (Sammeli, 7 Optigal nuggets with BBQ sauce, half red lettuce) | [[2026-12-01-food-log]]
