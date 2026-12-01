@@ -49,3 +49,4 @@ Watch setup: a data screen with lap pace and HR, plus Garmin's high-HR alert set
 - [[blowup-study]]
 - [[running-moc]]
 - [[running]]
+- [[heat-acclimatisation]]

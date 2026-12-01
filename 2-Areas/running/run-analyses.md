@@ -72,9 +72,15 @@ What each analysis of your Garmin runs does, what it uses, when it runs and wher
 - **Where:** the readiness line of each autopsy; the study will compare it across races.
 - **Limits:** one early counter-example: before your best 10K your HRV was 34 ms, below your normal 40–55 ms.
 
-## Not analysed (your choice)
-- Running-dynamics trends (ground contact time, vertical oscillation and the like) are kept in the run log, but not analysed.
-- VO2max, lactate threshold testing and health trends stay with your coach's tracker.
+## Back in scope (01.12.2026)
+- Running dynamics (ground contact time, vertical oscillation, cadence and the like), VO2max, lactate threshold and health trends are no longer left out: you rolled that choice back on 01.12.2026.
+- Proposed new analyses, awaiting your pick:
+  1. Personal heat cost: seconds per km (or bpm) per °C of dew point, from all runs, for race-day pace and HR targets ([[heat-acclimatisation]]).
+  2. Long-run durability: pace-to-HR drift from the first to the second half of long runs, trended over time.
+  3. Running-dynamics fatigue signature: how ground contact time, cadence and vertical oscillation change late in races, after hard climbs and before a blow-up.
+  4. Garmin VO2max and LT HR trend against race results, to check what the watch predicts.
+  5. Climb-effort tracker: share of climbs at or above 95 % LT per run type each week, planned or added ([[uphill-effort-in-training]]).
+  6. Load and readiness: training load and HRV status before your best and worst sessions and races.
 
 ## Sources
 - [[claude-garmin-analysis-chat-2026-12-01]]

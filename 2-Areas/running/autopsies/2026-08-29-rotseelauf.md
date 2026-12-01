@@ -10,7 +10,7 @@ draft: false
 ---
 # Autopsy 29.08.2026: Rotseelauf, Ebikon
 
-10.12 km in 52:01 · elevation gain 105 m · LT HR 179 · weather watch 25.0 → 25.0 °C (reads high: sensor on the wrist)
+10.12 km in 52:01 · elevation gain 105 m · LT HR 179 · weather 18.4 °C → 19.5 °C, feels like 19.9 → 20.8 °C, humidity 83.6 → 75.8 %, dew point 15.5 °C, wind 2.3 km/h (Open-Meteo archive)
 
 Readiness: sleep 6.2 h (score 74) · HRV 37 ms (normal 36–50, balanced) · resting HR 53 · Body Battery at the start 77 · training load of the 7 days before 451.
 

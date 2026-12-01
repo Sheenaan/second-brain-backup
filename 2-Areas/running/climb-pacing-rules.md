@@ -38,3 +38,4 @@ LT HR comes from your watch (Garmin's auto-detection; it moved from 175 in May t
 - [[running]]
 - [[race-plan-2027]]
 - [[running-moc]]
+- [[uphill-effort-in-training]]

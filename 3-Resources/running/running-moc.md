@@ -19,6 +19,8 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 - [[run-analyses|Run analyses: what each one does]]
 - [[heart-rate-race-pacing|Heart-rate race pacing: threshold, HR lag, race-day checks]]
 - [[climb-pacing-rules|Climb and race pacing rules]]
+- [[uphill-effort-in-training|Uphill effort in training: push or hold back?]]
+- [[heat-acclimatisation|Heat acclimatisation: Sicily, June 2026]]
 - [[blowup-study|Blow-up study]]
 - Race autopsies:
   - [[2025-08-02-andezeno-10k|10K Andezeno, 02.08.2025]]

@@ -45,6 +45,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
 ## Decisions
+- 01.12.2026: Running dynamics, VO2max, lactate threshold and health trends are back in scope for analysis (owner: "roll back my choices of items not analysed"); new analyses proposed in [[run-analyses]]. Replaced: no running-dynamics trend analysis; VO2max, LT and health left to the coach's tracker (same day).
 - 01.12.2026: Build all four analyses: blow-up study with personal pacing rules, race and session autopsies, readiness data (sleep, HRV, Body Battery, stress), race-course pacing plans; weather from Open-Meteo at the start and end of each run, watch temperature as fallback (owner: "Build all", "sample also the end"). Climb blow-up flags now ignore planned changes of effort in workouts (88 flags became 13). Replaced: none.
 - 01.12.2026: Climb detection version 3: climbs from 10 m gain at 3 % (was 300 m at 4 %, which caught only 28 % of the elevation gain and missed the hill sprints of 28.11.2026), hill reps under 200 m at 6 % or more with rep times from the laps, a 2 km "faded later" flag and an "over LT" marker from the watch's lactate threshold HR. Checked against the 28.11.2026 sprints (all 10 reps found) and the 30.05.2026 Lenzburg 10K (first climb flagged). Replaced: detection version 2 (same day).
 - 01.12.2026: Ingest of synced runs runs weekly as a scheduled task on Mondays at 06:39 (owner: Mondays at 7), followed by a weekly recap note in `2-Areas/running/running-weekly/`. Replaced: ingest on demand only.
@@ -58,7 +59,6 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - Intervals.icu as intermediary: it plans to block Garmin-sourced data in its API (staff, 09.10. and 22.10.2026); one more account for no gain now that Garmin offers personal keys.
 - Unofficial Garmin libraries with email and password: against Garmin's terms, full-account credential, breaks with login changes.
 - Strava: no running dynamics.
-- Running-dynamics trend analysis (level D): owner sees little value (01.12.2026).
 - eBay.ch Beet It listings: seller and storage conditions unknown.
 - Beet It UK direct: shipping, customs and VAT likely cancel the unit-price saving (not verified).
 - Sponser Red Beet Vinitrox: nitrate mg not stated; extra ingredients.

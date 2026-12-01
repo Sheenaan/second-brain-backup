@@ -95,3 +95,6 @@ updated: 2026-11-29
 2026-12-01 20:12 | edit | Run analyses note: what each analysis does, its data, schedule and limits (owner) | [[run-analyses]]
 2026-12-01 20:15 | edit | Notes now go straight to main; PRs only for scripts, workflows, CLAUDE.md, templates and folder moves (owner) | [[running]]
 2026-12-01 20:19 | edit | food log: yogurt logged without flavour (owner) | [[food-log]]
+2026-12-01 20:40 | edit | Regenerated autopsies for 12.10.2025 and 29.08.2026 with Open-Meteo weather (retry files) | [[2026-08-29-rotseelauf]]
+2026-12-01 20:40 | query | New concept notes on heat acclimatisation (Sicily 06.2026) and uphill effort in training, from Garmin data | [[heat-acclimatisation]]
+2026-12-01 20:40 | edit | Rolled back "not analysed" choices; proposed six new analyses in run-analyses; decision in running hub | [[run-analyses]]
