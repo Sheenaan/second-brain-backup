@@ -21,7 +21,7 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 - Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into the Run log in [[running-anchoring-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
 - Climbs: the sync script finds every climb (≥ 300 m at ≥ 4 %) and computes grade-adjusted pace (GAP, Minetti 2002 energy-cost model), heart rate and blow-up flags (fade in the last third, slowdown in the 500 m after, stop or walk). Purpose: hills are where you have historically quit; holding tempo pace on 60 m over 2 km means roughly 5k-race effort.
 - RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run), filed into the stitch and session logs at ingest.
-- Older history: one manual run of the "Garmin sync" workflow with a backfill date. How far back Garmin's API goes is not documented; if it stops short, use Garmin's full data export.
+- History: the first backfill (01.12.2026) returned 351 runs from 12.07.2024 to 29.11.2026, all with running dynamics (ground contact time, vertical oscillation, vertical ratio, step length, cadence); ground contact time balance is not in any of them. Climbs for these runs come from a one-off "reclimb" run of the workflow.
 
 ## Mental training
 - [[running-anchoring-plan|Anchoring plan: focus and pain tolerance]]: Lock-in and Push anchors, stitch prevention and protocol, the urge to quit, 8-week build, race day. Open questions, decisions and its to-dos live there.
@@ -34,8 +34,6 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [ ] #todo 🔼 Re-verify nutri-direct.ch price and stock before ordering — reason: prices date from 29.10.2026, now older than 30 days 📅 2026-12-06
 - [ ] #todo 🔼 Define the nitrate dosing protocol: amount, timing before sessions, loading period — reason: not covered in the original discussion 📅 2026-12-13
 - [ ] #todo 🔽 Record training goals, target races and current baseline — reason: needed before any training or pacing advice; goal is now known (10 km), races now in [[race-plan-2027]]; baseline = week 1 test in [[running-anchoring-plan]] 📅 2026-12-20
-- [ ] #todo ⏫ Create a Garmin Personal API key (1-year expiry) and save it as repository secret `GARMIN_PERSONAL_API_KEY` in Sheenaan/second-brain — reason: week 1 runs from 07.12. should sync automatically 📅 2026-12-06
-- [ ] #todo 🔼 Backfill Garmin history: run the "Garmin sync" workflow manually with a start date — reason: past runs give the baseline for running dynamics 📅 2026-12-13
 - [ ] #todo 🔽 Renew the Garmin Personal API key and update the repository secret — reason: key expires after at most 1 year; Garmin emails a week before (assumed date, adjust to the key's real expiry) 📅 2027-11-24
 
 ## Open questions
@@ -60,6 +58,8 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - Biotta beetroot juice: out of the picture (owner, 29.11.2026); nitrate content unknown.
 
 ## Done
+- [x] #todo ⏫ Create a Garmin Personal API key (1-year expiry) and save it as repository secret `GARMIN_PERSONAL_API_KEY` in Sheenaan/second-brain — reason: week 1 runs from 07.12. should sync automatically 📅 2026-12-06 ✅ 2026-12-01
+- [x] #todo 🔼 Backfill Garmin history: run the "Garmin sync" workflow manually with a start date — reason: past runs give the baseline for running dynamics 📅 2026-12-13 ✅ 2026-12-01
 
 ## Related
 - [[running-moc]]

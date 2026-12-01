@@ -7,7 +7,9 @@ grade-adjusted pace (scripts/climbs.py), saves them as raw/running/garmin/<date>
 records) with the watch RPE and activity notes from Garmin's summary, and writes one inbox note per batch,
 0-Inbox/garmin-runs-<today>.md, for Claude to ingest.
 
-Environment: GARMIN_PERSONAL_API_KEY (required), OLDEST (YYYY-MM-DD, optional; default 7 days ago).
+Environment: GARMIN_PERSONAL_API_KEY (required), OLDEST (YYYY-MM-DD, optional; default 7 days ago),
+RECLIMB=1 (optional: instead of fetching new runs, add climbs to runs saved before climb detection existed;
+writes raw/running/garmin/<date>-<id>-climbs.json and 0-Inbox/garmin-climbs-<today>.md).
 Packages: garmin-connect-personal-api-python, garmin-fit-sdk (Garmin's official clients).
 """
 import datetime as dt
@@ -72,8 +74,22 @@ def decode_fit(zip_bytes):
 SUBJECTIVE = [("directWorkoutRpe", "RPE (watch)"), ("directWorkoutFeel", "Feel (watch)"), ("description", "Notes")]
 
 
-def subjective(a):
-    return {k: a.get(k) for k, _ in SUBJECTIVE if a.get(k) not in (None, "")}
+# Fields left out of the saved summary: identity and exact start/end coordinates are not needed for training.
+DROP = {"ownerDisplayName", "ownerFullName", "ownerProfileImageUrlLarge", "ownerProfileImageUrlMedium",
+        "ownerProfileImageUrlSmall", "startLatitude", "startLongitude", "endLatitude", "endLongitude"}
+
+
+def subjective(a, detail=None):
+    """RPE, feel and notes: from the search summary, else from the activity detail (summaryDTO or top level)."""
+    detail = detail or {}
+    dto = detail.get("summaryDTO") or {}
+    out = {}
+    for k, _ in SUBJECTIVE:
+        for src in (a, dto, detail):
+            if src.get(k) not in (None, ""):
+                out[k] = src[k]
+                break
+    return out
 
 
 def climb_rows(climbs, first=None):
@@ -184,6 +200,8 @@ def main(client=None):
         token = PersonalApiAuthenticator().obtain_token(os.environ["GARMIN_PERSONAL_API_KEY"])
         client = GarminPersonalApiClient(token.access_token)
     RAW.mkdir(parents=True, exist_ok=True)
+    if os.environ.get("RECLIMB") in ("1", "true"):
+        return reclimb(client, today)
     new = []
     try:
         fetch_new(client, oldest, today, new)
@@ -194,16 +212,62 @@ def main(client=None):
             print(f"No new runs since {oldest}.")
 
 
+def reclimb(client, today):
+    """Add climbs to runs saved before climb detection existed. Raw run files stay untouched."""
+    done = []
+    try:
+        for f in sorted(RAW.glob("*.json")):
+            if f.stem.endswith("-climbs") or f.with_name(f.stem + "-climbs.json").exists():
+                continue
+            r = json.loads(f.read_text())
+            if "climbs" in r.get("fit", {}):
+                continue
+            from garmin_fit_sdk import Decoder, Stream
+            with zipfile.ZipFile(io.BytesIO(client.download_activity(r["activity_id"]))) as z:
+                data = z.read(next(n for n in z.namelist() if n.lower().endswith(".fit")))
+            messages, _ = Decoder(Stream.from_byte_array(bytearray(data))).read()
+            climbs = find_climbs(messages.get("record_mesgs") or [])
+            out = f.with_name(f.stem + "-climbs.json")
+            out.write_text(json.dumps({"activity_id": r["activity_id"], "date": r["date"], "climbs": climbs},
+                                      indent=1, default=str) + "\n")
+            done.append((r["date"], climbs))
+            time.sleep(1)
+    finally:
+        if done:
+            note = INBOX / f"garmin-climbs-{today.isoformat()}.md"
+            blown = [dict(c, date=d) for d, cs in done for c in cs
+                     if c["faded_in_climb"] or c["slowed_after"] or c["stopped_or_walked"]]
+            total = sum(len(cs) for _, cs in done)
+            lines = ["---", "type: source", "owner: claude", f"created: {today}", f"updated: {today}",
+                     "tags: [running]", 'source: "raw/running/garmin/"', "publish: false", "draft: false", "---",
+                     f"# Garmin climbs added {today.strftime('%d.%m.%Y')}", "",
+                     f"Climbs for {len(done)} earlier runs: {total} climbs (≥ 300 m at ≥ 4 %), {len(blown)} with a "
+                     "blow-up flag. GAP = grade-adjusted pace (Minetti 2002). Flags: GAP > 15 % slower in the last "
+                     "third (faded) or in the 500 m after (slowed after), or below 1.5 m/s for 10 s (stopped/walked). "
+                     "All climbs per run in raw/running/garmin/*-climbs.json.", "",
+                     "## Climbs with a blow-up flag", ""]
+            lines += climb_rows(blown, "Date") if blown else ["None."]
+            note.write_text("\n".join(lines) + "\n")
+            print(f"Climbs added to {len(done)} run(s); wrote {note.relative_to(VAULT)}")
+        else:
+            print("No runs without climbs.")
+
+
 def fetch_new(client, oldest, today, new):
     for a in sorted(fetch_runs(client, oldest, today.isoformat()), key=lambda x: x.get("startTimeLocal") or ""):
         start_local = (a.get("startTimeLocal") or "").replace("T", " ")
         f = RAW / f"{start_local[:10]}-{a['activityId']}.json"
         if f.exists():
             continue
+        try:
+            detail = client.get_activity(a["activityId"]) or {}
+        except Exception as exc:  # the detail only adds RPE and notes; never lose the run over it
+            print(f"Activity detail unavailable for {a['activityId']}: {exc}", file=sys.stderr)
+            detail = {}
         rec = {
             "activity_id": a["activityId"], "name": a.get("activityName") or "Run",
             "type": (a.get("activityType") or {}).get("typeKey"), "date": start_local[:10], "start_local": start_local,
-            "subjective": subjective(a), "garmin_summary": a,
+            "subjective": subjective(a, detail), "garmin_summary": {k: v for k, v in a.items() if k not in DROP},
             "fit": decode_fit(client.download_activity(a["activityId"])),
         }
         f.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
