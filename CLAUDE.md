@@ -112,18 +112,22 @@ Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says
 1. Run Routine 1 (Ingest) for every `garmin-runs-*.md` and `garmin-climbs-*.md` in `0-Inbox/`.
 2. Write `2-Areas/running/training/running-weekly/YYYY-MM-DD-week.md` (date = the Monday the week started) from `templates/running-weekly-recap.md`, covering Monday to Sunday of the week just ended. Use only `running-run-log.md`, `running-anchoring-log.md`, `raw/running/garmin/` and `running-anchoring-plan.md`; never invent RPE, stitch or food data. Anchoring plan week 1 = 07.12.–13.12.2026.
 3. Add the recap at the top of "Weekly recaps" in `running.md`.
-4. Read the rebuilt `running-trends.md`; if a number contradicts its "What the data shows" summary, update that summary and say so in the recap. Otherwise leave it.
+4. Read the rebuilt `running-trends.md`; if a number contradicts its "What the data shows" summary, update that summary, say so in the recap, and run Routine 5 on the changed summary. Otherwise leave it.
 5. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
 ## Routine 5: Verify
-Trigger: the owner says "verify" on an analysis note or a structural change. Never run it unasked (token cost).
+Trigger: the owner says "verify" on an analysis note or a structural change, or automatically when (owner, 01.12.2026):
+- an analysis note in `2-Areas/running/analysis/` is created or redone;
+- the weekly recap rewrites a conclusion in `running-trends.md` (Routine 4, step 4);
+- a rule in `climb-pacing-rules.md` changes.
+Race autopsies and unchanged weekly rebuilds are not verified automatically (token cost).
 Goal: a fresh agent tries to break the finished output, without seeing the reasoning that produced it.
 
 ### Blind inputs
 - Start a new subagent. Give it only the inputs below and this routine; never the thread, chat history, `log.md`, commit messages or project memory. Tell it not to read them.
 - Analysis note: the note itself, the notes it cites as sources, the raw data it names, and the script that produced it.
 - Structural change (scripts, workflows, CLAUDE.md, templates, folder moves): the pull request description and diff, and its decision log entry. The entry must state the goal, the assumptions and the rejected alternatives; if one is missing, rate the change `weak` on that ground alone.
-- Model: Sonnet for analysis notes, Opus for structural changes (proposed after the Sonnet/Opus test of 01.12.2026; see the decision log). The owner may name another.
+- Model: Sonnet for analysis notes, Opus for structural changes (owner's decision of 01.12.2026, after a Sonnet/Opus test on the blow-up study). The owner may name another.
 
 ### Checklist for an analysis
 1. List the note's claims: every finding, number and rule it states. Rate each one.
@@ -144,6 +148,7 @@ Goal: a fresh agent tries to break the finished output, without seeing the reaso
 
 ### Output
 - Rate each claim `holds`, `weak` (not supported well enough, or uncheckable) or `wrong` (contradicted by the data), with one line of evidence each.
+- Rate `weak` only when you can name the specific evidence that is missing (e.g. "4 cases", "no script produces it", "confounded with X"); otherwise rate `holds`. Do not rate style or wording.
 - Analysis note: add a `## Verification` section before `## To do` (or the next tracking section) with the date, the model, one line per claim, and what was not checked. Leave the rest of the note unchanged.
 - Structural change: post the same list as a comment on the pull request.
 - Anything rated `wrong` goes back to the thread that produced it for a fix; the checker does not fix it.
