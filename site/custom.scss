@@ -93,3 +93,10 @@ h6,
     font-weight: 400;
   }
 }
+
+// Explorer folder names start with a capital letter (owner's request, 01.12.2026). Display only:
+// the folders keep their lowercase paths, which scripts and links rely on. All screen sizes.
+.explorer .folder-container div > a::first-letter,
+.explorer .folder-container div > button span::first-letter {
+  text-transform: uppercase;
+}
