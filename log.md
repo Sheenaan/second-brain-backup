@@ -94,3 +94,4 @@ updated: 2026-11-29
 2026-12-01 20:05 | edit | Heart-rate race pacing concept and Claude thread source note (owner: add these conversations to the wiki); readiness line in race autopsies; sync push retries on a moved main | [[heart-rate-race-pacing]]
 2026-12-01 20:12 | edit | Run analyses note: what each analysis does, its data, schedule and limits (owner) | [[run-analyses]]
 2026-12-01 20:15 | edit | Notes now go straight to main; PRs only for scripts, workflows, CLAUDE.md, templates and folder moves (owner) | [[running]]
+2026-12-01 20:19 | edit | food log: yogurt logged without flavour (owner) | [[food-log]]

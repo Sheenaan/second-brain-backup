@@ -39,6 +39,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - 30.11.2026: Food log as its own Area note with one note per day in `2-Areas/health/food-log-days/`; daily notes are `owner: claude` so Claude can add photos and corrections. Scope: tracking only, analysis later. Replaced: none.
 - 01.12.2026: One new Claude thread per day for food logging, to keep each entry cheap. Replaced: one long thread.
 - 01.12.2026: Food-log entries are committed straight to `main`, no pull request (owner). Replaced: one PR per entry.
+- 01.12.2026: Yogurt is logged as "M-Classic yogurt" without the flavour (owner). Replaced: none.
 
 ## Done
 - [x] #todo 🔼 Send a photo of the Migros fruit yogurt — reason: identify the exact product for the log (assumed) ✅ 2026-12-01
