@@ -113,3 +113,4 @@ updated: 2026-11-29
 2026-12-01 22:25 | edit | Heat model with solar radiation (back-fill done); notes and charts updated | [[running-trends]]
 2026-12-01 22:50 | edit | Race page titles and lists as YYYY.MM.DD, newest first | [[running-moc]]
 2026-12-01 23:20 | edit | Running area regrouped into races/<year>, analysis/, training/; run-analyses renamed run-analyses-criteria; MOC regrouped | [[running]]
+2026-12-01 23:30 | edit | Blow-up study redone with real weather and readiness; heat question in pacing rules answered (no separate rule) | [[blowup-study]]

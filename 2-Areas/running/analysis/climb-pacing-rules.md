@@ -20,8 +20,9 @@ Your personal pacing rules for races and hilly runs, drawn from the [[blowup-stu
 
 LT HR comes from your watch (Garmin's auto-detection; it moved from 175 in May to 182 in November 2026), so the bpm figures follow it. On race day, use the lowest value of the last 4 weeks. Go by pace in km 1, because HR lags 1–3 minutes, and by HR from km 2. The race-day checks are in [[heart-rate-race-pacing]].
 
+Heat: no separate rule. The redone [[blowup-study]] (01.12.2026, real weather) found no heat effect that the start does not already explain, and the caps are in HR, so on a hot day they already slow you down: heat raises your HR by about 0.4 bpm per °C of dew point above 10 °C ([[running-trends]]). Revisit after a second hot race.
+
 ## Open questions
-- Does heat need its own rule (e.g. lower HR caps above 25 °C)? Answered when the study is redone with real weather.
 - Do the rules hold for 5K? Two 5K efforts stayed even at 93–97 % early HR.
 - Should your coach check them? They come from your data alone.
 
