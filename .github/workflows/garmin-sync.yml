@@ -10,6 +10,10 @@ on:
       oldest:
         description: "Backfill from this date (YYYY-MM-DD); empty = last 7 days"
         required: false
+      reclimb:
+        description: "Add climbs to runs synced before climb detection (one-off)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: garmin-sync
@@ -27,6 +31,7 @@ jobs:
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
           OLDEST: ${{ inputs.oldest }}
+          RECLIMB: ${{ inputs.reclimb }}
         run: python scripts/garmin_sync.py
       - name: Commit
         if: always()   # keep runs already fetched if a long backfill stops part-way
