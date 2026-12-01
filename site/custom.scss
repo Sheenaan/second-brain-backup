@@ -63,3 +63,26 @@ h6,
     font-size: 16.5px;
   }
 }
+
+// Side panels on desktop (owner's request, 01.12.2026): Explorer, table of contents and backlinks
+// inherited the 17px body size and wrapped long titles onto two lines. Smaller, tighter text there;
+// panel headings ("Explorer", "Table of Contents", "Backlinks") keep their size. Mobile and tablet unchanged.
+@media all and ($desktop) {
+  .sidebar {
+    font-size: 14.5px;
+    letter-spacing: 0;
+  }
+
+  .sidebar .explorer-content li,
+  .sidebar .toc-content li,
+  .sidebar .backlinks li {
+    line-height: 1.45;
+    margin: 0.2rem 0;
+  }
+
+  .sidebar .folder-container div > a,
+  .sidebar .folder-container div > button span {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
