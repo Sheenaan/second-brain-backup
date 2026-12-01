@@ -112,11 +112,15 @@ Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says
 1. Run Routine 1 (Ingest) for every `garmin-runs-*.md` and `garmin-climbs-*.md` in `0-Inbox/`.
 2. Write `2-Areas/running/training/running-weekly/YYYY-MM-DD-week.md` (date = the Monday the week started) from `templates/running-weekly-recap.md`, covering Monday to Sunday of the week just ended. Use only `running-run-log.md`, `running-anchoring-log.md`, `raw/running/garmin/` and `running-anchoring-plan.md`; never invent RPE, stitch or food data. Anchoring plan week 1 = 07.12.–13.12.2026.
 3. Add the recap at the top of "Weekly recaps" in `running.md`.
-4. Read the rebuilt `running-trends.md`; if a number contradicts its "What the data shows" summary, update that summary and say so in the recap. Otherwise leave it.
+4. Read the rebuilt `running-trends.md`; if a number contradicts its "What the data shows" summary, update that summary, say so in the recap, and run Routine 5 on the changed summary. Otherwise leave it.
 5. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
 ## Routine 5: Verify
-Trigger: the owner says "verify" on an analysis note or a structural change. Never run it unasked (token cost).
+Trigger: the owner says "verify" on an analysis note or a structural change, or automatically when (owner, 01.12.2026):
+- an analysis note in `2-Areas/running/analysis/` is created or redone;
+- the weekly recap rewrites a conclusion in `running-trends.md` (Routine 4, step 4);
+- a rule in `climb-pacing-rules.md` changes.
+Race autopsies and unchanged weekly rebuilds are not verified automatically (token cost).
 Goal: a fresh agent tries to break the finished output, without seeing the reasoning that produced it.
 
 ### Blind inputs
