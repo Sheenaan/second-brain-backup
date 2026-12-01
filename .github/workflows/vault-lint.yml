@@ -1,0 +1,39 @@
+# Structure lint: writes output/vault-health.md (on the site) from scripts/vault_lint.py.
+# Runs on every push to main and every Monday; commits only when the findings change.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so the report commit does not loop.
+name: Vault lint
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "raw/**"
+      - "output/vault-health.md"
+  schedule:
+    - cron: "0 5 * * 1"   # Monday 06:00 Zurich in winter, 07:00 in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: vault-lint
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write report
+        run: python scripts/vault_lint.py
+      - name: Commit
+        run: |
+          git add output/vault-health.md
+          if git diff --cached --quiet; then echo "No change in findings"; exit 0; fi
+          git config user.name "vault-lint"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vault lint: update vault-health report"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

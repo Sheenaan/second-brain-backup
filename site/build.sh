@@ -70,7 +70,7 @@ if [ -f "$DND/CLAUDE.md" ]; then
 fi
 
 # Home page: Quartz needs content/index.md; use the master catalogue.
-sed 's/^# Home$/# Second brain/' "$VAULT/3-Resources/MOCs/home-moc.md" > "$QZ/content/index.md"
+sed 's/^# Home$/# Second brain/' "$VAULT/3-Resources/home-moc.md" > "$QZ/content/index.md"
 
 cd "$QZ"
 if [ "${1:-}" = "--serve" ]; then
