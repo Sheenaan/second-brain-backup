@@ -10,7 +10,12 @@ draft: false
 ---
 # Races
 
-One analysis per 10K, newest first. What each analysis contains: [[run-analyses]].
+Your race plans and one analysis per race, newest first. What each analysis contains: [[run-analyses-criteria]].
+
+## 2027 (planned)
+- [[race-plan-2027|Race plan 2027]]
+- [[rotseelauf-2027-pacing-plan|Rotseelauf 2027: pacing plan]]
+- [[suedwestzipfel-lauf-2027-pacing-plan|Südwestzipfel-Lauf 2027: pacing plan]]
 
 ## 2026
 - [[2026-10-11-suedwestzipfel-lauf|2026.10.11: Südwestzipfel-Lauf, Grenzach-Wyhlen]]

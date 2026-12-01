@@ -1,5 +1,5 @@
 # Weekly rebuild of the running trend analyses and charts (owner's choice 01.12.2026: Monday 05:30 Zurich, before the
-# 06:39 recap). Rewrites only the generated part of 2-Areas/running/running-trends.md and 2-Areas/running/charts/*.svg.
+# 06:39 recap). Rewrites only the generated part of 2-Areas/running/analysis/running-trends.md and 2-Areas/running/analysis/charts/*.svg.
 name: Running trends
 on:
   schedule:
@@ -21,7 +21,7 @@ jobs:
       - run: python scripts/trends.py build && python scripts/trends.py note && python scripts/charts.py
       - name: Commit
         run: |
-          git add 2-Areas/running/running-trends.md 2-Areas/running/charts
+          git add 2-Areas/running/analysis
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git config user.name "running-trends"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

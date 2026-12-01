@@ -7,7 +7,7 @@ rehearsals. Reads the kept original files (raw/running/garmin/fit/) and the run 
   python scripts/run_analysis.py rehearse <date or id> <goal h:mm:ss or mm:ss>  -> Markdown on stdout
 
 The pacing rules checked in autopsies and used in rehearsals are in RULES; they come from the blow-up study
-(2-Areas/running/climb-pacing-rules.md) and change only on the owner's instruction.
+(2-Areas/running/analysis/climb-pacing-rules.md) and change only on the owner's instruction.
 """
 import io
 import json

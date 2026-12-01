@@ -42,7 +42,7 @@ Watch setup: a data screen with lap pace and HR, plus Garmin's high-HR alert set
 
 ## Sources
 - [[claude-garmin-analysis-chat-2026-12-01]]
-- [[blowup-study]] and the race autopsies in `2-Areas/running/autopsies/`
+- [[blowup-study]] and the race analyses listed in [[races|Races]]
 
 ## Related
 - [[climb-pacing-rules]]
