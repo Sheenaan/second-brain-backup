@@ -65,8 +65,9 @@ h6,
 }
 
 // Side panels on desktop (owner's request, 01.12.2026): Explorer, table of contents and backlinks
-// inherited the 17px body size and wrapped long titles. Hierarchy: panel headings 16px bold,
-// folder names 14.5px semibold, note links 13.5px normal weight. Mobile and tablet unchanged.
+// inherited the body size and wrapped long titles. Hierarchy: panel headings 1rem bold,
+// folder names semibold, note links smaller at normal weight. Mobile and tablet unchanged.
+// Sizes below already include the 90 % desktop scale (14.5px -> 13px, 13.5px -> 12.2px).
 @media all and ($desktop) {
   .sidebar {
     letter-spacing: 0;
@@ -74,14 +75,14 @@ h6,
 
   .sidebar .folder-container div > a,
   .sidebar .folder-container div > button span {
-    font-size: 14.5px;
+    font-size: 13px;
     line-height: 1.45;
   }
 
   .sidebar .explorer-content li,
   .sidebar .toc-content li,
   .sidebar .backlinks li {
-    font-size: 13.5px;
+    font-size: 12.2px;
     line-height: 1.45;
     margin: 0.2rem 0;
   }
@@ -89,7 +90,7 @@ h6,
   .sidebar .explorer-content li > a,
   .sidebar .toc-content li > a,
   .sidebar .backlinks li > a {
-    font-size: 13.5px;
+    font-size: 12.2px;
     font-weight: 400;
   }
 }
@@ -99,4 +100,26 @@ h6,
 .explorer .folder-container div > a::first-letter,
 .explorer .folder-container div > button span::first-letter {
   text-transform: uppercase;
+}
+
+// Desktop scale 90 % (owner's request, 01.12.2026: the site looks better at 90 % browser zoom).
+// Same effect as the zoom, without CSS `zoom` (which breaks full-screen search, graph and popovers):
+// rem-based sizes and spacing scale through the root font size; the px sizes are scaled by hand.
+// Tablet and mobile unchanged.
+@media all and ($desktop) {
+  html {
+    font-size: 90%;
+  }
+
+  body {
+    font-size: 15.3px; // 17px x 0.9
+  }
+
+  .page {
+    max-width: 1350px; // Quartz: 1500px
+
+    & > #quartz-body {
+      grid-template-columns: 288px auto 288px; // Quartz: 320px auto 320px
+    }
+  }
 }
