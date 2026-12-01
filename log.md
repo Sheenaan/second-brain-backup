@@ -50,5 +50,8 @@ updated: 2026-11-29
 2026-11-30 23:05 | edit | race plan 2027: 10 registration to-dos with deadlines (sheet deadlines where given, others marked assumed); todo-overview updated | [[race-plan-2027]]
 2026-11-30 23:20 | edit | race plan 2027: registration links added and deadlines checked online (Sempach 25.04., Rotsee 20.08., Greifensee 12.09. now from organisers); registration check section added | [[race-plan-2027]]
 2026-11-30 23:08 | edit | anchoring plan: target race NightRun Zürich 13.03.2027 confirmed by owner | [[running-anchoring-plan]]
+2026-12-01 07:10 | edit | Intervals.icu sync: daily GitHub Actions batch (scripts/intervals_sync.py) writes runs to raw/running/intervals and 0-Inbox; site excludes scripts/ and .github/; ingest rule added to CLAUDE.md | [[running]]
+2026-12-01 07:10 | edit | running: Run data section, 2 setup to-dos for Intervals.icu; Run log table added to the stitch/session log; todo-overview refreshed | [[running-anchoring-log]]
 2026-12-01 08:07 | edit | site: build-time Status box under each page title (open to-dos, decisions, open questions, linked to their sections); first heading becomes the page title; Lato font and readability styles; templates and CLAUDE.md page layout updated | [[home-moc]]
 2026-12-01 08:07 | edit | anchoring plan: main content ("The plan") moved up, tracking sections (To do, Open questions, Decisions, Rejected options) moved below it; text unchanged | [[running-anchoring-plan]]
+2026-12-01 10:20 | edit | Garmin sync switched from Intervals.icu to the Garmin Connect Personal API (scripts/garmin_sync.py, workflow garmin-sync.yml, raw/running/garmin); running to-dos, Run log intro and todo-overview updated | [[running]]
