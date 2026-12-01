@@ -63,3 +63,7 @@ updated: 2026-11-29
 2026-12-01 11:35 | edit | Garmin sync: backfill-safe (1 s pause per download, partial runs still committed, 3-hour limit) | [[running]]
 2026-12-01 11:25 | edit | running: open question on how synced Garmin runs are processed (owner will discuss later) | [[running]]
 2026-12-01 12:10 | ingest | 2 lunch photos saved unchanged to raw/attachments/ (2026-12-01-lunch-sandwich-*); food log 01.12.2026 created (baseline breakfast, roll, Poulet Tartare sandwich with label values, apple planned); food-log sections reordered to the new layout | [[2026-12-01-food-log]]
+2026-12-01 13:08 | edit | anchoring plan: file and chat list moved from the intro to a new Sources section; Current state removed (build and race dates into the intro; open items already covered by to-dos) | [[running-anchoring-plan]]
+2026-12-01 13:08 | edit | running: Current state removed (target, obstacle and race calendar into the intro; purchase status already a to-do, nitrate choice already a decision) | [[running]]
+2026-12-01 13:08 | edit | CLAUDE.md and project/area templates: Sources section before Related, no Current state section, key dates in the intro | [[home-moc]]
+2026-12-01 13:30 | edit | food log daily notes and template: Photos section renamed Sources and placed before Related (new layout rule) | [[food-log]]

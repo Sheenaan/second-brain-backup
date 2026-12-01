@@ -28,11 +28,12 @@ Baseline unless noted otherwise (see [[food-log]]).
 ## Drinks (outside meals)
 - 
 
-## Photos
-Saved unchanged in `raw/attachments/` (not shown on the site).
+## Notes
+
+## Sources
+Photos, saved unchanged in `raw/attachments/` (not shown on the site).
 - 
 
-## Notes
 
 ## Related
 - [[food-log]]
