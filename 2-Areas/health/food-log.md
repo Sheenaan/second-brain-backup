@@ -47,6 +47,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 ## Related
 - [[2026-12-01-food-log]]
 - [[2026-11-30-food-log]]
+- [[health]]
 - [[running]]
 - [[home-moc]]
 - [[todo-overview]]
