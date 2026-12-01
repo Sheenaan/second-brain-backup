@@ -67,3 +67,4 @@ updated: 2026-11-29
 2026-12-01 13:08 | edit | running: Current state removed (target, obstacle and race calendar into the intro; purchase status already a to-do, nitrate choice already a decision) | [[running]]
 2026-12-01 13:08 | edit | CLAUDE.md and project/area templates: Sources section before Related, no Current state section, key dates in the intro | [[home-moc]]
 2026-12-01 13:30 | edit | food log daily notes and template: Photos section renamed Sources and placed before Related (new layout rule) | [[food-log]]
+2026-12-01 13:35 | edit | food log: orange-juice swap moved to Open questions (new layout rule) | [[food-log]]
