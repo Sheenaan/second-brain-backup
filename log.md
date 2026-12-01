@@ -82,5 +82,5 @@ updated: 2026-11-29
 2026-12-01 16:45 | edit | Removed the dnd tag (repeats its folder) from kharn-character-draft and bloodaxe-mercenary-company, owner approved 01.12.2026 | [[dnd]]
 2026-12-01 17:18 | edit | 01.12.2026 lunch: store Coop (owner) | [[2026-12-01-food-log]]
 2026-12-01 17:22 | edit | backlinks between health and food-log | [[food-log]]
-2026-12-01 17:43 | edit | Climb detection version 3 (climbs from 10 m at 3 %, hill reps, faded-later and over-LT flags); backfill recomputed, Climb log rebuilt, Hill-rep log and Run log Reps and At/above LT columns added | [[running-run-log]]
 2026-12-01 17:27 | edit | 01.12.2026 morning roll confirmed as Birnweggen (owner) | [[2026-12-01-food-log]]
+2026-12-01 17:43 | edit | Climb detection version 3 (climbs from 10 m at 3 %, hill reps, faded-later and over-LT flags); backfill recomputed, Climb log rebuilt, Hill-rep log and Run log Reps and At/above LT columns added | [[running-run-log]]
