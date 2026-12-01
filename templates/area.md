@@ -9,10 +9,20 @@ draft: false
 ---
 # {{title}}
 
+One or two lines: what this area covers.
+
 ## Standard to maintain
 
-## Recurring tasks
+## Notes
+
+## To do
 - [ ] 
+
+## Open questions
+
+## Decisions
+
+## Done
 
 ## Related
 - 

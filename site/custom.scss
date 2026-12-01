@@ -1,0 +1,65 @@
+@use "./base.scss";
+@use "./variables.scss" as *;
+
+// Readability (owner's request, 01.12.2026): Lato for body and headings (set in quartz.config.ts),
+// a slightly larger body size, more line height, a comfortable line length and clearer paragraph spacing.
+// Copied over quartz/styles/custom.scss by site/build.sh.
+
+body {
+  font-size: 17px;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+article {
+  // Measure: keep running text at about 70 characters per line; tables, code and images keep full width.
+  & > p,
+  & > ul,
+  & > ol,
+  & > blockquote,
+  & > .callout {
+    max-width: 70ch;
+  }
+
+  & p,
+  & li {
+    line-height: 1.7;
+  }
+
+  & > p {
+    margin: 0.9rem 0;
+  }
+
+  & li {
+    margin: 0.3rem 0;
+  }
+
+  & h1,
+  & h2,
+  & h3,
+  & h4 {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  & h2 {
+    margin-top: 2.4rem;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.article-title {
+  font-weight: 700;
+}
+
+@media all and ($mobile) {
+  body {
+    font-size: 16.5px;
+  }
+}
