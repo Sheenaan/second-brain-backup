@@ -1,0 +1,38 @@
+{
+ "activity_id": 18529195538,
+ "date": "2025-03-14",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 550,
+   "gain_m": 32,
+   "grade_pct": 5.8,
+   "time_s": 249,
+   "pace_s_per_km": 453,
+   "gap_s_per_km": 333,
+   "gap_after_s_per_km": 415,
+   "hr_start": 89,
+   "hr_end": 146,
+   "hr_max": 148,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  },
+  {
+   "start_km": 7.06,
+   "length_m": 340,
+   "gain_m": 14,
+   "grade_pct": 4.1,
+   "time_s": 161,
+   "pace_s_per_km": 474,
+   "gap_s_per_km": 381,
+   "gap_after_s_per_km": 492,
+   "hr_start": 131,
+   "hr_end": 150,
+   "hr_max": 150,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  }
+ ]
+}

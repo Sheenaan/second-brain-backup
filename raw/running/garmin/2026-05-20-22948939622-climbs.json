@@ -1,0 +1,22 @@
+{
+ "activity_id": 22948939622,
+ "date": "2026-05-20",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 500,
+   "gain_m": 27,
+   "grade_pct": 5.4,
+   "time_s": 209,
+   "pace_s_per_km": 417,
+   "gap_s_per_km": 313,
+   "gap_after_s_per_km": 400,
+   "hr_start": 86,
+   "hr_end": 157,
+   "hr_max": 157,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  }
+ ]
+}

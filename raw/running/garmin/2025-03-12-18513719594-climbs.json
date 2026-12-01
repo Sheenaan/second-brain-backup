@@ -1,0 +1,22 @@
+{
+ "activity_id": 18513719594,
+ "date": "2025-03-12",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 490,
+   "gain_m": 27,
+   "grade_pct": 5.5,
+   "time_s": 227,
+   "pace_s_per_km": 463,
+   "gap_s_per_km": 346,
+   "gap_after_s_per_km": 422,
+   "hr_start": 84,
+   "hr_end": 146,
+   "hr_max": 149,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": false
+  }
+ ]
+}

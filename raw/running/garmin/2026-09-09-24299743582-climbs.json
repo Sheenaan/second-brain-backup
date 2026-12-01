@@ -1,0 +1,38 @@
+{
+ "activity_id": 24299743582,
+ "date": "2026-09-09",
+ "climbs": [
+  {
+   "start_km": 0.0,
+   "length_m": 490,
+   "gain_m": 27,
+   "grade_pct": 5.5,
+   "time_s": 210,
+   "pace_s_per_km": 429,
+   "gap_s_per_km": 321,
+   "gap_after_s_per_km": 337,
+   "hr_start": 93,
+   "hr_end": 143,
+   "hr_max": 144,
+   "faded_in_climb": false,
+   "slowed_after": false,
+   "stopped_or_walked": false
+  },
+  {
+   "start_km": 0.71,
+   "length_m": 300,
+   "gain_m": 14,
+   "grade_pct": 4.6,
+   "time_s": 130,
+   "pace_s_per_km": 432,
+   "gap_s_per_km": 337,
+   "gap_after_s_per_km": 538,
+   "hr_start": 147,
+   "hr_end": 143,
+   "hr_max": 148,
+   "faded_in_climb": false,
+   "slowed_after": true,
+   "stopped_or_walked": true
+  }
+ ]
+}
