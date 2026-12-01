@@ -26,7 +26,7 @@ Is it worth not slowing down on uphills, gritting your teeth? Short answer: on p
 
 ## How to run climbs
 - Planned hill reps and climbs inside a work block: run them as prescribed, hard is the point.
-- Long runs and easy runs: hold effort, let pace drop; keep HR under about 90 % of LT on the climb (the race rule's push limit) and run the top and the first 200 m after it steadily.
+- Long runs and easy runs: hold effort, let pace drop; keep HR under 90 % of LT on the climb (164 bpm at your current LT HR of 182; the race rule's push limit) and run the top and the first 200 m after it steadily.
 
 ## Open questions
 - Which hard climbs were planned and which added? Proposed analysis: a climb-effort tracker per run type in [[run-analyses]].

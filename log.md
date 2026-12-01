@@ -98,3 +98,4 @@ updated: 2026-11-29
 2026-12-01 20:40 | edit | Regenerated autopsies for 12.10.2025 and 29.08.2026 with Open-Meteo weather (retry files) | [[2026-08-29-rotseelauf]]
 2026-12-01 20:40 | query | New concept notes on heat acclimatisation (Sicily 06.2026) and uphill effort in training, from Garmin data | [[heat-acclimatisation]]
 2026-12-01 20:40 | edit | Rolled back "not analysed" choices; proposed six new analyses in run-analyses; decision in running hub | [[run-analyses]]
+2026-12-01 20:50 | edit | Uphill note: HR cap for long-run climbs in bpm | [[uphill-effort-in-training]]
