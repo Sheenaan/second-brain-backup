@@ -252,6 +252,40 @@ def weather_line(r):
     return f"watch {s.get('minTemperature')}–{s.get('maxTemperature')} °C (reads high: sensor on the wrist)"
 
 
+def data_tables(r, m):
+    """The race's opening data as two Markdown tables: race and weather, readiness."""
+    run, s, w = r["run"], r["run"]["garmin_summary"], r["weather"]
+    rows = [("Distance and time", f"{m['km']:.2f} km in {hms(m['time_s'])}"),
+            ("Elevation gain", f"{s.get('elevationGain') or 0:.0f} m"), ("LT HR (watch)", f"{r['lthr']} bpm")]
+    if w and w.get("start"):
+        a, b = w["start"], w["end"]
+        rows += [("Air temperature, start → end", f"{a['temperature_2m']} → {b['temperature_2m']} °C"),
+                 ("Feels like", f"{a['apparent_temperature']} → {b['apparent_temperature']} °C"),
+                 ("Humidity", f"{a['relative_humidity_2m']} → {b['relative_humidity_2m']} %"),
+                 ("Dew point", f"{a['dew_point_2m']} °C"), ("Wind", f"{a['wind_speed_10m']} km/h")]
+        if a.get("shortwave_radiation") is not None:
+            rows.append(("Sun (solar radiation)", f"{a['shortwave_radiation']:.0f} → {b['shortwave_radiation']:.0f} W/m², "
+                         f"cloud cover {a.get('cloud_cover')} %"))
+        rows.append(("Weather source", w["source"]))
+    else:
+        rows.append(("Weather", weather_line(r)))
+    rd = readiness(run)
+    rrows = []
+    if "sleep_h" in rd:
+        rrows.append(("Sleep", f"{rd['sleep_h']:.1f} h" + (f" (score {rd['sleep_score']})" if rd.get("sleep_score") else "")))
+    if "hrv" in rd:
+        lo, hi = rd.get("hrv_band") or (None, None)
+        rrows.append(("HRV", f"{rd['hrv']} ms" + (f" (normal {lo}–{hi}, {str(rd['hrv_status']).lower()})" if lo else "")))
+    if "rhr" in rd:
+        rrows.append(("Resting HR", f"{rd['rhr']} bpm"))
+    if "body_battery" in rd:
+        rrows.append(("Body Battery at the start", f"{rd['body_battery']}"))
+    rrows.append(("Training load, 7 days before", f"{rd['load_7d']:.0f}"))
+    def table(head, rs):
+        return [f"| {head} | |", "| --- | --- |"] + [f"| {k} | {v} |" for k, v in rs]
+    return table("Race and weather", rows) + [""] + table("Readiness", rrows)
+
+
 # ---------- autopsy ----------
 
 def rule_checks(m, lthr):
@@ -285,10 +319,7 @@ def autopsy(ref):
     m["_climbs"] = [c for c in r["climbs"] if not c["warmup"]]
     s = run["garmin_summary"]
     title = f"Autopsy {ddmm(run['date'])}: {run['name']}"
-    lines = [f"# {title}", "",
-             f"{m['km']:.2f} km in {hms(m['time_s'])} · elevation gain {s.get('elevationGain') or 0:.0f} m · "
-             f"LT HR {lthr} · weather {weather_line(r)}", "", f"Readiness: {readiness_line(run)}.", "",
-             "## Verdict", ""]
+    lines = [f"# {title}", ""] + data_tables(r, m) + ["", "## Verdict", ""]
     v = []
     if m["km1_vs_rest"] is not None:
         v.append(f"Start: km 1 was {abs(100 * m['km1_vs_rest']):.0f} % {'faster' if m['km1_vs_rest'] < 0 else 'slower'} "
