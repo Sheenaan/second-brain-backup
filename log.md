@@ -115,3 +115,4 @@ updated: 2026-11-29
 2026-12-01 23:20 | edit | Running area regrouped into races/<year>, analysis/, training/; run-analyses renamed run-analyses-criteria; MOC regrouped | [[running]]
 2026-12-01 23:30 | edit | Blow-up study redone with real weather and readiness; heat question in pacing rules answered (no separate rule) | [[blowup-study]]
 2026-12-01 22:45 | edit | CLAUDE.md: Routine 5 Verify (blind checker for analyses and structural changes) | [[CLAUDE]]
+2026-12-01 23:05 | lint | blowup-study: Verification section from blind Sonnet and Opus checks | [[blowup-study]]

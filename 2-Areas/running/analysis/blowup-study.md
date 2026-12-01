@@ -70,6 +70,27 @@ Two 5K efforts were even or negative splits at 93–97 % early HR: 09.02.2025 (2
 
 How hard you pushed the climb compared with the km before made no clear difference (8–12 % blown in every band). The 4 blown climbs: 11.04.2025 (8.9 %, 17.5 °C), 14.09.2025 (4.2 %, 19.1 °C), 30.05.2026 Lenzburg (5.7 %, 27.6 °C) and 29.08.2026 Rotseelauf (5.1 %, 18.4 °C, the race's last climb, which still finished even).
 
+## Verification
+Blind check of 01.12.2026 (Routine 5), run twice: Claude Sonnet 5.5 and Claude Opus 5.5. Where the two differed, the rating below was checked against the script and data. All table numbers reproduce from the raw data.
+
+- Finding 1 (the start decides it): weak. "Km 1 vs rest" compares km 1 with a rest that contains the slow second half, so a fast km 1 and a slow second half are partly the same number. Against km 2–5, Andezeno's km 1 was not faster (0.0 %).
+- Finding 2 (early HR predicts it): weak. Early HR and fast start are the same 4 races, so they cannot be told apart; an unlabelled 10 km effort on 27.04.2025 ("Aarau Running", 95 % early HR, even split) is not in the race list, which is picked by activity name only.
+- Finding 3 (climbs against threshold): wrong in two details. Lenzburg was at or above LT HR for 16:34 of 55:37, not "for the rest of the race". At the Rotseelauf, 96 % was the first climb only; the second climb peaked at 97.2 % and the race maximum was 101.7 %.
+- Finding 4 (training blow-ups rare): holds (13 of 265, 4 of 42, 3 of 11 against 1 of 31).
+- Finding 5 (weather does not explain the race blow-ups): weak. With one hot race, heat and start cannot be separated; the other six races were 13.7–20.5 °C, not 14–21 °C.
+- Finding 6 (heat as a weak hint on climbs): holds (0 of 12 against 4 of 30, p = 0.245).
+- Finding 7 (readiness did not separate races): holds, with one slip: Kressbronn's Body Battery of 88 was not the best before a race (Lenzburg 90).
+- Races table and steady-climb tables: hold. The HR-peak table shows no rise from 95 % upward (15 % and 14 % blown).
+- List of the 4 blown climbs: wrong in one detail. The blown Rotseelauf climb (km 2.1, 5.1 %) was not the race's last climb; a 7.3 % climb followed at km 3.1. It peaked at 95.5 %, under the 97 % cap.
+- Reproducibility: weak. `run_analysis.py study` does not produce the weather, sun and readiness columns, the temperature and sun climb tables or the Fisher p-value; both checkers recomputed them by hand and they match.
+- Rule 1 (start no faster than the plan): weak, for the reason under finding 1; the autopsy check also tolerates km 1 2 % fast, while the rule says 0 %.
+- Rule 2 (first 2 km at or under 91 % of LT HR): weak. 91 % lies inside the range of the races that ended even (90.1–92.0 %). The bpm figure uses LT HR 182, but the rule's own advice (lowest LT HR of the last 4 weeks, 177) gives about 161 bpm.
+- Rule 3 (climb cap 97 % of LT HR): weak. The data show no break at 97 %, and both examples are flawed (finding 3). With LT HR 177 the cap is about 172 bpm.
+- Rule 4 (5 % costs about 17 %, 7 % about 23 %): weak. The figures are the planning formula's own, calibrated on the Rotseelauf alone; the 42 steady training climbs cost only 1.2–2.0 % per 1 % grade (Sonnet run, not at constant effort).
+- Heat paragraph: weak. The +0.4 bpm per °C dew point has a 90 % interval of −0.09 to +1.38, which includes zero.
+
+Not checked: Open-Meteo accuracy, the grade-adjusted pace model, GPS drift, the climb-detection thresholds, and whether the 27.04.2025 effort was a race.
+
 ## Done
 - [x] #todo 🔽 Redo the study with real weather and readiness data — reason: both are backfilled by the next daily sync after the change is merged (assumed) 📅 2026-12-10 ✅ 2026-12-01
 
