@@ -31,7 +31,7 @@ EMBEDDING_TRIGGER_NOTES = 300
 
 SKIP_DIRS = {".git", ".github", "raw", "templates", "site", "scripts", "node_modules", "dist"}
 SKIP_PATHS = {"2-Areas/dnd-vault"}
-SKIP_FILES = {"CLAUDE.md", "README.md", "log.md", "output/vault-health.md"}
+SKIP_FILES = {"CLAUDE.md", "README.md", "log.md"}
 EXTERNAL_PREFIXES = ("2-Areas/dnd-vault/",)  # fetched at build time; not checked here
 TOP_FOLDERS = {"0-Inbox", "1-Projects", "2-Areas", "3-Resources", "4-Archive", "output"}
 
