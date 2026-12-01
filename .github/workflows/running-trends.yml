@@ -1,0 +1,33 @@
+# Weekly rebuild of the running trend analyses and charts (owner's choice 01.12.2026: Monday 05:30 Zurich, before the
+# 06:39 recap). Rewrites only the generated part of 2-Areas/running/running-trends.md and 2-Areas/running/charts/*.svg.
+name: Running trends
+on:
+  schedule:
+    - cron: "30 4 * * 1"   # Monday 05:30 Zurich in winter, 06:30 in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: garmin-sync   # never alongside the sync, which writes the same raw files
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install garmin-fit-sdk==21.222.0 numpy==2.1.3
+      - run: python scripts/trends.py build && python scripts/trends.py note && python scripts/charts.py
+      - name: Commit
+        run: |
+          git add 2-Areas/running/running-trends.md 2-Areas/running/charts
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "running-trends"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Running trends: weekly rebuild"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

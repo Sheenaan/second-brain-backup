@@ -2,6 +2,7 @@
 
   python scripts/trends.py build            decode every run once into scripts/.cache/trends.json (about 3 min)
   python scripts/trends.py heat|durability|dynamics|fitness|climbs|readiness|all
+  python scripts/trends.py note             rewrite the generated part of 2-Areas/running/running-trends.md
 
 Building blocks
 - Steady windows: 500 m stretches from 1.5 km on, inside one lap, at even speed (variation under 10 %) and close to
@@ -585,10 +586,28 @@ def readiness(runs, wins, _c):
     return "\n".join(out), rows
 
 
+NOTE = pathlib.Path(__file__).resolve().parent.parent / "2-Areas" / "running" / "running-trends.md"
+START, END = "<!-- trends:start (written by scripts/trends.py; do not edit by hand) -->", "<!-- trends:end -->"
+
+
+def write_note(runs, wins, climbs):
+    """Replace the generated part of running-trends.md (between the markers) and its updated: date."""
+    fns = (heat, durability, dynamics, fitness, climbtrack, readiness)
+    parts = [re.sub(r"^### ", "## ", f(runs, wins, climbs)[0], flags=re.M) for f in fns]
+    t = NOTE.read_text()
+    a, b = t.index(START) + len(START), t.index(END)
+    t = t[:a] + "\n" + "\n\n".join(parts) + "\n" + t[b:]
+    t = re.sub(r"^updated: .*$", f"updated: {dt.date.today().isoformat()}", t, count=1, flags=re.M)
+    NOTE.write_text(t)
+    print(f"Wrote {NOTE}")
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "all"
     if cmd == "build":
         return build()
+    if cmd == "note":
+        return write_note(*data())
     runs, wins, climbs = data()
     fns = {"heat": heat, "durability": durability, "dynamics": dynamics, "fitness": fitness, "climbs": climbtrack,
            "readiness": readiness}
