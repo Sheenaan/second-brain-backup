@@ -64,9 +64,10 @@ def load(ref):
     cm.snap_reps_to_laps(a["reps"], laps)
     cm.gate_flags(a["climbs"], laps)
     pts = cm._resample(rec)
-    wf = RAW / "weather" / f"{f.stem}.json"
+    import weather as wm
+    wf = wm.weather_file(RAW / "weather", f.stem)
     return {"stem": f.stem, "run": run, "records": rec, "laps": laps, "lthr": lthr, "pts": pts,
-            "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf.exists() else None}
+            "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf else None}
 
 
 def is_race(run):
@@ -213,6 +214,10 @@ def autopsy(ref):
     if m["half_split"] is not None:
         v.append(f"Split: second half {abs(100 * m['half_split']):.1f} % {'slower' if m['half_split'] > 0 else 'faster'}"
                  f" than the first (grade-adjusted, descents as flat).")
+    km = per_km(r)
+    if len(km) > 1 and km[0]["hr"] and km[1]["hr"]:
+        v.append(f"HR lag: km 1 averaged {km[0]['hr']:.0f} bpm, km 2 {km[1]['hr']:.0f} bpm "
+                 f"({pct(km[0]['hr_lt'], False)} → {pct(km[1]['hr_lt'], False)} of LT HR).")
     if m["early_hr_lt"]:
         v.append(f"Early HR: {m['early_hr']:.0f} bpm over km 0–2 = {pct(m['early_hr_lt'], False)} of LT HR.")
     v.append(f"Time at or above LT HR: {hms(m['above_lt_s']) or '0:00'}"
