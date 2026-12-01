@@ -7,6 +7,7 @@ kept instead (it reads high: the sensor sits on the wrist). Standard library onl
 """
 import datetime as dt
 import json
+import time
 import urllib.parse
 import urllib.request
 
@@ -54,8 +55,14 @@ def _query(lat, lon, day):
     params = {"latitude": lat, "longitude": lon, "start_date": day.isoformat(), "end_date": day.isoformat(),
               "hourly": ",".join(HOURLY), "timezone": "UTC", "wind_speed_unit": "kmh"}
     url = (FORECAST if recent else ARCHIVE) + "?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        return json.load(resp), ("forecast" if recent else "archive")
+    for attempt in range(3):  # the first backfill lost 48 of 351 runs to TLS handshake timeouts
+        try:
+            with urllib.request.urlopen(url, timeout=60) as resp:
+                return json.load(resp), ("forecast" if recent else "archive")
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def _at(data, unix):
@@ -69,6 +76,17 @@ def _at(data, unix):
         a, b = h[k][i], h[k][i + 1]
         out[k] = None if a is None or b is None else round(a + f * (b - a), 1)
     return out
+
+
+def weather_file(folder, stem):
+    """The run's weather file: a retry file (<stem>-2.json) replaces a first file that fell back to the watch."""
+    retry = folder / f"{stem}-2.json"
+    first = folder / f"{stem}.json"
+    return retry if retry.exists() else (first if first.exists() else None)
+
+
+def failed(path):
+    return "Open-Meteo failed" in json.loads(path.read_text()).get("source", "")
 
 
 def weather(records):

@@ -18,7 +18,14 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 ### Pacing and race analysis
 - [[climb-pacing-rules|Climb and race pacing rules]]
 - [[blowup-study|Blow-up study]]
-- [[2026-05-30-lenzburg-10k|Autopsy: Lenzburg 10K, 30.05.2026]]
+- Race autopsies:
+  - [[2025-08-02-andezeno-10k|10K Andezeno, 02.08.2025]]
+  - [[2025-09-06-zurich-10k|10K Zürich, 06.09.2025]]
+  - [[2025-10-12-suedwestzipfel-lauf|Südwestzipfel-Lauf, 12.10.2025]]
+  - [[2026-05-30-lenzburg-10k|10K Lenzburg, 30.05.2026]]
+  - [[2026-08-29-rotseelauf|Rotseelauf, 29.08.2026]]
+  - [[2026-09-19-kressbronn-10k|10K Kressbronn, 19.09.2026]]
+  - [[2026-10-11-suedwestzipfel-lauf|Südwestzipfel-Lauf, 11.10.2026]]
 - [[rotseelauf-2027-pacing-plan|Rotseelauf 2027: pacing plan]]
 - [[suedwestzipfel-lauf-2027-pacing-plan|Südwestzipfel-Lauf 2027: pacing plan]]
 

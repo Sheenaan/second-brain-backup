@@ -1,0 +1,62 @@
+---
+type: area
+owner: claude
+created: 2026-12-01
+updated: 2026-12-01
+tags: []
+source: "raw/running/garmin/"
+publish: false
+draft: false
+---
+# Autopsy 19.09.2026: 10K Kressbronn am Bodensee
+
+9.97 km in 49:20 · elevation gain 55 m · LT HR 175 · weather 18.9 °C → 19.8 °C, feels like 19.4 → 20.2 °C, humidity 67.2 → 60.9 %, dew point 12.6 °C, wind 4.9 km/h (Open-Meteo archive)
+
+## Verdict
+
+- Start: km 1 was 7 % faster than the rest of the run (grade-adjusted).
+- Split: second half 1.7 % slower than the first (grade-adjusted, descents as flat).
+- HR lag: km 1 averaged 162 bpm, km 2 170 bpm (93 % → 97 % of LT HR).
+- Early HR: 166 bpm over km 0–2 = 95 % of LT HR.
+- Time at or above LT HR: 23:14, first reached at km 2.1.
+- Turning point: from km 7.0 every following km was more than 5 % slower (grade-adjusted) than km 0–2.
+
+## Pacing rules
+
+| Rule | Kept | Detail |
+| --- | --- | --- |
+| Start | no | km 1 7 % faster than the rest of the run (grade-adjusted) |
+| Early HR | no | km 0–2 averaged 166 bpm = 95 % of LT HR (rule: ≤ 91 %) |
+| Climb km 6.6 | no | 10 m at 4.6 %: HR peak 180 = 103 % of LT HR (rule: ≤ 97 %) |
+
+## Climbs
+
+| Start km | m | Gain m | Grade % | Pace | GAP | Km before → 2 km after | HR start → peak | Peak % LT | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6.63 | 220 | 10 | 4.6 | 5:27 | 4:15 | 4:54 → 4:54 | 173 → 180 | 103 % | held |
+
+## Kilometre by kilometre
+
+| Km | Pace | GAP | Gain m | HR | % LT |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 4:51 | 4:27 | +13 | 162 | 93 % |
+| 2 | 4:58 | 4:45 | +4 | 170 | 97 % |
+| 3 | 4:56 | 4:47 | +5 | 172 | 99 % |
+| 4 | 4:51 | 4:49 | -16 | 172 | 98 % |
+| 5 | 4:58 | 4:51 | +0 | 174 | 99 % |
+| 6 | 5:03 | 4:50 | +6 | 175 | 100 % |
+| 7 | 5:06 | 4:45 | +8 | 176 | 101 % |
+| 8 | 5:01 | 4:57 | -5 | 178 | 102 % |
+| 9 | 5:01 | 4:51 | -3 | 176 | 100 % |
+
+GAP = grade-adjusted pace (Minetti 2002; descents counted as flat in the verdict, credited in the table). LT HR = the lactate threshold HR your watch stored in this file.
+
+
+## Sources
+- raw/running/garmin/2026-09-19-24418206697.json and its original FIT file, analysed with `scripts/run_analysis.py autopsy` on 01.12.2026
+
+## Related
+- [[climb-pacing-rules]]
+- [[blowup-study]]
+- [[running-run-log]]
+- [[running]]

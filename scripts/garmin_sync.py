@@ -280,8 +280,8 @@ def write_note(new, today):
             sj = r["subjective"]
             lines += ["", "Garmin RPE and notes: " + (" · ".join(f"{lbl} {sj[k]}" for k, lbl in SUBJECTIVE if k in sj)
                                                      if sj else "none recorded")]
-            wf = WEATHER / f.name
-            if wf.exists():
+            wf = weathermod.weather_file(WEATHER, f.stem)
+            if wf:
                 import run_analysis
                 lines += ["", "Weather: " + run_analysis.weather_line({"weather": json.loads(wf.read_text()),
                                                                        "run": r})]
@@ -333,10 +333,18 @@ def extras(client, today):
         WEATHER.mkdir(parents=True, exist_ok=True)
         n = 0
         for f in sorted(RAW.glob("*.json")):
-            out = WEATHER / f.name
-            if "-climbs" in f.stem or out.exists() or not (FIT / f"{f.stem}.zip").exists():
+            if "-climbs" in f.stem or not (FIT / f"{f.stem}.zip").exists():
+                continue
+            have = weathermod.weather_file(WEATHER, f.stem)
+            if have and not (have.name == f.name and weathermod.failed(have)):
                 continue
             w = weathermod.weather(fit_messages((FIT / f"{f.stem}.zip").read_bytes()).get("record_mesgs") or [])
+            if have:  # a retry after an Open-Meteo failure: keep the first file, add -2 only if this one worked
+                if "Open-Meteo failed" in w.get("source", ""):
+                    continue
+                out = WEATHER / f"{f.stem}-2.json"
+            else:
+                out = WEATHER / f.name
             out.write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
             n += 1
             time.sleep(0.2)

@@ -1,0 +1,55 @@
+---
+type: area
+owner: claude
+created: 2026-12-01
+updated: 2026-12-01
+tags: []
+source: "raw/running/garmin/"
+publish: false
+draft: false
+---
+# Autopsy 11.10.2026: Südwestzipfel-Lauf, Grenzach-Wyhlen
+
+10.05 km in 46:54 · elevation gain 41 m · LT HR 176 · weather 13.7 °C → 14.4 °C, feels like 11.1 → 11.7 °C, humidity 65.5 → 61.0 %, dew point 7.5 °C, wind 13.1 km/h (Open-Meteo archive)
+
+## Verdict
+
+- Start: km 1 was 4 % slower than the rest of the run (grade-adjusted).
+- Split: second half 3.7 % faster than the first (grade-adjusted, descents as flat).
+- HR lag: km 1 averaged 154 bpm, km 2 163 bpm (87 % → 93 % of LT HR).
+- Early HR: 159 bpm over km 0–2 = 90 % of LT HR.
+- Time at or above LT HR: 1:35, first reached at km 6.3.
+
+## Pacing rules
+
+| Rule | Kept | Detail |
+| --- | --- | --- |
+| Start | yes | km 1 not faster than the rest of the run (grade-adjusted) |
+| Early HR | yes | km 0–2 averaged 159 bpm = 90 % of LT HR (rule: ≤ 91 %) |
+
+## Kilometre by kilometre
+
+| Km | Pace | GAP | Gain m | HR | % LT |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 4:46 | 4:39 | -2 | 154 | 87 % |
+| 2 | 4:48 | 4:43 | -2 | 163 | 93 % |
+| 3 | 4:41 | 4:35 | +0 | 165 | 94 % |
+| 4 | 4:41 | 4:34 | +1 | 167 | 95 % |
+| 5 | 4:44 | 4:25 | -3 | 171 | 97 % |
+| 6 | 4:44 | 4:29 | +8 | 172 | 98 % |
+| 7 | 4:40 | 4:31 | +2 | 174 | 99 % |
+| 8 | 4:36 | 4:24 | -2 | 173 | 98 % |
+| 9 | 4:35 | 4:23 | +2 | 173 | 98 % |
+| 10 | 4:28 | 4:19 | +2 | 158 | 90 % |
+
+GAP = grade-adjusted pace (Minetti 2002; descents counted as flat in the verdict, credited in the table). LT HR = the lactate threshold HR your watch stored in this file.
+
+
+## Sources
+- raw/running/garmin/2026-10-11-24684393034.json and its original FIT file, analysed with `scripts/run_analysis.py autopsy` on 01.12.2026
+
+## Related
+- [[climb-pacing-rules]]
+- [[blowup-study]]
+- [[running-run-log]]
+- [[running]]
