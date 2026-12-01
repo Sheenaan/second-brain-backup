@@ -1,5 +1,6 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import StatusBox from "./quartz/components/StatusBox"
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
@@ -19,6 +20,8 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
+    // Status line: open to-dos, decisions and open questions, counted at build time, linked to their sections.
+    StatusBox(),
     Component.ContentMeta(),
     Component.TagList(),
   ],

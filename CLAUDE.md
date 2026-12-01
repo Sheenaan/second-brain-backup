@@ -65,6 +65,8 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
 
 - Frontmatter dates use YYYY-MM-DD (required by Obsidian properties and the Tasks plugin). In body text, write dates as DD.MM.YYYY, metric units, CHF, 24-hour time, British English.
 - Every note you create ends with a `## Related` section listing its links to MOCs and sibling notes.
+- Page layout: the title (`# Title`, the first line of the body; the site shows it as the page title), a one- or two-line intro, then the main content. Tracking sections come after the main content, in this order and with these exact headings: `## To do`, `## Open questions`, `## Decisions`, `## Rejected options`, `## Done`, `## Related`. Leave out the ones a note does not need.
+- Status line: the site shows a "Status" box under each page title, e.g. "3 open to-dos · 7 decisions · 6 open questions", each count linking to its section. It is computed at every site build (`site/plugins/statusCounter.ts`), so never write or update it by hand. It counts every unchecked checkbox on the page; top-level list items under `## Decisions`; and top-level list items under `## Open questions` (also `## Open checks` or `## Open points`). Write one decision or question per top-level list item so the counts stay right.
 - Set `owner: claude` on notes you create. Set `owner: me` on notes the owner wrote or dictated.
 
 ## Routine 1: Ingest
