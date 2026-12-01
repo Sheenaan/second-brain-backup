@@ -76,6 +76,87 @@ def is_race(run):
     return et == "race" or (any(w in name for w in RACE_WORDS) and "pre-" not in name)
 
 
+# ---------- readiness ----------
+
+_WELL = {}
+
+
+def _wellness_days():
+    """calendarDate -> {sleep, hrv, body_battery, stress, daily} from raw/running/garmin/wellness/."""
+    if _WELL:
+        return _WELL
+    for f in sorted((RAW / "wellness").glob("*_*.json")):
+        d = json.loads(f.read_text())
+        def items(x, key=None):
+            if isinstance(x, dict) and "error" in x:
+                return []
+            if key and isinstance(x, dict):
+                x = x.get(key) or []
+            return x if isinstance(x, list) else []
+        for name, lst, dk in (("sleep", items(d.get("sleep")), "calendarDate"),
+                              ("hrv", items(d.get("hrv"), "hrvSummaries"), "calendarDate"),
+                              ("body_battery", items(d.get("body_battery")), "date"),
+                              ("stress", items(d.get("stress")), "calendarDate"),
+                              ("daily", items(d.get("daily_summary"), "data"), "calendarDate")):
+            for it in lst:
+                if isinstance(it, dict) and it.get(dk):
+                    _WELL.setdefault(it[dk], {})[name] = it
+    return _WELL
+
+
+def readiness(run):
+    """Sleep, HRV, resting HR and Body Battery for the run's day, plus training load of the 7 days before."""
+    import datetime as dt
+    date = run["date"]
+    day = _wellness_days().get(date, {})
+    out = {}
+    sl = day.get("sleep") or {}
+    if sl.get("sleepTimeSeconds"):
+        out["sleep_h"] = sl["sleepTimeSeconds"] / 3600
+        out["sleep_score"] = ((sl.get("sleepScores") or {}).get("overall") or {}).get("value")
+    hv = day.get("hrv") or {}
+    if hv.get("lastNightAvg"):
+        out["hrv"] = hv["lastNightAvg"]
+        out["hrv_status"] = hv.get("status")
+        bl = hv.get("baseline") or {}
+        out["hrv_band"] = (bl.get("balancedLow"), bl.get("balancedUpper"))
+    rhr = ((day.get("daily") or {}).get("heartRate") or {}).get("restingValue")
+    if rhr:
+        out["rhr"] = rhr
+    bb = (day.get("body_battery") or {}).get("bodyBatteryValuesArray") or []
+    start = run["garmin_summary"].get("beginTimestamp")
+    if bb and start:
+        before = [v for t, v in bb if t <= start and v is not None]
+        if before:
+            out["body_battery"] = before[-1]
+    d0 = dt.date.fromisoformat(date)
+    load = 0.0
+    for f in RAW.glob("*.json"):
+        if "-climbs" in f.stem:
+            continue
+        dd = dt.date.fromisoformat(f.stem[:10])
+        if d0 - dt.timedelta(days=7) <= dd < d0:
+            load += json.loads(f.read_text())["garmin_summary"].get("activityTrainingLoad") or 0
+    out["load_7d"] = load
+    return out
+
+
+def readiness_line(run):
+    r = readiness(run)
+    parts = []
+    if "sleep_h" in r:
+        parts.append(f"sleep {r['sleep_h']:.1f} h" + (f" (score {r['sleep_score']})" if r.get("sleep_score") else ""))
+    if "hrv" in r:
+        lo, hi = r.get("hrv_band") or (None, None)
+        parts.append(f"HRV {r['hrv']} ms" + (f" (normal {lo}–{hi}, {str(r['hrv_status']).lower()})" if lo else ""))
+    if "rhr" in r:
+        parts.append(f"resting HR {r['rhr']}")
+    if "body_battery" in r:
+        parts.append(f"Body Battery at the start {r['body_battery']}")
+    parts.append(f"training load of the 7 days before {r['load_7d']:.0f}")
+    return " · ".join(parts)
+
+
 # ---------- metrics ----------
 
 def idx(pts, metres):
@@ -206,7 +287,8 @@ def autopsy(ref):
     title = f"Autopsy {ddmm(run['date'])}: {run['name']}"
     lines = [f"# {title}", "",
              f"{m['km']:.2f} km in {hms(m['time_s'])} · elevation gain {s.get('elevationGain') or 0:.0f} m · "
-             f"LT HR {lthr} · weather {weather_line(r)}", "", "## Verdict", ""]
+             f"LT HR {lthr} · weather {weather_line(r)}", "", f"Readiness: {readiness_line(run)}.", "",
+             "## Verdict", ""]
     v = []
     if m["km1_vs_rest"] is not None:
         v.append(f"Start: km 1 was {abs(100 * m['km1_vs_rest']):.0f} % {'faster' if m['km1_vs_rest'] < 0 else 'slower'} "
