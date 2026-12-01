@@ -23,6 +23,11 @@ Readiness: sleep 7.9 h (score 80) · HRV 50 ms (normal 38–53, balanced) · res
 - Time at or above LT HR: 23:14, first reached at km 2.1.
 - Turning point: from km 7.0 every following km was more than 5 % slower (grade-adjusted) than km 0–2.
 
+## Takeaways
+- Fast start again (km 1 7 % quick, early HR 95 % of LT, LT crossed at km 2.1), and from km 7 every km was more than 5 % slower.
+- Among your best readiness of the seven races (longest sleep at 7.9 h, HRV 50, Body Battery 88), and it did not prevent the fade: pacing outweighs readiness.
+- Flat course, so a 90–91 % start would likely have turned the fade into an even split.
+
 ## Pacing rules
 
 | Rule | Kept | Detail |

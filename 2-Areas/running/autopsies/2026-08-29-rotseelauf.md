@@ -22,6 +22,11 @@ Readiness: sleep 6.2 h (score 74) · HRV 37 ms (normal 36–50, balanced) · res
 - Early HR: 162 bpm over km 0–2 = 90 % of LT HR.
 - Time at or above LT HR: 0:27, first reached at km 10.0.
 
+## Takeaways
+- Even from start to finish: km 1 at average pace, early HR 90 % of LT, split within 0.2 %. HR only touched LT at the finish (27 seconds above it).
+- That leaves room: on this course you could let HR rise to LT from about km 5 and race the second half harder.
+- Humid morning (dew point 15.5 °C): worth about 7 s/km at equal HR, so part of the time is weather, not form.
+
 ## Pacing rules
 
 | Rule | Kept | Detail |

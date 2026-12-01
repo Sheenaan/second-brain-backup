@@ -29,7 +29,7 @@ Hover over a mark for its values. Rebuilt every Monday at 05:30 with the numbers
 
 ![[race-strips.svg]]
 
-**Takeaway:** in the races that started with tall blue bars on km 1–2 (Lenzburg 30.05.2026, Kressbronn 19.09.2026), the bars turned orange later: you paid for the fast start. Your best race, the Südwestzipfel-Lauf 2026, starts orange and ends blue. HR reaches LT by about km 4–6 in every race whatever the start, so the start pace, not the HR, decides whether you hold. Run the first 2 km slightly slower than your target average.
+**Takeaway:** in the races that started with tall blue bars on km 1–2 (Lenzburg 30.05.2026, Kressbronn 19.09.2026), the bars turned orange later: you paid for the fast start. Your best race, the Südwestzipfel-Lauf 2026, starts orange and ends blue. After a fast km 1, HR crossed LT by km 1–2 (Lenzburg 1.2, Andezeno 1.9, Kressbronn 2.1) and the second half faded; after an even or slow start it crossed at km 4 or later (Südwestzipfel-Lauf 2025 at 4.3, 2026 at 6.3, Rotseelauf only at the finish) and you held or sped up. Run the first 2 km slightly slower than your target average.
 
 ![[fitness-timeline.svg]]
 

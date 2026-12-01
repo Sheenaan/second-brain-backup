@@ -22,6 +22,11 @@ Readiness: sleep 5.2 h (score 68) · HRV 41 ms (normal 41–62, balanced) · res
 - Early HR: 157 bpm over km 0–2 = 92 % of LT HR.
 - Time at or above LT HR: 14:59, first reached at km 4.3.
 
+## Takeaways
+- Textbook start: km 1 7 % slower than the rest, early HR 92 % of LT, LT first reached at km 4.3, negative split of 2.5 %.
+- This was the template your best race repeated a year later ([[2026-10-11-suedwestzipfel-lauf|Südwestzipfel-Lauf 2026]]).
+- Use it for flat races: slow first km, HR at about 90 % of LT until km 2, then build.
+
 ## Pacing rules
 
 | Rule | Kept | Detail |

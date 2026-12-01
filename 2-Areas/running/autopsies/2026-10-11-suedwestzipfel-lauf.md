@@ -22,6 +22,11 @@ Readiness: sleep 6.6 h (score 70) · HRV 34 ms (normal 40–55, balanced) · res
 - Early HR: 159 bpm over km 0–2 = 90 % of LT HR.
 - Time at or above LT HR: 1:35, first reached at km 6.3.
 
+## Takeaways
+- Your best race (46:54) followed the pattern to repeat: km 1 4 % slower than the rest, early HR 90 % of LT, LT reached only at km 6.3, negative split of 3.7 %.
+- It came with your lowest HRV of the seven races (34, below normal): a low readiness number is no reason to hold back.
+- First race in carbon shoes: part of the 3:05 gain on the same course in 2025 may be the shoes; one race cannot separate that.
+
 ## Pacing rules
 
 | Rule | Kept | Detail |
