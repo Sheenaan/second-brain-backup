@@ -129,3 +129,4 @@ updated: 2026-11-29
 2026-12-02 08:14 | edit | New analysis: hill sprint grade (Zurich 11–13 %, Sicily 9.7 % against the coach's 6–8 %; grade vs fade not distinguishable from chance), run_analysis.py hillgrade (PR #50); blind verification (Sonnet), one claim wrong and corrected | [[hill-sprint-grade]]
 2026-12-02 07:25 | edit | reformatted Run data section of running.md into labelled blocks (pilot for new text formatting rule) | [[running]]
 2026-12-02 07:25 | edit | CLAUDE.md: added Text formatting convention | [[CLAUDE]]
+2026-12-02 08:30 | edit | To-do: run hill sprints on a 6–8 % stretch and compare with hills A and B (owner) | [[hill-sprint-grade]]
