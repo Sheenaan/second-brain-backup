@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-02
 tags: []
 source: "[[copilot-running-chat-2026-10-29]]"
 publish: false
@@ -16,7 +16,7 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 
 ## Folders
 - `races/`: [[races|Races]], plans and one analysis per race, by year, newest first.
-- `analysis/`: [[run-analyses-criteria|Run analyses criteria]], [[running-trends|Running trends]] with its charts, [[blowup-study|Blow-up study]], [[climb-pacing-rules|Climb and race pacing rules]].
+- `analysis/`: [[run-analyses-criteria|Run analyses criteria]], [[running-trends|Running trends]] with its charts, [[blowup-study|Blow-up study]], [[hill-sprint-grade|Hill sprint grade]], [[climb-pacing-rules|Climb and race pacing rules]].
 - `training/`: [[running-run-log|Run log]], [[running-anchoring-plan|Anchoring plan]] and [[running-anchoring-log|its log]], and the weekly recaps.
 
 ## Races

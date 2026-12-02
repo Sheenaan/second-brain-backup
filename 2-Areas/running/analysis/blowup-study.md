@@ -162,6 +162,7 @@ Not checked: HR lag at lap ends, the 778 rest laps without a target, downhill gr
 
 ## Related
 - [[climb-pacing-rules]]
+- [[hill-sprint-grade]]
 - [[running]]
 - [[running-run-log]]
 - [[running-moc]]

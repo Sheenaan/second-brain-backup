@@ -2,7 +2,7 @@
 type: moc
 owner: claude
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-02
 tags: []
 publish: false
 draft: false
@@ -35,6 +35,7 @@ Map of all running notes. The area note with current state and to-dos is [[runni
 - [[run-analyses-criteria|Run analyses criteria: what each analysis does]]
 - [[running-trends|Running trends: heat, durability, dynamics, VO2max, climbs, readiness]]
 - [[blowup-study|Blow-up study]]
+- [[hill-sprint-grade|Hill sprint grade: real grade of your uphill sprints]]
 - [[climb-pacing-rules|Climb and race pacing rules]]
 
 ### Training
