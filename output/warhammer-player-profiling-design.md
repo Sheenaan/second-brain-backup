@@ -118,6 +118,12 @@ data/warhammer/                 script state, not on site
 - One entry per update: date, version, type (points / balance dataslate / codex / mission pack), affected factions, detachments and datasheets, and direction where clear (buff / nerf / mixed).
 - Source: official patch notes, saved unchanged to `raw/warhammer/rules/`. Sonnet proposes the affected list; the owner confirms codex and dataslate entries.
 
+**Signals that the meta moved** (in order of trust)
+1. **Rules changes:** dated updates from the patch notes (Registry 1); flag affected advice automatically.
+2. **Event results:** play share and win rate per archetype per period, by script from event reports and meta analyses.
+3. **Top-table presence:** share of top-8 finishes, or of lists with 4+ wins, per archetype; catches a rising archetype before its overall win rate moves.
+4. **Chat shift:** Haiku-tagged volume of archetype mentions from *all* players, not only high-weight ones. *Early warning only:* it can set an archetype to `provisional` or add a review flag, never change a status that signals 1–3 support.
+
 **Registry 2: `archetypes.yaml`**
 - One entry per archetype: faction, detachment, defining units, `aliases`, `renamed_to`, `split_into`, and a viability series per period (play share, win rate, results count).
 - Rename or split: the script follows `renamed_to` / `split_into`, so old records inherit the successor's status instead of dying with the old id.
@@ -134,6 +140,7 @@ data/warhammer/                 script state, not on site
 - `current`: no unconfirmed rules change.
 - `review`: touched by a dataslate, codex or mission change with no qualified evidence since. *Points updates alone do not trigger `review`*, only the small rules factor, so each quarterly points cycle does not flood the matrix.
 - Re-confirmation clears `review` only from a qualified player (W ≥ `0.6`) or results data.
+- **Owner override:** you can confirm or reject any `review` or `stale` flag in `advice.jsonl` (`owner_status`, date); the override wins until the next relevant change. Flagged advice is never deleted.
 - `stale`: archetype `fringe` or `dead`. `historical`: dead beyond a set window; kept, not shown in faction tables.
 
 **Gaps:** the coverage matrix takes each cell's best label among `current` records only; cells with only `review`, `stale` or `historical` records show as gaps, so a rules change visibly opens them.
