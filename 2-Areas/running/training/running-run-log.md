@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 tags: []
 source: "raw/running/garmin/"
 publish: false
@@ -10,20 +10,37 @@ draft: false
 ---
 # Run log, climb log and hill-rep log
 
-Every run synced from Garmin (since 12.07.2024), every climb where you blew up, and every hill-rep session. Filled at ingest from the daily Garmin sync; the stitch log and session log stay in [[running-anchoring-log]].
+Every run synced from Garmin (since 12.07.2024), every climb where you blew up, and every hill-rep session.
+
+- Filled at ingest from the daily Garmin sync.
+- The stitch log and session log stay in [[running-anchoring-log]].
 
 ## Climb log
-Climbs with a blow-up flag (detection version 3, 01.12.2026). A climb gains at least 10 m at 3 % or more on average; dips of up to 2 m over up to 100 m do not end it. Climbs that start in the first km are warm-up and get no flags. GAP = grade-adjusted pace (Minetti 2002 energy-cost model; approximate, and it overrates uphill effort, so read GAP on climbs as a relative measure). Before → after paces count descents as flat.
+**Detection** (version 3, 01.12.2026)
+- A climb gains at least `10 m` at `3 %` or more on average.
+- Dips of up to `2 m` over up to `100 m` do not end it.
+- Climbs that start in the first `1 km` are warm-up and get no flags.
+- **GAP** = grade-adjusted pace (*Minetti 2002* energy-cost model; approximate, and it overrates uphill effort, so read GAP on climbs as a relative measure).
+- *Before → after* paces count descents as flat.
 
-Flags:
-- faded: GAP in the last third more than 15 % slower than in the first third.
-- slowed after: pace in the 500 m after more than 15 % slower than in the 500 m before.
-- faded later: pace over the 2 km after more than 8 % slower than over the 1 km before. It also fires in interval sessions when a recovery follows the climb.
-- stopped/walked: below 1.5 m/s for 10 s in the climb or the 500 m after.
-- Each flag counts only if the laps show the same planned effort over its comparison window (no recovery or rest lap); faded needs the climb inside one lap.
-- over LT: HR reached the lactate threshold HR your watch stored for that run. Shown as context; on its own it is not a blow-up and does not put a climb in this table.
+**Flags**
+- **faded:** GAP in the last third more than `15 %` slower than in the first third.
+- **slowed after:** pace in the `500 m` after more than `15 %` slower than in the `500 m` before.
+- **faded later:** pace over the `2 km` after more than `8 %` slower than over the `1 km` before.
+  - It also fires in interval sessions when a recovery follows the climb.
+- **stopped/walked:** below `1.5 m/s` for `10 s` in the climb or the `500 m` after.
+- **Each flag counts** only if the laps show the same planned effort over its comparison window (no recovery or rest lap).
+  - *faded* needs the climb inside one lap.
+- **over LT:** HR reached the lactate threshold HR your watch stored for that run.
+  - Shown as context; on its own it is *not* a blow-up and does not put a climb in this table.
 
-Backfill 12.07.2024–29.11.2026: 409 climbs, 144 of them warm-up. Of the other 265, 13 have a blow-up flag (below): faded 11, slowed after 1, faded later 1, stopped/walked 0. Most of your runs are structured workouts, so a slowdown after a climb is usually the planned recovery: flags are kept only when the laps show no planned change of effort over the comparison window (42 climbs had the same effort from 1 km before to 2 km after). Without that check, 88 climbs were flagged. What the flags show across runs is in [[blowup-study]].
+**Backfill 12.07.2024–29.11.2026**
+- `409` climbs, `144` of them warm-up.
+- Of the other `265`, **`13` have a blow-up flag** (below): faded `11`, slowed after `1`, faded later `1`, stopped/walked `0`.
+- Most of your runs are structured workouts, so a slowdown after a climb is usually the planned recovery.
+- Flags are kept only when the laps show no planned change of effort over the comparison window (`42` climbs had the same effort from `1 km` before to `2 km` after).
+- Without that check, `88` climbs were flagged.
+- What the flags show across runs is in [[blowup-study]].
 
 | Date | Start km | Length m | Gain m | Grade % | Pace /km | GAP /km | 500 m before → after | 1 km before → 2 km after | HR start→max | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +59,10 @@ Backfill 12.07.2024–29.11.2026: 409 climbs, 144 of them warm-up. Of the other 
 | 19.11.2026 | 5.24 | 600 | 20 | 3.3 | 6:42 | 5:31 | 6:26 → 6:24 | 6:19 → 6:25 | 133→154 | faded |
 
 ## Hill-rep log
-Sessions with 3 or more short hills (under 200 m, at least 5 m gain, 6 % or more). Rep time comes from the lap when you pressed the lap button for the rep, else from the altitude profile. First → last compares the average of the first three reps with the last three.
+Sessions with 3 or more short hills (under `200 m`, at least `5 m` gain, `6 %` or more).
+
+- Rep time comes from the lap when you pressed the lap button for the rep, else from the altitude profile.
+- *First → last* compares the average of the first three reps with the last three.
 
 | Date | Reps | Grade % | Rep time first → last | GAP first → last /km | Change | HR max first → last |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +82,17 @@ Sessions with 3 or more short hills (under 200 m, at least 5 m gain, 6 % or more
 | 28.11.2026 | 10 | 12.4 | 17 s → 20 s | 1:57 → 2:13 | +14 % | 167 → 160 |
 
 ## Run log
-One row per run. GCT = ground contact time (ms), VO = vertical oscillation (mm), VR = vertical ratio (%), step length in mm, cadence in steps/min. Climbs = climbs outside the warm-up (with a blow-up flag in brackets). Reps = short hills. At/above LT = time at or above the lactate threshold HR your watch stored for that run. Ground contact time balance is not recorded by your setup.
+One row per run.
+
+**Columns**
+- **GCT** = ground contact time (`ms`).
+- **VO** = vertical oscillation (`mm`).
+- **VR** = vertical ratio (`%`).
+- **Step length** in `mm`; **cadence** in steps/min.
+- **Climbs** = climbs outside the warm-up (with a blow-up flag in brackets).
+- **Reps** = short hills.
+- **At/above LT** = time at or above the lactate threshold HR your watch stored for that run.
+- *Ground contact time balance is not recorded by your setup.*
 
 | Date | Type | km | Pace /km | HR | Cadence | GCT | VO | VR | Step | Climbs  Reps | At/above LT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
