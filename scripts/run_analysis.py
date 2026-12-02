@@ -683,6 +683,10 @@ def recovery():
 #   hill         = reps whose start points lie within 40 m of each other
 #   fade         = per step (same duration or distance), mean speed of the last third of its reps against the first
 #                  third (at least 1 rep each); the session fade weights steps by reps. Negative = slower
+#   effort       = a rep's average running power (Garmin, from the lap) in % of the threshold power (FTP) stored in
+#                  the file; per session the median over the first third of each step's reps, so the fade itself
+#                  does not lower it (added 02.12.2026 after the owner's objection: a constant grade above
+#                  threshold can cause the fade through fatigue that builds up over the reps)
 #   test         = Spearman rho of hill grade against session fade with a permutation p (5000 draws, fixed seed); and
 #                  fade of hill sessions against flat sprint sessions of the same rep length
 
@@ -744,6 +748,15 @@ def _fade(reps):
     return num / den if den else None
 
 
+def _effort(reps):
+    """Median power % FTP over the first third of each step's reps."""
+    v = []
+    for st in _steps(reps):
+        k = max(1, len(st) // 3)
+        v += [r["power"] / r["ftp"] for r in st[:k] if r.get("power") and r.get("ftp")]
+    return statistics.median(v) if v else None
+
+
 def hill_session(stem):
     m = messages(stem)
     laps = m.get("lap_mesgs") or []
@@ -751,6 +764,7 @@ def hill_session(stem):
            for r in (m.get("record_mesgs") or []) if r.get("timestamp")]
     by_t = {round(t): (d, a) for t, d, a in rec}
     steps = {s.get("message_index"): s for s in (m.get("workout_step_mesgs") or [])}
+    ftp = ((m.get("zones_target_mesgs") or [{}])[0]).get("functional_threshold_power")
     reps = []
     for i, l in enumerate(laps):
         t, d = l.get("total_timer_time") or 0, l.get("total_distance") or 0
@@ -762,6 +776,7 @@ def hill_session(stem):
         reps.append({"lap": i, "step": l.get("wkt_step_index"), "time": t, "dist": d, "speed": d / t,
                      "ascent": l.get("total_ascent") or 0, "t0": t0, "t1": t1,
                      "start": (_deg(l.get("start_position_lat")), _deg(l.get("start_position_long"))),
+                     "power": l.get("avg_power"), "ftp": ftp,
                      "lo": st.get("custom_target_speed_low") if st else None,
                      "hi": st.get("custom_target_speed_high") if st else None})
 
@@ -852,6 +867,7 @@ def hillgrade():
                 continue
             flat_s.append(s)
         s["fade"] = _fade(s["reps"])
+        s["effort"] = _effort(s["reps"])
         s["per_step"] = max(len(g) for g in _steps(s["reps"])) if s["reps"] else 0
         import weather as wm
         w = wm.analysis_weather(RAW / "weather", stem) or {}
@@ -964,7 +980,8 @@ def hillgrade():
         hits += abs(statistics.median(pool[:len(hf)]) - statistics.median(pool[len(hf):])) >= abs(obs) - 1e-12
     out.append(f"| Fade, hill sessions against flat sprint sessions (median) | {len(hf)} vs {len(ff)} | "
                f"{pc(statistics.median(hf))} % vs {pc(statistics.median(ff))} % | {(hits + 1) / 5001:.3f} |")
-    for lab, key in (("air temperature", "air"), ("most reps per step", "per_step")):
+    for lab, key in (("air temperature", "air"), ("most reps per step", "per_step"),
+                     ("power % FTP, first third of reps", "effort")):
         v = [s for s in rows if s.get(key) is not None]
         r_, p_ = _perm_spearman([s[key] for s in v], [s["fade"] for s in v])
         out.append(f"| Hill sessions: {lab} against fade (Spearman) | {len(v)} | rho {r_:+.2f} | {p_:.3f} |")
@@ -974,6 +991,18 @@ def hillgrade():
                      ("flatter half", lambda s: s["grade"] < statistics.median(x))):
         v = [s["fade"] for s in rows if sel(s)]
         out.append(f"| Fade, {lab} (median) | {len(v)} | {pc(statistics.median(v))} % | |")
+    he = [s["effort"] for s in hill_s if s.get("effort")]
+    fe = [s["effort"] for s in flat_s if s.get("effort")]
+    allp = [s for s in hill_s + flat_s if s.get("effort") and s["fade"] is not None]
+    r_, p_ = _perm_spearman([s["effort"] for s in allp], [s["fade"] for s in allp])
+    out += [f"| Power % FTP, first third of reps (median): hill against flat sessions | {len(he)} vs {len(fe)} | "
+            f"{100 * statistics.median(he):.0f} % vs {100 * statistics.median(fe):.0f} % | |",
+            f"| Hill sessions above FTP (first third of reps) | {len(he)} | {sum(x > 1 for x in he)} | |",
+            f"| All sprint sessions: power % FTP against fade (Spearman) | {len(allp)} | rho {r_:+.2f} | {p_:.3f} |"]
+    out += ["", "## Effort per hill session", "", "| Date | Hill grade % | Power % FTP, first third | Fade % |",
+            "| --- | --- | --- | --- |"]
+    out += [f"| {ddmm(s['date'])} | {pc(s.get('grade'))} | {pc(s.get('effort'))[:-2] if s.get('effort') else ''} | "
+            f"{pc(s['fade'])} |" for s in hill_s]
     out += ["", "## Flat sprint sessions with a pace target (comparison)", "",
             "| Date | Session | Reps | Rep length | Most reps per step | Target, fast end | Air °C | Fade % |",
             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
