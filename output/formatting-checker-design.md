@@ -58,19 +58,45 @@ Proposed design for a script that checks the vault against the CLAUDE.md "Text f
 *Estimates at about 4 characters per token; not measured.*
 - **Script runs:** `0` tokens. It is deterministic and runs in GitHub Actions.
 - **Build:** about `40,000`–`70,000` tokens (config, script of roughly `200`–`300` lines, tests on sample notes, pull request).
-- **Dry-run review by Claude:** the vault has `88` notes outside `raw/` and the D&D vault, about `375 KB`; a full diff read is about `50,000`–`100,000` tokens. Review by the owner on GitHub costs no tokens.
+- **Dry-run review by Claude:** the vault has `78` notes outside `raw/`, `templates/` and the D&D vault, about `330 KB` (corrected after verification; first figure `88` notes, `375 KB` included CLAUDE.md, log.md, README and templates); a full diff read is about `50,000`–`100,000` tokens. Review by the owner on GitHub costs no tokens.
 - **Sonnet rewrite of the three largest notes:** about `73 KB` in and out, roughly `40,000`–`50,000` tokens.
 
 ## What breaks (known risks)
 
 - **Wrong wrapping:** numbers inside code blocks, tables, frontmatter, wikilinks or link text, dates (`02.12.2026`) and headings could be wrapped in backticks by mistake.
-- **`owner: me` notes:** `5` notes. Hard rule 1 forbids body changes, so `fix` must skip them.
+- **`owner: me` notes:** `3` notes (corrected after verification; first figure `5` counted `templates/area.md` and `templates/project.md`). Hard rule 1 forbids body changes, so `fix` must skip them.
 - **Generated content:** `running-trends.md` between the `trends:start` and `trends:end` markers is rewritten by `scripts/trends.py` every Monday; `output/vault-health.md` by `scripts/vault_lint.py`. Fixes there are overwritten unless the generators change.
 - **Status counter:** `site/plugins/statusCounter.ts` counts checkboxes and top-level items under `## Decisions` and `## Open questions`; rewrites that split or merge list items change the counts.
 - **Commit loop or conflicts:** a check that commits on every push races other writers (Garmin sync, vault lint, threads committing to `main`).
 
+## Verification
+
+*02.12.2026, blind structural-change check per Routine 5, model: Opus.* Not checked: false-positive rate of any regex (nothing built).
+- **Verdict: build with changes.** Check-only inside `vault_lint.py`, no config file, no automatic fix.
+- Goal 1 (consistency without memory): holds. Notes edited after 02.12.2026 still have unwrapped unit-numbers (e.g. `47` in `blowup-study.md`).
+- Goal 2 (style changes as config edits): weak. Only about `2` rules are mechanical; no evidence rules change often.
+- Goal 3 (catch new notes at commit): holds; `vault-lint.yml` already runs on every push.
+- A1 (clean mechanical/judgment split): weak. "Thresholds", bold and italic need judgment.
+- A2 (few false positives): weak. No measured rate; hard cases: decimals vs dates, paces vs times, ranges.
+- A3 (protected regions skippable): holds; gaps: headings and wikilink display text.
+- A4 (rules change often): weak. Ruleset is one day old.
+- A5 (per-commit check adds value): holds.
+- A6 (dry-run diff reviewable): weak. About `313` hits in prose and `235` in tables across `78` notes.
+- Rejected, hard-coded rules: weak. A config edit is also a commit and escapes Routine 5.
+- Rejected, fix all rules: holds. Rejected, Claude reformats all now: holds.
+- Rejected, script rewrites largest notes: weak. List misses `bg3-playthrough.md` and `running-anchoring-plan.md`; the generated part of `running-trends.md` is overwritten weekly.
+- Cost figures: build and diff estimates hold; note count and size were wrong (corrected above).
+- Risk, `owner: me` count: wrong, `3` not `5` (corrected above).
+- Risk, generated content: holds, understated. No generator emits code style, so the check flags them permanently.
+- Risk, status counter: weak. Wrapping never splits list items; applies only to the Sonnet rewrites.
+- Risk, commit loop: holds; `vault-lint.yml` already avoids it.
+- **Missed risks:** templates carry `owner: me` (new area and project notes inherit it); no output channel named; automated fixes write no `log.md` line (hard rule 6); `raw/` and the D&D vault not explicitly excluded; racing the owner's github.com edits.
+- **Weakest assumption:** A2 with A6. Test: run a candidate regex check-only, hand-label `50` hits, build only at precision `≥ 95 %` and fewer than about `150` hits outside tables.
+- **Simpler option:** a check-only formatting section in `scripts/vault_lint.py`, counts per note in `vault-health.md`; Claude fixes flagged notes when it next edits them.
+
 ## Sources
 
+- Blind verifier report (Opus), 02.12.2026.
 - CLAUDE.md, "Note conventions" and "Text formatting" (02.12.2026).
 - Coordinator's proposal in the project chat, 02.12.2026.
 
