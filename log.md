@@ -123,3 +123,4 @@ updated: 2026-11-29
 2026-12-01 23:40 | ingest | Aarau 10K 27.04.2025 added as a race: race note, races hub, running MOC; blow-up study redone with 8 10Ks, finding 1 on km 1 vs km 2-5, finding 2 reworded, blind verification rerun | [[2025-04-27-aarau-10k]]
 2026-12-02 06:20 | edit | Owner's race accounts (Andezeno, Kressbronn, Lenzburg, Sicily, South Tyrol) added to blow-up study and three race notes | [[blowup-study]]
 2026-12-02 07:40 | edit | Blow-up study findings 1, 2 and 5 redone on a fade measure without km 1; blind verification; Rule 2 reworded as a precaution; Sicily 08-19.06.2026 weather set to watch | [[blowup-study]]
+2026-12-02 07:25 | edit | Blow-up study: wording of the half-split circularity corrected | [[blowup-study]]
