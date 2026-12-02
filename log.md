@@ -143,3 +143,4 @@ updated: 2026-11-29
 2026-12-02 13:54 | edit | Formatting checker: owner decided not to build; decision and rejected options recorded | [[formatting-checker-design]]
 2026-12-02 13:56 | edit | Formatting pass (CLAUDE.md Text formatting) on the five largest notes: run log, blow-up study, running trends, anchoring plan (plan text untouched), BG3 tracker; tables, generated sections and Verification untouched; numbers, headings and checkbox counts unchanged | [[running-run-log]] [[blowup-study]] [[running-trends]] [[running-anchoring-plan]] [[bg3-playthrough]]
 2026-12-02 15:46 | edit | Warhammer 40k player profiling design (proposal, blind Opus verification: sound with fixes, fixes applied) | [[warhammer-player-profiling-design]]
+2026-12-02 15:55 | edit | Warhammer design: fading tied to meta and rules changes (owner); blind Opus check sound with fixes, fixes applied | [[warhammer-player-profiling-design]]

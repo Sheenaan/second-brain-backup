@@ -10,7 +10,7 @@ draft: false
 ---
 # Warhammer 40k player profiling: design for review
 
-Proposed structure for turning a Discord stream from an elite Warhammer 40k server (delivered by Apify), event reports and meta analyses into weighted player profiles and weighted advice. **Design only: nothing built, nothing ingested.** Apify details, the decay mechanism and the data-source permission are open and are decided separately.
+Proposed structure for turning a Discord stream from an elite Warhammer 40k server (delivered by Apify), event reports and meta analyses into weighted player profiles and weighted advice. **Design only: nothing built, nothing ingested.** Fading is tied to meta and rules changes (owner, 02.12.2026); its thresholds, Apify details and the data-source permission are open and are decided separately.
 
 ## Goal
 
@@ -18,7 +18,7 @@ Proposed structure for turning a Discord stream from an elite Warhammer 40k serv
 - **Weight every player** from tournament results (quantitative) and the owner's judgement (qualitative), *per faction*, so that a player's advice on their own army counts more.
 - **Compile advice** on faction, list archetype, deployment ("disposition") and matchups, each with a weight, its evidence and a confidence level.
 - **Show gaps honestly:** cells with no or weak evidence are listed as gaps, never filled by inference.
-- **Leave a hook for decay** (fading), with the mechanism decided later.
+- **Fade advice when the meta moves:** advice loses weight when its archetype stops being viable or a rules change touches what it depends on, not by calendar age.
 - **Keep token cost low:** deterministic work in scripts, bulk tagging on the cheapest model.
 
 ## Proposed design
@@ -29,13 +29,16 @@ Proposed structure for turning a Discord stream from an elite Warhammer 40k serv
 raw/warhammer/                  immutable, not on site
 ├── discord/<channel>/YYYY-MM-DD.jsonl.gz
 ├── events/<event-slug>.json
-└── meta/<source>-YYYY-MM-DD.<ext>
+├── meta/<source>-YYYY-MM-DD.<ext>
+└── rules/<update>-YYYY-MM-DD.<ext>  official patch notes
 data/warhammer/                 script state, not on site
 ├── players.yaml                identity map + owner scores
 ├── results.csv                 normalised game results
 ├── ratings.csv                 computed, per player×faction
 ├── triage/YYYY-MM-DD.jsonl     cheap-model tags per message
-└── advice.jsonl                one record per claim
+├── advice.jsonl                one record per claim
+├── archetypes.yaml             archetype list + viability
+└── rules-changes.yaml          one entry per rules update
 3-Resources/warhammer-40k/      wiki, on site
 ├── warhammer-40k-moc.md
 ├── factions/<faction>.md       playstyle + advice tables
@@ -54,7 +57,7 @@ data/warhammer/                 script state, not on site
 - **Player profile** (`type: player`, new, `draft: true`): Discord tag, aliases, factions played with game counts, rating per faction, last seen, links to the advice records they back. *Real name and owner scores stay in `players.yaml`*; profiles are hidden from the site because results can re-identify a tag (see Privacy).
 - **Faction note** (`type: faction`, new): playstyle summary (model-written, cites records), advice tables by scope (archetype, deployment, matchups), gaps for that faction, current rules version.
 - **Source note** (`type: source`, existing): one per event report or meta analysis.
-- **Advice record** (JSONL, not a note): `id`, `faction`, `scope` (faction / archetype / deployment / matchup / mission), `target` (archetype name or opposing faction), `claim` (paraphrase, one sentence), `stance` (do / avoid / depends-on), `evidence[]` (source type, message or event id, player id, `observed_at`, `rules_version`), `support` (computed), `n_players`, `contradicted_by[]`, `confidence`.
+- **Advice record** (JSONL, not a note): `id`, `faction`, `scope` (faction / archetype / deployment / matchup / mission), `target` (archetype name or opposing faction), `archetype_id`, `target_archetype_id` (matchups), `depends_on[]` (own *and* opponent's detachment, datasheets, rules or mission it relies on), `claim` (paraphrase, one sentence), `stance` (do / avoid / depends-on), `evidence[]` (source type, message or event id, player id, `observed_at`, `rules_version`), `support` (computed), `n_players`, `contradicted_by[]`, `confidence`.
 - Two new `type:` values require `TYPES` in `scripts/vault_lint.py` and CLAUDE.md to be updated.
 
 ### 3. Identity mapping
@@ -81,12 +84,13 @@ data/warhammer/                 script state, not on site
 
 **Advice support**
 - `support = Σ W_pf(author, claim faction) × decay(evidence)`, summed over distinct players: each player counts once per claim (their most recent evidence), so one prolific poster cannot dominate.
+- Contradicting evidence is decayed the same way, so fading alone never turns a record `contested`.
 - Event reports and meta analyses enter as evidence with a fixed source weight set by the owner.
 - **Confidence label** from rules, not judgement, checked in this order; the first match wins, so every record gets exactly one label:
   1. `gap`: no evidence.
   2. `contested`: weighted contradiction ≥ `70 %` of support.
-  3. `high`: ≥ `3` distinct *qualified* players (W ≥ `0.6`, ≥ `10` games with that faction, Glicko RD ≤ `100`), or ≥ `2` qualified players plus a results-data match.
-  4. `moderate`: ≥ `2` distinct players of any weight, or `1` qualified player plus a results-data match.
+  3. `high`: ≥ `3` distinct *qualified* players (W ≥ `0.6`, ≥ `10` games with that faction, Glicko RD ≤ `100`), or ≥ `2` qualified players plus a results-data match; counting only evidence with `decay` ≥ `0.5`, and the record not `review`, `stale` or `historical`.
+  4. `moderate`: ≥ `2` distinct players of any weight, or `1` qualified player plus a results-data match; counting only evidence with `decay` ≥ `0.5`.
   5. `low`: everything else.
 - Thresholds are proposals, to be tuned on real data.
 
@@ -95,12 +99,46 @@ data/warhammer/                 script state, not on site
 - `advice-gaps.md` holds a **coverage matrix** (faction × scope, and faction × faction for matchups) with each cell's best confidence level.
 - Cells marked `gap` or `low` are listed explicitly. No model fills them.
 
-### 6. Decay hook (mechanism decided later)
+### 6. Fading tied to meta and rules changes
 
-- Every evidence item stores `observed_at` and `rules_version` (balance dataslate / points update / codex in force at the time).
-- Decay is a function applied at scoring time (`decay(evidence) = 1.0` until decided), so changing the mechanism never rewrites stored records.
-- Candidates for the later discussion: time half-life; step down at each balance update; hybrid. In 40k the step model likely matters more than calendar age, because points and dataslate changes invalidate advice at once.
-- Player weights decay separately through Glicko RD growth.
+**Principle**
+- Advice fades when the **game it describes changes**, not because time passes. Two triggers: a **rules change** touching what the advice depends on, and its **archetype losing viability**.
+- Stored records and evidence are never rewritten; fading is computed at scoring time from two registries.
+
+**What each advice record carries**
+- `archetype_id`, plus `target_archetype_id` for matchup advice, and `depends_on[]` covering *both* sides of a matchup.
+- Empty `depends_on` defaults to the whole faction; no `archetype_id` means faction-wide advice, which takes the faction's meta factor.
+- Sonnet proposes the tags at extraction; the script checks them against the registries.
+
+**Archetype definition: start simple**
+- Start with **archetype = faction + detachment**: public meta data reports at that level, and the results-only baseline already gives its viability.
+- Add finer archetypes (e.g. by defining units) only where meta data or hand classification reports on them reliably.
+
+**Registry 1: `rules-changes.yaml`**
+- One entry per update: date, version, type (points / balance dataslate / codex / mission pack), affected factions, detachments and datasheets, and direction where clear (buff / nerf / mixed).
+- Source: official patch notes, saved unchanged to `raw/warhammer/rules/`. Sonnet proposes the affected list; the owner confirms codex and dataslate entries.
+
+**Registry 2: `archetypes.yaml`**
+- One entry per archetype: faction, detachment, defining units, `aliases`, `renamed_to`, `split_into`, and a viability series per period (play share, win rate, results count).
+- Rename or split: the script follows `renamed_to` / `split_into`, so old records inherit the successor's status instead of dying with the old id.
+- Status per period: `viable`; `fringe` (low play share, few results); `provisional` (new, or touched by a rules change, and fewer than a set number of results since; full meta factor until data arrives); `dead` (enough results since the last relevant change and still no viability). Thresholds open.
+- `provisional` stops the lag trap: a just-buffed or new archetype is never marked `dead` for lack of results.
+
+**How the factors combine with evidence dates**
+- **Which side of a change:** event evidence by its `rules_version` (events often lock older points); Discord evidence by `observed_at` against the change's effective date.
+- **Rules factor:** evidence before a change whose affected list intersects `depends_on` gets a factor by change type: small for points, larger for dataslate, largest for codex or mission pack. Several changes multiply. Direction does not alter the factor: a buff also makes old advice uncertain.
+- **Meta factor:** from the archetype's *current* status, and for matchups the lower of the two sides' factors.
+- `decay(evidence) = rules_factor × meta_factor`. Factor values are open; no calendar half-life unless real data shows a need.
+
+**Record state** (for display)
+- `current`: no unconfirmed rules change.
+- `review`: touched by a dataslate, codex or mission change with no qualified evidence since. *Points updates alone do not trigger `review`*, only the small rules factor, so each quarterly points cycle does not flood the matrix.
+- Re-confirmation clears `review` only from a qualified player (W ≥ `0.6`) or results data.
+- `stale`: archetype `fringe` or `dead`. `historical`: dead beyond a set window; kept, not shown in faction tables.
+
+**Gaps:** the coverage matrix takes each cell's best label among `current` records only; cells with only `review`, `stale` or `historical` records show as gaps, so a rules change visibly opens them.
+
+- Player weights fade separately through Glicko RD growth.
 
 ### 7. Script work vs model work
 
@@ -112,17 +150,22 @@ Scripts (deterministic)
 ├── import event results → results.csv
 ├── identity linking on exact keys
 ├── ratings, weights, support, confidence
-├── decay, coverage matrix
+├── match rules changes, archetype status,
+│   decay factors, coverage matrix
 └── render faction/player notes from data/
 Haiku (bulk, batched)
 └── triage: relevant? faction, scope, archetype
 Sonnet (small share)
-├── extract claims from relevant threads
+├── extract claims + archetype, depends_on
+├── propose archetype renames, splits
+├── propose affected list from patch notes
 ├── merge near-duplicate claims
 ├── propose fuzzy identity links
 └── faction playstyle summaries
 Owner
-└── confirm links, set S scores, α, thresholds
+├── confirm links, set S scores, α, thresholds
+├── confirm codex and dataslate entries
+└── approve finer archetypes in archetypes.yaml
 ```
 
 ### 8. Token-cost estimate (assumed volumes, to replace with real ones)
@@ -146,6 +189,7 @@ Owner
 
 - Apify delivers stable Discord user ids, message ids, timestamps, channel names and reply references.
 - Event reports include round-by-round pairings for at least the larger events; otherwise only the placing fallback works.
+- Rules updates can be mapped to detachments and datasheets from the patch notes. *Weakest assumption:* archetypes finer than faction + detachment can be defined stably; test by two people classifying lists from 2 recent dataslate cycles and comparing.
 - One channel maps to one faction; cross-faction talk (matchups) is detectable from text.
 - Tournament strength and owner judgement together predict advice quality better than message volume or reactions.
 - Volumes are in the order of the estimate above; at 10× the cost and repo size need a rethink.
@@ -163,6 +207,8 @@ Owner
 - **Discord tag as key:** tags change.
 - **External database** (SQLite, hosted DB): breaks the browser-only, GitHub-as-store setup; the `data/` JSONL files diff and read on github.com (the gzipped raw files do not, but they are never read by hand). Revisit if volume exceeds the estimate by 10×.
 - **Storing decayed scores:** a mechanism change would rewrite history; decay applied at read time instead.
+- **Calendar half-life as the main fading** (owner, 02.12.2026): advice on a still-viable, unchanged archetype stays valid; an old date alone says little.
+- **Dropping advice on a rules change:** a small points change often leaves advice intact; `review` plus re-confirmation is used instead.
 
 ## What breaks (known risks)
 
@@ -201,8 +247,28 @@ Falsifier: results-only statistics match or beat the Discord-weighted advice, wh
 - Falsifier: weak, *fixed* (results-only baseline as rival).
 - *Not checked:* Apify actor behaviour, pricing pages, whether `ignorePatterns` matches a nested `data` folder.
 
+### Verification of the fading revision
+
+02.12.2026, *Opus 5.5*, blind (design and CLAUDE.md only). Verdict: **sound with fixes**; all fixes applied the same day.
+- Read-time fading, records never rewritten: holds.
+- Re-confirmation vs "most recent evidence per player": holds.
+- Confidence labels ignored decay: wrong, *fixed* (decay ≥ `0.5` and state gate).
+- Contradictions not decayed: weak, *fixed*.
+- Archetype rename or split kills valid advice: wrong, *fixed* (`aliases`, `renamed_to`, `split_into`).
+- `dead` on no results hits buffed and new archetypes: wrong, *fixed* (`provisional`).
+- Matchup advice ignored the opponent side: wrong, *fixed* (`target_archetype_id`, both sides in `depends_on`).
+- Faction-wide advice never faded: weak, *fixed* (defaults).
+- Every points update floods `review`: weak, *fixed* (factor by change type; points alone do not trigger `review`).
+- Dating evidence ambiguous: weak, *fixed* (`rules_version` for events).
+- Low-weight post clears `review`: weak, *fixed* (qualified player or results).
+- Coverage matrix and stale records: weak, *fixed*.
+- Section 7 roles: weak, *fixed*. Patch notes not stored in `raw/`: *fixed*.
+- Simpler option (faction + detachment): weak, *fixed* (adopted as the starting definition).
+- *Not checked:* GW update cadence, meta-source granularity, factor values (open).
+
 ## Open questions
 
+- Fading factor values per change type, the `fringe` / `dead` / `provisional` thresholds and the `historical` window: set them on first real data?
 - Is the export approved by the server admins, and which Apify actor and auth method does it use?
 - Should real names appear anywhere on the site, or only in `data/` on GitHub?
 - Which qualitative dimensions (proposal: rules accuracy, depth of reasoning, track record) and which `α` (proposal `0.6`)?
