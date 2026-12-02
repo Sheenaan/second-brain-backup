@@ -79,6 +79,12 @@ def _at(data, unix):
     return out
 
 
+# Runs whose Open-Meteo values the owner rejected (01.12.2026): 08.–19.06.2026 San Vito Lo Capo, where the owner
+# felt about 30 °C all day against Open-Meteo's 21 °C. Analyses then use the watch temperature (display) or leave the
+# run out of weather models.
+WEATHER_REJECTED = ("2026-06-08", "2026-06-19")
+
+
 def weather_file(folder, stem):
     """The run's newest weather file: <stem>-3.json (refetched with sun data), else <stem>-2.json (a retry after an
     Open-Meteo failure), else <stem>.json."""
@@ -86,6 +92,14 @@ def weather_file(folder, stem):
         if (folder / name).exists():
             return folder / name
     return None
+
+
+def analysis_weather_file(folder, stem):
+    """weather_file for analyses: None for runs whose Open-Meteo values the owner rejected. The sync keeps using
+    weather_file, so it does not refetch them."""
+    if WEATHER_REJECTED[0] <= stem[:10] <= WEATHER_REJECTED[1]:
+        return None
+    return weather_file(folder, stem)
 
 
 def failed(path):

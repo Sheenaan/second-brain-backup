@@ -65,7 +65,7 @@ def load(ref):
     cm.gate_flags(a["climbs"], laps)
     pts = cm._resample(rec)
     import weather as wm
-    wf = wm.weather_file(RAW / "weather", f.stem)
+    wf = wm.analysis_weather_file(RAW / "weather", f.stem)
     return {"stem": f.stem, "run": run, "records": rec, "laps": laps, "lthr": lthr, "pts": pts,
             "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf else None}
 
@@ -206,6 +206,9 @@ def metrics(r):
         "km": pts[-1][0] / 1000, "time_s": pts[-1][2] - pts[0][2],
         "km1_vs_rest": first / rest - 1 if first and rest else None,
         "km1_vs_km2_5": first / early_rest - 1 if first and early_rest else None,
+        # fade: km 6-10 against km 2-5. Unlike the half split it does not contain km 1, so a fast km 1 cannot
+        # lower the first half and raise the split by arithmetic alone.
+        "fade": gap(idx(pts, 5000), n - 1) / early_rest - 1 if early_rest and pts[-1][0] > 9500 else None,
         "half_split": g2 / g1 - 1 if g1 and g2 else None,
         "early_hr": early, "early_hr_lt": early / lthr if early and lthr else None,
         "above_lt_s": above, "crossed_lt_km": crossed / 1000 if crossed else None,
@@ -382,6 +385,47 @@ def all_runs():
             yield f.stem
 
 
+def _ranks(v):
+    o = sorted(range(len(v)), key=lambda i: v[i])
+    r = [0.0] * len(v)
+    i = 0
+    while i < len(o):
+        j = i
+        while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[o[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def _rho(x, y):
+    a, b = _ranks(x), _ranks(y)
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    num = sum((p - ma) * (q - mb) for p, q in zip(a, b))
+    den = (sum((p - ma) ** 2 for p in a) * sum((q - mb) ** 2 for q in b)) ** 0.5
+    return num / den if den else 0.0
+
+
+def start_tests(races):
+    """Spearman rank correlation with an exact permutation p-value (two-sided), 10K races only, no cut-offs:
+    km 1 against km 2-5 and early HR, each against the fade (km 6-10 against km 2-5)."""
+    import itertools
+    rows = [m for r, m in races if m["km"] >= 9.5 and m["fade"] is not None and m["early_hr_lt"]
+            and m["km1_vs_km2_5"] is not None]
+    out = [f"## Start tests ({len(rows)} 10K races, Spearman, exact two-sided p)", "",
+           "| Predictor | Outcome | rho | p |", "| --- | --- | --- | --- |"]
+    for lab, key, out_key in (("Km 1 vs km 2–5", "km1_vs_km2_5", "fade"), ("HR km 0–2 % LT", "early_hr_lt", "fade"),
+                              ("Km 1 vs km 2–5", "km1_vs_km2_5", "half_split")):
+        x, y = [m[key] for m in rows], [m[out_key] for m in rows]
+        rho = _rho(x, y)
+        perms = list(itertools.permutations(y))
+        p = sum(abs(_rho(x, list(q))) >= abs(rho) - 1e-12 for q in perms) / len(perms)
+        out.append(f"| {lab} | {'fade (km 6–10 vs km 2–5)' if out_key == 'fade' else '2nd half (contains km 1)'} "
+                   f"| {rho:+.2f} | {p:.3f} |")
+    return out
+
+
 def study():
     races, steady = [], []
     for stem in all_runs():
@@ -401,6 +445,7 @@ def study():
                    f"{r['run']['garmin_summary'].get('elevationGain') or 0:.0f} | {weather_line(r)} | "
                    f"{pct(m['km1_vs_rest'])} | {pct(m['km1_vs_km2_5'])} | {pct(m['half_split'])} | {pct(m['early_hr_lt'], False)} | "
                    f"{hms(m['above_lt_s'])} | {pct(fc['hr_max'] / r['lthr'], False) if fc and fc['hr_max'] and r['lthr'] else ''} |")
+    out += ["", ] + start_tests(races) + [""]
     blown = [(d, l, c) for d, l, c in steady if cm.blown(c)]
     out += ["", f"## Steady climbs ({len(steady)}; {len(blown)} with a blow-up flag)", ""]
     for name, fn, bins in (
