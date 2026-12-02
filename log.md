@@ -137,3 +137,4 @@ updated: 2026-11-29
 2026-12-02 12:53 | edit | Food log 02.12.2026: sämmeli corrected to 60 g (owner); no totals in the day file to recheck | [[2026-12-02-food-log]]
 2026-12-02 12:54 | edit | Hill sprint grade: finding 5 corrected (owner: constant grade above threshold can cause fade); effort as power % FTP (PR #54); second blind verification (Sonnet), finding 4 count wrong and corrected | [[hill-sprint-grade]]
 2026-12-02 13:13 | edit | Hill sprint grade: Falsifier line (cumulative above-threshold fade, uncheckable) per Routine 5 | [[hill-sprint-grade]]
+2026-12-02 13:39 | edit | Formatting checker: design written down for blind verification before any build (not built) | [[formatting-checker-design]]
