@@ -5,6 +5,7 @@ rehearsals. Reads the kept original files (raw/running/garmin/fit/) and the run 
   python scripts/run_analysis.py autopsy <date or activity id>        -> Markdown on stdout
   python scripts/run_analysis.py study                                -> Markdown tables on stdout
   python scripts/run_analysis.py recovery                             -> Markdown tables on stdout (recovery review)
+  python scripts/run_analysis.py hillgrade                            -> Markdown tables on stdout (hill sprint grade)
   python scripts/run_analysis.py rehearse <date or id> <goal h:mm:ss or mm:ss>  -> Markdown on stdout
 
 The pacing rules checked in autopsies and used in rehearsals are in RULES; they come from the blow-up study
@@ -664,6 +665,327 @@ def recovery():
     return "\n".join(out) + "\n"
 
 
+# ---------- hill sprint grade ----------
+# Owner's question (02.12.2026): uphill sprints of 10-30 s should run on 6-8 % ground (coach). Is the real grade
+# steeper, in Zurich and in Sicily (San Vito Lo Capo, 08.-19.06.2026), and does a steeper grade explain the fade over
+# the repeats? Definitions fixed here, before the results were read:
+#   sprint rep   = an active lap of 8-35 s (time or distance step); a session needs 3 or more
+#   hill session = the median grade of its sprint reps (below) is 5 % or more; else a flat sprint session, which
+#                  counts as a comparison only for reps with a pace target of 4:00/km or faster at the fast end
+#                  (sprints, not drills or circuits). Both cut-offs were set after a first pass: 3 % by the
+#                  watch's lap ascent missed two hill sessions and 3 % by measured grade let in two rolling flat
+#                  sessions (3.4-3.5 %, reps on different slopes); no session falls between 3.5 % and 8.9 %
+#   grade        = least-squares slope of barometric altitude against watch distance inside the rep (from 2 s after
+#                  the lap start, to skip the standing start), with the altitude shifted by the sensor lag; the lag
+#                  (0-6 s) is chosen per session as the one that best fits a straight line in all its reps.
+#                  Cross-checks: net rise between lap start and end with and without the lag, and the watch's lap
+#                  ascent. Uncertainty: spread of grade between reps on the same hill on the same day, and between days
+#   hill         = reps whose start points lie within 40 m of each other
+#   fade         = per step (same duration or distance), mean speed of the last third of its reps against the first
+#                  third (at least 1 rep each); the session fade weights steps by reps. Negative = slower
+#   test         = Spearman rho of hill grade against session fade with a permutation p (5000 draws, fixed seed); and
+#                  fade of hill sessions against flat sprint sessions of the same rep length
+
+SPRINT = (8, 35)  # s, active-lap length that counts as a sprint rep
+HILL_GRADE = 0.05
+SAME_HILL = 40.0  # m between rep start points
+LAGS = range(0, 7)  # s, barometric lag candidates
+FLAT_SPRINT = 1000 / 240  # m/s; flat comparison reps need a target of 4:00/km or faster at the fast end
+
+
+def _deg(semi):
+    return semi * 180 / 2 ** 31 if semi is not None else None
+
+
+def _metres(a, b):
+    import math
+    if None in (*a, *b):
+        return None
+    k = math.pi / 180
+    x = (b[1] - a[1]) * k * math.cos((a[0] + b[0]) / 2 * k)
+    return 6371000 * math.hypot(x, (b[0] - a[0]) * k)
+
+
+def _slope(xs, ys):
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    v = sum((x - mx) ** 2 for x in xs)
+    if not v:
+        return None, None
+    b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / v
+    ss = sum((y - my - b * (x - mx)) ** 2 for x, y in zip(xs, ys))
+    return b, ss
+
+
+def sprint_reps(stem, run=None):
+    """Sprint reps of one run from the JSON laps (no FIT decode): list of lap dicts with their index."""
+    run = run or json.loads((RAW / f"{stem}.json").read_text())
+    laps = run.get("fit", {}).get("laps") or []
+    return [(i, l) for i, l in enumerate(laps) if l.get("intensity") in ("active", "interval")
+            and SPRINT[0] <= (l.get("total_timer_time") or 0) <= SPRINT[1] and (l.get("total_distance") or 0) > 0]
+
+
+def _steps(reps):
+    """Group reps into steps: workout step index if there, else rounded length."""
+    g = {}
+    for r in reps:
+        key = r["step"] if r["step"] is not None else ("t", round(r["time"]))
+        g.setdefault(key, []).append(r)
+    return [sorted(v, key=lambda r: r["lap"]) for v in g.values()]
+
+
+def _fade(reps):
+    num = den = 0
+    for s in _steps(reps):
+        if len(s) < 2:
+            continue
+        k = max(1, len(s) // 3)
+        first, last = statistics.mean(r["speed"] for r in s[:k]), statistics.mean(r["speed"] for r in s[-k:])
+        num, den = num + (last / first - 1) * len(s), den + len(s)
+    return num / den if den else None
+
+
+def hill_session(stem):
+    m = messages(stem)
+    laps = m.get("lap_mesgs") or []
+    rec = [(_ts(r["timestamp"]), r.get("distance"), r.get("enhanced_altitude", r.get("altitude")))
+           for r in (m.get("record_mesgs") or []) if r.get("timestamp")]
+    by_t = {round(t): (d, a) for t, d, a in rec}
+    steps = {s.get("message_index"): s for s in (m.get("workout_step_mesgs") or [])}
+    reps = []
+    for i, l in enumerate(laps):
+        t, d = l.get("total_timer_time") or 0, l.get("total_distance") or 0
+        if l.get("intensity") not in ("active", "interval") or not (SPRINT[0] <= t <= SPRINT[1]) or d <= 0:
+            continue
+        t0 = round(_ts(l["start_time"]))
+        t1 = t0 + round(l.get("total_elapsed_time") or t)
+        st = steps.get(l.get("wkt_step_index"))
+        reps.append({"lap": i, "step": l.get("wkt_step_index"), "time": t, "dist": d, "speed": d / t,
+                     "ascent": l.get("total_ascent") or 0, "t0": t0, "t1": t1,
+                     "start": (_deg(l.get("start_position_lat")), _deg(l.get("start_position_long"))),
+                     "lo": st.get("custom_target_speed_low") if st else None,
+                     "hi": st.get("custom_target_speed_high") if st else None})
+
+    def series(r, lag):
+        xs, ys = [], []
+        for t in range(r["t0"] + 2, r["t1"] + 1):
+            d, a = by_t.get(t, (None, None))[0], by_t.get(t + lag, (None, None))[1]
+            if d is not None and a is not None:
+                xs.append(d)
+                ys.append(a)
+        return xs, ys
+
+    def at(t, i):
+        for dt in (0, -1, 1, -2, 2):
+            v = by_t.get(t + dt, (None, None))[i]
+            if v is not None:
+                return v
+        return None
+
+    best = None
+    for lag in LAGS:
+        ss = 0
+        for r in reps:
+            xs, ys = series(r, lag)
+            if len(xs) < 5:
+                continue
+            ss += _slope(xs, ys)[1] or 0
+        if best is None or ss < best[1]:
+            best = (lag, ss)
+    lag = best[0] if best else 0
+    for r in reps:
+        xs, ys = series(r, lag)
+        r["grade"] = _slope(xs, ys)[0] if len(xs) >= 5 else None
+        r["lag"] = lag
+        d0, d1 = at(r["t0"], 0), at(r["t1"], 0)
+        a0, a1, b0, b1 = at(r["t0"], 1), at(r["t1"], 1), at(r["t0"] + lag, 1), at(r["t1"] + lag, 1)
+        span = (d1 - d0) if d0 is not None and d1 is not None and d1 > d0 else None
+        r["net0"] = (a1 - a0) / span if span and None not in (a0, a1) else None
+        r["net_lag"] = (b1 - b0) / span if span and None not in (b0, b1) else None
+        r["lap_grade"] = r["ascent"] / r["dist"]
+        # first and second half of the rep (does the hill steepen higher up?)
+        if len(xs) >= 8:
+            h = len(xs) // 2
+            r["grade_lo"], r["grade_hi"] = _slope(xs[:h], ys[:h])[0], _slope(xs[h:], ys[h:])[0]
+    return reps
+
+
+def _hills(sessions):
+    """Assign a hill label to each rep by start point (within SAME_HILL m of the hill's first rep)."""
+    centres = []
+    for s in sessions:
+        for r in s["reps"]:
+            for k, c in enumerate(centres):
+                dist = _metres(c, r["start"])
+                if dist is not None and dist <= SAME_HILL:
+                    r["hill"] = k
+                    break
+            else:
+                r["hill"] = len(centres) if r["start"][0] is not None else None
+                if r["start"][0] is not None:
+                    centres.append(r["start"])
+    return centres
+
+
+def _place(name):
+    n = name.lower()
+    return "Sicily" if "san vito" in n else ("Zurich" if "zurich" in n or "zürich" in n else name.split(" - ")[0])
+
+
+def hillgrade():
+    import random
+    hill_s, flat_s = [], []
+    for stem in all_runs():
+        run = json.loads((RAW / f"{stem}.json").read_text())
+        sr = sprint_reps(stem, run)
+        if len(sr) < 3:
+            continue
+        s = {"stem": stem, "date": run["date"], "name": run["name"], "place": _place(run["name"])}
+        s["reps"] = hill_session(stem)
+        gr = [r["grade"] for r in s["reps"] if r.get("grade") is not None]
+        if gr and statistics.median(gr) >= HILL_GRADE:
+            hill_s.append(s)
+        else:
+            # flat comparison: only reps with a pace target from the workout (drills, circuits and strides without
+            # a target are left out)
+            s["reps"] = [r for r in s["reps"] if r.get("hi") and r["hi"] >= FLAT_SPRINT]
+            if len(s["reps"]) < 3:
+                continue
+            flat_s.append(s)
+        s["fade"] = _fade(s["reps"])
+        s["per_step"] = max(len(g) for g in _steps(s["reps"])) if s["reps"] else 0
+        import weather as wm
+        w = wm.analysis_weather(RAW / "weather", stem) or {}
+        t = [(w.get(k) or {}).get("temperature_2m") for k in ("start", "end")]
+        t = [x for x in t if x is not None]
+        s["air"] = statistics.mean(t) if t else None
+    _hills(hill_s)
+    pc = lambda x: f"{100 * x:.1f}" if x is not None else ""  # noqa: E731
+    out = [f"## Hill sprint sessions ({len(hill_s)}; reps of {SPRINT[0]}–{SPRINT[1]} s)", "",
+           "| Date | Place | Session | Hill | Reps | Rep length | Lag s | Grade % (median) | Spread between reps (SD) | "
+           "Net rise, lag % | Net rise, no lag % | Watch lap ascent % | Lower half % | Upper half % | Reps in plan band | "
+           "Most reps per step | Air °C | Fade % |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for s in hill_s:
+        g = [r for r in s["reps"] if r.get("grade") is not None]
+        if not g:
+            continue
+        hills = sorted({r["hill"] for r in g if r.get("hill") is not None})
+        med = lambda k: statistics.median([r[k] for r in g if r.get(k) is not None]) if any(r.get(k) is not None for r in g) else None  # noqa: E731,E501
+        sd = statistics.stdev([r["grade"] for r in g]) if len(g) > 1 else None
+        band = [r for r in g if r.get("lo")]
+        inb = sum(r["lo"] <= r["speed"] <= r["hi"] for r in band)
+        lens = sorted({round(r["time"]) for r in g})
+        s["grade"] = med("grade")
+        out.append(f"| {ddmm(s['date'])} | {s['place']} | {s['name'].split(' - ')[-1]} | "
+                   f"{','.join(chr(65 + h) for h in hills)} | {len(g)} | {lens[0]}–{lens[-1]} s | {g[0]['lag']} | "
+                   f"{pc(s['grade'])} | {pc(sd)} | {pc(med('net_lag'))} | {pc(med('net0'))} | {pc(med('lap_grade'))} | "
+                   f"{pc(med('grade_lo'))} | {pc(med('grade_hi'))} | "
+                   f"{f'{inb} of {len(band)}' if band else ''} | {s['per_step']} | "
+                   f"{f"{s['air']:.0f}" if s['air'] is not None else ''} | {pc(s['fade'])} |")
+    # per hill across days
+    out += ["", "## Per hill, across days", "", "| Hill | Place | Days | Reps | Grade % (median of reps) | "
+            "Day medians, range % | SD between days | SD between reps, same day (pooled) |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    allr = [(s, r) for s in hill_s for r in s["reps"] if r.get("grade") is not None and r.get("hill") is not None]
+    for h in sorted({r["hill"] for _, r in allr}):
+        rs = [(s, r) for s, r in allr if r["hill"] == h]
+        days = {}
+        for s, r in rs:
+            days.setdefault(s["date"], []).append(r["grade"])
+        dm = [statistics.median(v) for v in days.values()]
+        within = [x - statistics.mean(v) for v in days.values() if len(v) > 1 for x in v]
+        dof = sum(len(v) - 1 for v in days.values() if len(v) > 1)
+        pooled = (sum(x * x for x in within) / dof) ** 0.5 if dof else None
+        out.append(f"| {chr(65 + h)} | {rs[0][0]['place']} | {len(days)} | {len(rs)} | "
+                   f"{pc(statistics.median(r['grade'] for _, r in rs))} | {pc(min(dm))}–{pc(max(dm))} | "
+                   f"{pc(statistics.stdev(dm)) if len(dm) > 1 else ''} | {pc(pooled)} |")
+    # share of reps in the coach's band
+    gs = [r["grade"] for _, r in allr]
+    for place in sorted({s["place"] for s, _ in allr}):
+        v = [r["grade"] for s, r in allr if s["place"] == place]
+        out.append("")
+        band = [r for s, r in allr if s["place"] == place and r.get("lo")]
+        out.append(f"{place}: {len(v)} reps; below 6 %: {sum(x < .06 for x in v)}; 6–8 %: "
+                   f"{sum(.06 <= x <= .08 for x in v)}; above 8 %: {sum(x > .08 for x in v)}; "
+                   f"above 10 %: {sum(x > .10 for x in v)}. Reps with a pace target: {len(band)}; in the band: "
+                   f"{sum(r['lo'] <= r['speed'] <= r['hi'] for r in band)}; slower: "
+                   f"{sum(r['speed'] < r['lo'] for r in band)}; faster: {sum(r['speed'] > r['hi'] for r in band)}; "
+                   f"targets {', '.join(sorted({hms(1000 / r['hi']) + '–' + hms(1000 / r['lo']) for r in band}))}")
+    out.append(f"All: {len(gs)} reps")
+    c7 = cm.cost(0.07)
+    out += ["", "Energy cost per metre against 7 % (middle of the coach's 6–8 %), Minetti et al. 2002 (steady running; "
+            "a rule of thumb for sprints): " + "; ".join(
+                f"{place} {pc(statistics.median(v))} % → {100 * (cm.cost(statistics.median(v)) / c7 - 1):+.0f} %"
+                for place in sorted({s['place'] for s, _ in allr})
+                for v in [[r['grade'] for s2, r in allr if s2['place'] == place]])]
+    # sessions that used two hills: same rep length, speed on the steeper hill against the flatter one
+    out += ["", "## Sessions on two hills (same rep length; speed in m/s, rep number in brackets)", "",
+            "| Date | Rep length | Flatter hill | Reps | Steeper hill | Reps | Steeper against flatter (means) |",
+            "| --- | --- | --- | --- | --- | --- | --- |"]
+    hill_grade = {}
+    for _, r in allr:
+        hill_grade.setdefault(r["hill"], []).append(r["grade"])
+    hill_grade = {h: statistics.median(v) for h, v in hill_grade.items()}
+    zh = sorted((h for h in hill_grade if any(r["hill"] == h and s["place"] == "Zurich" for s, r in allr)),
+                key=lambda h: hill_grade[h])
+    if len(zh) == 2:
+        g0, g1 = hill_grade[zh[0]], hill_grade[zh[1]]
+        out.insert(len(out) - 2, f"Cost model: {pc(g1)} % against {pc(g0)} % costs "
+                   f"{100 * (cm.cost(g1) / cm.cost(g0) - 1):+.1f} % per metre.\n")
+    for s in hill_s:
+        hs = sorted({r.get("hill") for r in s["reps"] if r.get("hill") is not None}, key=lambda h: hill_grade[h])
+        if len(hs) != 2:
+            continue
+        for ln in sorted({round(r["time"]) for r in s["reps"]}):
+            a, b = ([(k, r["speed"]) for k, r in enumerate(s["reps"]) if r.get("hill") == h
+                     and round(r["time"]) == ln] for h in hs)
+            if a and b:
+                fmt = lambda v: ", ".join(f"{x:.2f} (#{k + 1})" for k, x in v)  # noqa: E731
+                d = statistics.mean(x for _, x in b) / statistics.mean(x for _, x in a) - 1
+                out.append(f"| {ddmm(s['date'])} | {ln} s | {chr(65 + hs[0])} | {fmt(a)} | {chr(65 + hs[1])} | "
+                           f"{fmt(b)} | {100 * d:+.1f} % |")
+    # tests
+    rows = [s for s in hill_s if s.get("grade") is not None and s["fade"] is not None]
+    x, y = [s["grade"] for s in rows], [s["fade"] for s in rows]
+    rho, p = _perm_spearman(x, y)
+    out += ["", "## Grade against fade", "", "| Test | n | Result | p |", "| --- | --- | --- | --- |",
+            f"| Hill sessions: grade against fade (Spearman) | {len(rows)} | rho {rho:+.2f} | {p:.3f} |"]
+    zs = [s for s in rows if s["place"] in ("Zurich", "Sicily")]
+    r_, p_ = _perm_spearman([s["grade"] for s in zs], [s["fade"] for s in zs])
+    out.append(f"| Zurich and Sicily only: grade against fade (Spearman) | {len(zs)} | rho {r_:+.2f} | {p_:.3f} |")
+    loo = [_spearman([s["grade"] for j, s in enumerate(rows) if j != k], [s["fade"] for j, s in enumerate(rows) if j != k])
+           for k in range(len(rows))]
+    out.append(f"| Same, leaving out one session at a time | {len(rows) - 1} | rho {min(loo):+.2f} to {max(loo):+.2f} | |")
+    hf = [s["fade"] for s in hill_s if s["fade"] is not None]
+    ff = [s["fade"] for s in flat_s if s["fade"] is not None]
+    obs = statistics.median(hf) - statistics.median(ff)
+    pool, rnd, hits = hf + ff, random.Random(1), 0
+    for _ in range(5000):
+        rnd.shuffle(pool)
+        hits += abs(statistics.median(pool[:len(hf)]) - statistics.median(pool[len(hf):])) >= abs(obs) - 1e-12
+    out.append(f"| Fade, hill sessions against flat sprint sessions (median) | {len(hf)} vs {len(ff)} | "
+               f"{pc(statistics.median(hf))} % vs {pc(statistics.median(ff))} % | {(hits + 1) / 5001:.3f} |")
+    for lab, key in (("air temperature", "air"), ("most reps per step", "per_step")):
+        v = [s for s in rows if s.get(key) is not None]
+        r_, p_ = _perm_spearman([s[key] for s in v], [s["fade"] for s in v])
+        out.append(f"| Hill sessions: {lab} against fade (Spearman) | {len(v)} | rho {r_:+.2f} | {p_:.3f} |")
+        r_, p_ = _perm_spearman([s[key] for s in v], [s["grade"] for s in v])
+        out.append(f"| Hill sessions: {lab} against grade (Spearman) | {len(v)} | rho {r_:+.2f} | {p_:.3f} |")
+    for lab, sel in (("steeper half of hill sessions", lambda s: s["grade"] >= statistics.median(x)),
+                     ("flatter half", lambda s: s["grade"] < statistics.median(x))):
+        v = [s["fade"] for s in rows if sel(s)]
+        out.append(f"| Fade, {lab} (median) | {len(v)} | {pc(statistics.median(v))} % | |")
+    out += ["", "## Flat sprint sessions with a pace target (comparison)", "",
+            "| Date | Session | Reps | Rep length | Most reps per step | Target, fast end | Air °C | Fade % |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for s in flat_s:
+        lens = sorted({round(r["time"]) for r in s["reps"]})
+        out.append(f"| {ddmm(s['date'])} | {s['name']} | {len(s['reps'])} | {lens[0]}–{lens[-1]} s | {s['per_step']} | "
+                   f"{hms(1000 / max(r['hi'] for r in s['reps']))} | "
+                   f"{f"{s['air']:.0f}" if s['air'] is not None else ''} | {pc(s['fade'])} |")
+    # rep-level: within each hill session, does a rep's grade (noise around the hill) track its speed?
+    return "\n".join(out) + "\n"
+
+
 # ---------- rehearsal ----------
 
 UP_PER_PCT = 0.033    # planning: +3.3 % time per 1 % uphill (your Rotseelauf 29.08.2026 climbs, a well-paced race)
@@ -748,6 +1070,8 @@ if __name__ == "__main__":
         print(study())
     elif cmd == "recovery":
         print(recovery())
+    elif cmd == "hillgrade":
+        print(hillgrade())
     elif cmd == "rehearse":
         print(rehearse(sys.argv[2], sys.argv[3], " ".join(sys.argv[4:]) or None))
     else:
