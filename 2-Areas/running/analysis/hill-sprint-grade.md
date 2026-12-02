@@ -30,6 +30,8 @@ How steep your uphill sprints (10–30 s reps) really are, against the coach's 6
 
 How sure: high for findings 1–2 (127 reps, error well below the gap; not checked against a terrain model). Low for 3 (the cost model is for steady running, and nothing in the data shows the coach's paces assumed 6–8 %) and 4 (5 sessions, 3 with a single steep rep, order confounded). Low for 5–6: 15 hill sessions, the tests were not set in advance (the power test was added after your objection), heat cannot be separated from grade in so few sessions, and the hill-against-flat effort result is confounded with session type (mostly 10 s strides on the flat) and partly circular.
 
+Falsifier: steady above-threshold effort causing cumulative fade over the repeats, not grade: checked, uncheckable. Against it, flat sessions of 20–30 s reps at `84 %` FTP faded as much as hill sessions at `141 %` (`4` sessions), and effort did not track the fade between hill sessions (ρ = `+0.07`, `15`); neither result has the power to rule it out (finding 5).
+
 ## Sessions
 Grade = slope of barometric altitude against watch distance inside the rep. Fade = last third of a step's reps against the first third (negative = slower). Air = mean of start and end (Sicily: watch temperature, see [[blowup-study]]).
 
