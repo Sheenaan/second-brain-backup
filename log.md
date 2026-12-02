@@ -134,3 +134,4 @@ updated: 2026-11-29
 2026-12-02 12:50 | edit | Food log 02.12.2026: blueberries x2 (snack); carrots 100 g (half of 200 g bag), sämmeli, 6 leftover nuggets (lunch); photo saved to raw/attachments; no photo to-dos open | [[2026-12-02-food-log]]
 2026-12-02 12:52 | edit | Food log 02.12.2026: added a bit of spinach to lunch (as stated, no quantity) | [[2026-12-02-food-log]]
 2026-12-02 12:53 | edit | Food log 02.12.2026: sämmeli corrected to 60 g (owner); no totals in the day file to recheck | [[2026-12-02-food-log]]
+2026-12-02 12:54 | edit | Hill sprint grade: finding 5 corrected (owner: constant grade above threshold can cause fade); effort as power % FTP (PR #54); second blind verification (Sonnet), finding 4 count wrong and corrected | [[hill-sprint-grade]]
