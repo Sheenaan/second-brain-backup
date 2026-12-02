@@ -4,6 +4,7 @@ rehearsals. Reads the kept original files (raw/running/garmin/fit/) and the run 
 
   python scripts/run_analysis.py autopsy <date or activity id>        -> Markdown on stdout
   python scripts/run_analysis.py study                                -> Markdown tables on stdout
+  python scripts/run_analysis.py recovery                             -> Markdown tables on stdout (recovery review)
   python scripts/run_analysis.py rehearse <date or id> <goal h:mm:ss or mm:ss>  -> Markdown on stdout
 
 The pacing rules checked in autopsies and used in rehearsals are in RULES; they come from the blow-up study
@@ -421,6 +422,200 @@ def study():
     return "\n".join(out)
 
 
+# ---------- recovery review ----------
+# Owner's hypothesis (02.12.2026): after sprints and uphill efforts he pushes too hard, blows out, and the recovery
+# that follows is too slow. Definitions are fixed here, before the results were read:
+#   pair       = an active lap with a pace target followed by a recovery lap with a pace target (workout steps)
+#   kind       = hill if the session's reps of that step mostly climb 3 % or more; short if 30 s or 200 m or less;
+#                else interval
+#   over plan  = the rep ran faster than the fast end of its target; in band = within the target
+#   at LT      = the rep's maximum HR reached the LT HR stored in the file
+#   recovery   = lap speed against the middle of its target band; HR at the end of the recovery lap in % of LT HR
+#   comparison = inside one session and one rep step (same plan, day and course), with a linear trend over the
+#                rep number removed (fatigue and HR drift); sessions with at least 4 pairs; sign-flip test over
+#                the per-session differences (5000 draws, fixed seed)
+
+REC_SLOW = 1.5  # m/s; below this counts as walking or standing
+
+
+def _ts(t):
+    return t.timestamp() if hasattr(t, "timestamp") else t
+
+
+def recovery_pairs(stem):
+    """Rep -> recovery pairs of one run, with plan targets, speeds and HR."""
+    import bisect
+    run = json.loads((RAW / f"{stem}.json").read_text())
+    m = messages(stem)
+    lthr = ((m.get("zones_target_mesgs") or [{}])[0]).get("threshold_heart_rate")
+    laps = m.get("lap_mesgs") or []
+    steps = {s.get("message_index"): s for s in (m.get("workout_step_mesgs") or [])}
+    rec = [(_ts(r["timestamp"]), r.get("enhanced_speed", r.get("speed")), r.get("heart_rate"))
+           for r in (m.get("record_mesgs") or []) if r.get("timestamp")]
+    ts = [r[0] for r in rec]
+
+    def hr_at(t):
+        i = bisect.bisect_right(ts, t) - 1
+        for j in range(i, max(-1, i - 10), -1):
+            if rec[j][2]:
+                return rec[j][2]
+        return None
+
+    out = []
+    for i in range(len(laps) - 1):
+        e, r = laps[i], laps[i + 1]
+        if e.get("intensity") not in ("active", "interval") or r.get("intensity") != "recovery":
+            continue
+        se, sr = steps.get(e.get("wkt_step_index")), steps.get(r.get("wkt_step_index"))
+        if not (se and sr and se.get("custom_target_speed_high") and sr.get("custom_target_speed_low")):
+            continue
+        ed, et = e.get("total_distance") or 0, e.get("total_timer_time") or 0
+        rd, rt = r.get("total_distance") or 0, r.get("total_timer_time") or 0
+        if et < 5 or rt < 10 or ed <= 0:
+            continue
+        r0 = _ts(r["start_time"])
+        r1 = r0 + (r.get("total_elapsed_time") or 0)
+        a, b = bisect.bisect_left(ts, r0), bisect.bisect_right(ts, r1)
+        sp = [x[1] for x in rec[a:b] if x[1] is not None]
+        p = {"stem": stem, "lap": i, "step": e.get("wkt_step_index"), "lthr": lthr,
+             "e_dist": ed, "e_time": et, "e_speed": ed / et, "e_gain": e.get("total_ascent") or 0,
+             "e_max": e.get("max_heart_rate"), "e_lo": se["custom_target_speed_low"],
+             "e_hi": se["custom_target_speed_high"],
+             "r_speed": rd / rt, "r_lo": sr["custom_target_speed_low"], "r_hi": sr["custom_target_speed_high"],
+             "r_hr_end": hr_at(r1), "r_slow": sum(s < REC_SLOW for s in sp) / len(sp) if sp else None}
+        n = laps[i + 2] if i + 2 < len(laps) else None
+        if n and n.get("wkt_step_index") == e.get("wkt_step_index") and n.get("total_timer_time"):
+            p["n_speed"] = (n.get("total_distance") or 0) / n["total_timer_time"]
+        out.append(p)
+    return out
+
+
+def _detrend(ys):
+    xs = list(range(len(ys)))
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    v = sum((x - mx) ** 2 for x in xs)
+    b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / v if v else 0
+    return [y - my - b * (x - mx) for x, y in zip(xs, ys)]
+
+
+def _within(groups, cls, yf):
+    """Per-session mean difference (class True minus False) of detrended y; sign-flip p over sessions."""
+    import random
+    diffs, n_t, n_f = [], 0, 0
+    for g in groups:
+        v = [(cls(p), yf(p)) for p in g]
+        v = [(c, y) for c, y in v if c is not None and y is not None]
+        if len(v) < 4 or all(c for c, _ in v) or not any(c for c, _ in v):
+            continue
+        ys = _detrend([y for _, y in v])
+        t = [y for (c, _), y in zip(v, ys) if c]
+        f = [y for (c, _), y in zip(v, ys) if not c]
+        diffs.append(statistics.mean(t) - statistics.mean(f))
+        n_t, n_f = n_t + len(t), n_f + len(f)
+    if len(diffs) < 3:
+        return None
+    obs = statistics.mean(diffs)
+    rnd, hits = random.Random(1), 0
+    for _ in range(5000):
+        hits += abs(statistics.mean([d * rnd.choice((1, -1)) for d in diffs])) >= abs(obs) - 1e-12
+    return {"diff": obs, "sessions": len(diffs), "neg": sum(d < 0 for d in diffs), "n_t": n_t, "n_f": n_f,
+            "p": (hits + 1) / 5001}
+
+
+def _spearman(x, y):
+    def rank(v):
+        o = sorted(range(len(v)), key=lambda i: v[i])
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[o[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    a, b = rank(x), rank(y)
+    ma, mb = statistics.mean(a), statistics.mean(b)
+    num = sum((p - ma) * (q - mb) for p, q in zip(a, b))
+    den = (sum((p - ma) ** 2 for p in a) * sum((q - mb) ** 2 for q in b)) ** 0.5
+    return num / den if den else 0.0
+
+
+def _perm_spearman(x, y):
+    import random
+    obs, rnd, hits = _spearman(x, y), random.Random(1), 0
+    for _ in range(5000):
+        hits += abs(_spearman(x, rnd.sample(y, len(y)))) >= abs(obs) - 1e-12
+    return obs, (hits + 1) / 5001
+
+
+def recovery():
+    pairs, steady = [], []
+    for stem in all_runs():
+        pairs += recovery_pairs(stem)
+        r = load(stem)
+        steady += [(r["lthr"], c) for c in r["climbs"] if not c["warmup"] and c.get("lap_context") == "steady"]
+    groups = {}
+    for p in pairs:
+        groups.setdefault((p["stem"], p["step"]), []).append(p)
+    for g in groups.values():
+        hill = sum(p["e_gain"] / p["e_dist"] >= 0.03 for p in g) > len(g) / 2
+        kind = "hill" if hill else ("short" if statistics.median(p["e_time"] for p in g) <= 30
+                                    or statistics.median(p["e_dist"] for p in g) <= 200 else "interval")
+        for p in g:
+            p["kind"] = kind
+    over = lambda p: True if p["e_speed"] > p["e_hi"] else (False if p["e_speed"] >= p["e_lo"] else None)  # noqa
+    at_lt = lambda p: p["e_max"] >= p["lthr"] if p["e_max"] and p["lthr"] else None  # noqa: E731
+    r_pace = lambda p: p["r_speed"] / ((p["r_lo"] + p["r_hi"]) / 2)  # noqa: E731
+    r_hr = lambda p: p["r_hr_end"] / p["lthr"] if p["r_hr_end"] and p["lthr"] else None  # noqa: E731
+    kinds = ("hill", "short", "interval")
+    out = [f"## Planned recoveries ({len(pairs)} rep → recovery pairs in {len({p['stem'] for p in pairs})} sessions)",
+           "", "| Kind | Pairs | Sessions | Reps over plan | Reps at LT HR | Recovery slower than plan | "
+           "Median recovery pace | Plan, slow end | Time below 1.5 m/s |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for k in kinds:
+        g = [p for p in pairs if p["kind"] == k]
+        if not g:
+            continue
+        slow = sum(p["r_speed"] < p["r_lo"] for p in g)
+        out.append(f"| {k} | {len(g)} | {len({p['stem'] for p in g})} | {sum(p['e_speed'] > p['e_hi'] for p in g)} | "
+                   f"{sum(bool(at_lt(p)) for p in g)} | {slow} ({100 * slow / len(g):.0f} %) | "
+                   f"{hms(statistics.median(1000 / p['r_speed'] for p in g))} | "
+                   f"{hms(statistics.median(1000 / p['r_lo'] for p in g))} | "
+                   f"{100 * statistics.median(p['r_slow'] for p in g if p['r_slow'] is not None):.0f} % |")
+    out += ["", "## Same session, rep number trend removed", "",
+            "| Kind | Rep class | Measure | Sessions | Reps (class vs rest) | Difference | Sessions with a negative difference | p |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for k in kinds + ("all",):
+        gs = [[p for p in g if p["kind"] == k or k == "all"] for g in groups.values()]
+        gs = [sorted(g, key=lambda p: p["lap"]) for g in gs if g]
+        for cname, cls in (("over plan vs in band", over), ("at LT HR vs below", at_lt)):
+            for mname, yf in (("recovery pace vs plan mid", r_pace), ("HR at end of recovery, % LT", r_hr)):
+                res = _within(gs, cls, yf)
+                if res:
+                    out.append(f"| {k} | {cname} | {mname} | {res['sessions']} | {res['n_t']} vs {res['n_f']} | "
+                               f"{100 * res['diff']:+.1f} pp | {res['neg']} | {res['p']:.3f} |")
+    nx = [p for p in pairs if p["kind"] != "hill" and p.get("n_speed")]
+    out += ["", "## Next rep after an over-plan rep (short and interval)", "", "| This rep | Next over plan | "
+            "Next in band | Next below plan |", "| --- | --- | --- | --- |"]
+    for name, sel in (("over plan", lambda p: p["e_speed"] > p["e_hi"]),
+                      ("in band", lambda p: p["e_lo"] <= p["e_speed"] <= p["e_hi"]),
+                      ("below plan", lambda p: p["e_speed"] < p["e_lo"])):
+        g = [p for p in nx if sel(p)]
+        if g:
+            c = [sum(p["n_speed"] > p["e_hi"] for p in g), sum(p["e_lo"] <= p["n_speed"] <= p["e_hi"] for p in g),
+                 sum(p["n_speed"] < p["e_lo"] for p in g)]
+            out.append(f"| {name} ({len(g)}) | " + " | ".join(f"{x} ({100 * x / len(g):.0f} %)" for x in c) + " |")
+    out += ["", f"## Steady climbs: HR peak against the pace after ({len(steady)} climbs)", "",
+            "| Measure after the climb | Climbs | Spearman rho | p |", "| --- | --- | --- | --- |"]
+    for name, a, b in (("500 m after vs 500 m before", "gap_after_s_per_km", "gap_before_s_per_km"),
+                       ("2 km after vs 1 km before", "pace_2km_after_s_per_km", "pace_1km_before_s_per_km")):
+        xy = [(c["hr_max"] / l, c[a] / c[b] - 1) for l, c in steady if l and c["hr_max"] and c.get(a) and c.get(b)]
+        rho, p = _perm_spearman([x for x, _ in xy], [y for _, y in xy])
+        out.append(f"| {name} | {len(xy)} | {rho:+.2f} | {p:.3f} |")
+    return "\n".join(out) + "\n"
+
+
 # ---------- rehearsal ----------
 
 UP_PER_PCT = 0.033    # planning: +3.3 % time per 1 % uphill (your Rotseelauf 29.08.2026 climbs, a well-paced race)
@@ -503,6 +698,8 @@ if __name__ == "__main__":
         print(autopsy(sys.argv[2]))
     elif cmd == "study":
         print(study())
+    elif cmd == "recovery":
+        print(recovery())
     elif cmd == "rehearse":
         print(rehearse(sys.argv[2], sys.argv[3], " ".join(sys.argv[4:]) or None))
     else:
