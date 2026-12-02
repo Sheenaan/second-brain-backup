@@ -1,0 +1,223 @@
+---
+type: output
+owner: claude
+created: 2026-12-02
+updated: 2026-12-02
+tags: []
+source: ""
+publish: false
+draft: false
+---
+# Warhammer 40k player profiling: design for review
+
+Proposed structure for turning a Discord stream from an elite Warhammer 40k server (delivered by Apify), event reports and meta analyses into weighted player profiles and weighted advice. **Design only: nothing built, nothing ingested.** Apify details, the decay mechanism and the data-source permission are open and are decided separately.
+
+## Goal
+
+- **Profile every player:** Discord tag ↔ real name ↔ event results ↔ armies played ↔ what they say about the game.
+- **Weight every player** from tournament results (quantitative) and the owner's judgement (qualitative), *per faction*, so that a player's advice on their own army counts more.
+- **Compile advice** on faction, list archetype, deployment ("disposition") and matchups, each with a weight, its evidence and a confidence level.
+- **Show gaps honestly:** cells with no or weak evidence are listed as gaps, never filled by inference.
+- **Leave a hook for decay** (fading), with the mechanism decided later.
+- **Keep token cost low:** deterministic work in scripts, bulk tagging on the cheapest model.
+
+## Proposed design
+
+### 1. Three layers, three places
+
+```
+raw/warhammer/                  immutable, not on site
+├── discord/<channel>/YYYY-MM-DD.jsonl.gz
+├── events/<event-slug>.json
+└── meta/<source>-YYYY-MM-DD.<ext>
+data/warhammer/                 script state, not on site
+├── players.yaml                identity map + owner scores
+├── results.csv                 normalised game results
+├── ratings.csv                 computed, per player×faction
+├── triage/YYYY-MM-DD.jsonl     cheap-model tags per message
+└── advice.jsonl                one record per claim
+3-Resources/warhammer-40k/      wiki, on site
+├── warhammer-40k-moc.md
+├── factions/<faction>.md       playstyle + advice tables
+├── players/<player-id>.md      draft: true (off site)
+├── advice-gaps.md              coverage matrix
+└── <source notes>              event reports, meta analyses
+```
+
+- **raw/** follows hard rule 2: Apify files, event reports and meta analyses are saved unchanged and never edited.
+- **data/** is new: machine-readable state that scripts read and write and the owner edits (`players.yaml`). It must be excluded from the site in `site/quartz.config.ts` and `site/build.sh`, like `raw/`. *Structural change:* new top-level folder, site config, lint config.
+- **3-Resources/warhammer-40k/** holds only rendered, readable notes. Faction notes (~25) and player notes justify the `factions/` and `players/` type subfolders under the ≥10-notes rule.
+- **No note per advice item:** advice is a record in `advice.jsonl`, rendered as tables into faction notes. Thousands of one-line notes would swamp MOCs, the lint and the 300-note embedding trigger.
+
+### 2. Note and record types
+
+- **Player profile** (`type: player`, new, `draft: true`): Discord tag, aliases, factions played with game counts, rating per faction, last seen, links to the advice records they back. *Real name and owner scores stay in `players.yaml`*; profiles are hidden from the site because results can re-identify a tag (see Privacy).
+- **Faction note** (`type: faction`, new): playstyle summary (model-written, cites records), advice tables by scope (archetype, deployment, matchups), gaps for that faction, current rules version.
+- **Source note** (`type: source`, existing): one per event report or meta analysis.
+- **Advice record** (JSONL, not a note): `id`, `faction`, `scope` (faction / archetype / deployment / matchup / mission), `target` (archetype name or opposing faction), `claim` (paraphrase, one sentence), `stance` (do / avoid / depends-on), `evidence[]` (source type, message or event id, player id, `observed_at`, `rules_version`), `support` (computed), `n_players`, `contradicted_by[]`, `confidence`.
+- Two new `type:` values require `TYPES` in `scripts/vault_lint.py` and CLAUDE.md to be updated.
+
+### 3. Identity mapping
+
+- **Key:** a stable internal `player_id` (slug), never the Discord tag, because tags change.
+- **Linking by script** on exact keys only: Discord user id (stable, from Apify), tournament-platform player id where event reports carry one.
+- **Fuzzy matches** (tag ≈ name on a results list) are *proposed* by a model with the evidence and confirmed by the owner in `players.yaml`. Unconfirmed links never feed the weight.
+- **Fields:** `discord_ids[]`, `tags[]` with dates, `real_name`, `platform_ids{}`, `factions` (derived), `owner_score{}`, `confirmed_by`, `confirmed_on`.
+
+### 4. Weighting model
+
+**Quantitative (Q), per player × faction**
+- Preferred: a **Glicko-2 rating** from game-level results (round pairings in event reports). It adjusts for opponent strength and carries a rating deviation (RD) that grows with inactivity, which doubles as uncertainty.
+- Faction-specific rating by **shrinkage:** `R_faction` is a separate Glicko-2 rating computed only from the player's games with that faction; `R_pf = w·R_faction + (1−w)·R_overall`, `w = n/(n+k)`, `n` = games with that faction, `k` to be set (e.g. `10`). A strong player on a new army is trusted partly, not fully. *Alternative to test:* weight by the two RDs instead of `n`, since RD already measures uncertainty.
+- Fallback when only placings exist: percentile finish × field-strength factor (mean rating of the field). Flagged as lower confidence.
+
+**Qualitative (S), set by the owner**
+- Two or three dimensions on a 1–5 scale with written anchors (proposal: *rules accuracy*, *depth of reasoning*, *track record*). Optional per-faction override.
+- Missing S = neutral (`3`), flagged; never invented.
+
+**Combined player weight**
+- `W_pf = α·pct(R_pf) + (1−α)·(S−1)/4`, both on 0–1; `α` set by the owner (proposal `0.6`).
+- **Confidence is kept separate from weight:** a high weight with high RD or few games is shown as "strong but uncertain", not blended away.
+
+**Advice support**
+- `support = Σ W_pf(author, claim faction) × decay(evidence)`, summed over distinct players: each player counts once per claim (their most recent evidence), so one prolific poster cannot dominate.
+- Event reports and meta analyses enter as evidence with a fixed source weight set by the owner.
+- **Confidence label** from rules, not judgement, checked in this order; the first match wins, so every record gets exactly one label:
+  1. `gap`: no evidence.
+  2. `contested`: weighted contradiction ≥ `70 %` of support.
+  3. `high`: ≥ `3` distinct *qualified* players (W ≥ `0.6`, ≥ `10` games with that faction, Glicko RD ≤ `100`), or ≥ `2` qualified players plus a results-data match.
+  4. `moderate`: ≥ `2` distinct players of any weight, or `1` qualified player plus a results-data match.
+  5. `low`: everything else.
+- Thresholds are proposals, to be tuned on real data.
+
+### 5. Gaps
+
+- `advice-gaps.md` holds a **coverage matrix** (faction × scope, and faction × faction for matchups) with each cell's best confidence level.
+- Cells marked `gap` or `low` are listed explicitly. No model fills them.
+
+### 6. Decay hook (mechanism decided later)
+
+- Every evidence item stores `observed_at` and `rules_version` (balance dataslate / points update / codex in force at the time).
+- Decay is a function applied at scoring time (`decay(evidence) = 1.0` until decided), so changing the mechanism never rewrites stored records.
+- Candidates for the later discussion: time half-life; step down at each balance update; hybrid. In 40k the step model likely matters more than calendar age, because points and dataslate changes invalidate advice at once.
+- Player weights decay separately through Glicko RD growth.
+
+### 7. Script work vs model work
+
+```
+Scripts (deterministic)
+├── fetch Apify dataset → raw/ (GitHub Action)
+├── dedupe, rebuild reply threads
+├── prefilter: bots, emoji, links-only, <20 chars
+├── import event results → results.csv
+├── identity linking on exact keys
+├── ratings, weights, support, confidence
+├── decay, coverage matrix
+└── render faction/player notes from data/
+Haiku (bulk, batched)
+└── triage: relevant? faction, scope, archetype
+Sonnet (small share)
+├── extract claims from relevant threads
+├── merge near-duplicate claims
+├── propose fuzzy identity links
+└── faction playstyle summaries
+Owner
+└── confirm links, set S scores, α, thresholds
+```
+
+### 8. Token-cost estimate (assumed volumes, to replace with real ones)
+
+- **Assumption:** 25 faction channels, 40 messages each per day = `1,000` messages/day, ~`40` tokens each.
+- **Prefilter** removes ~`50 %` (assumed): `500` messages to triage.
+- **Haiku triage** in batches of `100`: ~`5,000` input + `1,000` output tokens per batch → ~`25,000` in / `5,000` out per day.
+- **Sonnet extraction** on ~`15 %` of triaged messages with thread context: ~`75` messages, ~`15,000` in / `3,000` out per day.
+- **Total** roughly `1.2 M` input and `0.25 M` output tokens per month, plus a one-off backfill of the channel history. *CHF not computed: price list not checked.* The Anthropic Message Batches API (asynchronous, discounted) fits this workload if it runs on the API rather than in Claude threads.
+- **Lever:** run weekly, not daily; Sonnet only on threads Haiku marks relevant; summaries regenerated only for factions with new records.
+
+### 9. Privacy and permissions
+
+- **Data source permission first.** Most Apify Discord actors log in with a user token, which Discord's terms treat as a self-bot. Project rule: no Discord scrapers or self-bots; Discord ingestion goes through an admin-approved bot or manual flags. **Confirm the server admins approve the export before anything is ingested.**
+- **Personal data:** real names linked to handles, results and opinions is profiling of identifiable people (Swiss FADP; GDPR for EU members). Keeping it strictly private and minimal is the safe default. *Not legal advice.*
+- **Off the site:** `raw/`, `data/` (real names, owner scores) stay out of the site build. Player notes on the site show the Discord tag only. The GitHub repo (private) still holds everything.
+- **Quotes:** advice records paraphrase; verbatim quotes stay in `raw/`.
+- **Retention:** raw messages kept indefinitely unless the owner sets a limit (open question).
+
+## Assumptions
+
+- Apify delivers stable Discord user ids, message ids, timestamps, channel names and reply references.
+- Event reports include round-by-round pairings for at least the larger events; otherwise only the placing fallback works.
+- One channel maps to one faction; cross-faction talk (matchups) is detectable from text.
+- Tournament strength and owner judgement together predict advice quality better than message volume or reactions.
+- Volumes are in the order of the estimate above; at 10× the cost and repo size need a rethink.
+
+## Rejected alternatives (as proposed)
+
+- **Results-only statistics, no profiling of individuals** (faction, archetype and matchup win rates from round pairings): *not rejected, adopted as the baseline.* It answers the faction and matchup questions with no personal data. Discord-weighted advice must beat it on held-out events to justify profiling; deployment and list-building nuance is what only the discussion can add.
+- **Hand-curated list of about 20 top players** instead of profiling everyone: cheaper and less personal data, but misses strong niche-faction players. Keep as the fallback if the export is not approved for the whole server.
+
+- **One note per advice item:** thousands of tiny notes, MOC and lint overload. Records + rendered tables instead.
+- **Model-only pipeline** (model reads everything, writes profiles): high token cost, no reproducible scores.
+- **Raw win rate or placings as Q:** ignores opponent strength and sample size; kept only as fallback.
+- **Single global player weight:** ignores that expertise is faction-specific.
+- **Reactions or message counts as a quality signal:** measures popularity, not accuracy.
+- **Discord tag as key:** tags change.
+- **External database** (SQLite, hosted DB): breaks the browser-only, GitHub-as-store setup; the `data/` JSONL files diff and read on github.com (the gzipped raw files do not, but they are never read by hand). Revisit if volume exceeds the estimate by 10×.
+- **Storing decayed scores:** a mechanism change would rewrite history; decay applied at read time instead.
+
+## What breaks (known risks)
+
+- **Site build:** `data/` must be excluded in `site/build.sh` (Quartz publishes non-Markdown files as downloadable assets, so `players.yaml` would otherwise reach the site).
+- **Lint:** two new `type:` values in `TYPES`; `factions/` (~25 notes) and `players/` exceed `FOLDER_MAX_NOTES = 15`; the MOC exceeds `MOC_MAX_ENTRIES = 30` if it links every player. The MOC links faction notes and the gaps page only; the folder limit needs an exemption for generated folders.
+- **Log (hard rule 6):** each script run that rewrites notes adds one summary line to `log.md` and an inbox note, as the Garmin pipeline does.
+- 3-Resources passes the 300-note embedding trigger sooner because of player notes.
+- **Repo size:** message text alone is ~`58 MB`/year at the assumed volume (`1,000` × ~`40` tokens × ~`4` bytes × `365`); with Apify's full message JSON (author object, embeds, reactions, typically `1–3 KB` per message, *not measured*) about `0.4–1 GB`/year uncompressed. Store only the fields the pipeline needs. Every site build clones it. Gzipped JSONL cuts this by roughly 5× (*typical for text, not measured*); backfill size is unknown. Measure one real export first; if it is near this range, put `raw/warhammer/discord/` in a separate private repo from the start.
+- Generated notes are overwritten by scripts; an owner edit inside a generated section would be lost. Generated sections need start/end markers, like `running-trends.md`.
+
+Falsifier: results-only statistics match or beat the Discord-weighted advice, which would make profiling individuals unnecessary: uncheckable before data; test on held-out events (weights from events before date T, advice scored on events after T, so the test is not circular).
+
+## Verification
+
+02.12.2026, *Opus 5.5*, blind (design, CLAUDE.md, site config, lint script only). Verdict: **sound with fixes**. Fixes applied the same day are marked *fixed*.
+- `data/` exclusion needed: holds.
+- New `type:` values need lint change: holds.
+- Lint impact (folder and MOC limits): weak, *fixed* (What breaks).
+- Script writes vs hard rule 6: weak, *fixed* (log line per run).
+- JSONL readable on github.com: weak (raw is gzipped), *fixed*.
+- Weighting assumption: weak, test was circular, *fixed* (held-out events).
+- Apify ids and reply references: uncheckable until the actor is chosen.
+- Simpler options not weighed: weak, *fixed* (results-only baseline adopted, curated list as fallback).
+- Owner score on site profile: wrong, *fixed* (moved to `players.yaml`).
+- Tag-only profiles as privacy safeguard: weak (re-identifiable via results), *fixed* (profiles `draft: true`).
+- Self-bot rule not in CLAUDE.md: weak; it is a project decision in memory, not a vault rule. Discord terms forbid self-bots: holds.
+- Hard rules 1–5: holds.
+- `W_pf` formula: holds.
+- Shrinkage ignores RD, `R_faction` undefined: weak, *fixed* (defined; RD weighting as alternative).
+- Confidence separate from weight: wrong, *fixed* (`high` gated on games and RD).
+- Confidence labels overlapping, not exhaustive: wrong, *fixed* (ordered, first match wins).
+- Per-player cap redundant: weak, *fixed* (one count per player).
+- Token estimate: holds; prompt overhead and backfill not counted: weak, open.
+- Repo size: weak, *fixed* (`0.4–1 GB`/yr uncompressed, measure first).
+- Batches API, Glicko-2 RD growth: holds.
+- Falsifier: weak, *fixed* (results-only baseline as rival).
+- *Not checked:* Apify actor behaviour, pricing pages, whether `ignorePatterns` matches a nested `data` folder.
+
+## Open questions
+
+- Is the export approved by the server admins, and which Apify actor and auth method does it use?
+- Should real names appear anywhere on the site, or only in `data/` on GitHub?
+- Which qualitative dimensions (proposal: rules accuracy, depth of reasoning, track record) and which `α` (proposal `0.6`)?
+- Which event-result source: event reports only, or a tournament platform (e.g. Best Coast Pairings) export?
+- Run the model steps in Claude threads (subscription) or in GitHub Actions on the Anthropic API (separate billing, needs a key)?
+- Weekly or daily processing?
+- Retention limit for raw Discord messages?
+
+## Sources
+
+- Owner's request in the project thread, 02.12.2026.
+- `CLAUDE.md` (vault structure, hard rules, Routine 5), `site/quartz.config.ts`, `site/build.sh`, `scripts/vault_lint.py`.
+- Glicko-2: Glickman, M. E., *Example of the Glicko-2 system* (2012).
+
+## Related
+
+- [[home-moc]]
+- [[formatting-checker-design]]
