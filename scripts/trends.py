@@ -110,8 +110,7 @@ def build():
         if len(rec) < 60:
             continue
         lthr = ((m.get("zones_target_mesgs") or [{}])[0]).get("threshold_heart_rate")
-        wf = wm.analysis_weather_file(RAW / "weather", f.stem)
-        w = json.loads(wf.read_text()) if wf else {}
+        w = wm.analysis_weather(RAW / "weather", f.stem) or {}
         ws, we = w.get("start") or {}, w.get("end") or {}
         T0, T1 = rec[0]["timestamp"].timestamp(), rec[-1]["timestamp"].timestamp()
         spans = lap_spans(m, T0, run["name"])

@@ -65,9 +65,9 @@ def load(ref):
     cm.gate_flags(a["climbs"], laps)
     pts = cm._resample(rec)
     import weather as wm
-    wf = wm.analysis_weather_file(RAW / "weather", f.stem)
+    weather = wm.analysis_weather(RAW / "weather", f.stem)
     return {"stem": f.stem, "run": run, "records": rec, "laps": laps, "lthr": lthr, "pts": pts,
-            "climbs": a["climbs"], "reps": a["reps"], "weather": json.loads(wf.read_text()) if wf else None}
+            "climbs": a["climbs"], "reps": a["reps"], "weather": weather}
 
 
 # Races the watch did not flag and whose name has no race word (owner's word, dated): activity ids.
@@ -254,8 +254,9 @@ def weather_line(r):
     w = r["weather"]
     if w and w.get("start"):
         s, e = w["start"], w["end"]
-        return (f"{s['temperature_2m']} °C → {e['temperature_2m']} °C, feels like {s['apparent_temperature']} → "
-                f"{e['apparent_temperature']} °C, humidity {s['relative_humidity_2m']} → {e['relative_humidity_2m']} %, "
+        n = lambda x: "n/a" if x is None else x  # noqa: E731
+        return (f"{s['temperature_2m']} °C → {e['temperature_2m']} °C, feels like {n(s['apparent_temperature'])} → "
+                f"{n(e['apparent_temperature'])} °C, humidity {n(s['relative_humidity_2m'])} → {n(e['relative_humidity_2m'])} %, "
                 f"dew point {s['dew_point_2m']} °C, wind {s['wind_speed_10m']} km/h ({w['source']})")
     s = r["run"]["garmin_summary"]
     wt = (w or {}).get("watch")
@@ -272,8 +273,10 @@ def data_tables(r, m):
     if w and w.get("start"):
         a, b = w["start"], w["end"]
         rows += [("Air temperature, start → end", f"{a['temperature_2m']} → {b['temperature_2m']} °C"),
-                 ("Feels like", f"{a['apparent_temperature']} → {b['apparent_temperature']} °C"),
-                 ("Humidity", f"{a['relative_humidity_2m']} → {b['relative_humidity_2m']} %"),
+                 ("Feels like", f"{a['apparent_temperature'] if a['apparent_temperature'] is not None else 'n/a'} → "
+                  f"{b['apparent_temperature'] if b['apparent_temperature'] is not None else 'n/a'} °C"),
+                 ("Humidity", f"{a['relative_humidity_2m'] if a['relative_humidity_2m'] is not None else 'n/a'} → "
+                 f"{b['relative_humidity_2m'] if b['relative_humidity_2m'] is not None else 'n/a'} %"),
                  ("Dew point", f"{a['dew_point_2m']} °C"), ("Wind", f"{a['wind_speed_10m']} km/h")]
         if a.get("shortwave_radiation") is not None:
             rows.append(("Sun (solar radiation)", f"{a['shortwave_radiation']:.0f} → {b['shortwave_radiation']:.0f} W/m², "
