@@ -145,3 +145,4 @@ updated: 2026-11-29
 2026-12-02 15:46 | edit | Warhammer 40k player profiling design (proposal, blind Opus verification: sound with fixes, fixes applied) | [[warhammer-player-profiling-design]]
 2026-12-02 15:55 | edit | Warhammer design: fading tied to meta and rules changes (owner); blind Opus check sound with fixes, fixes applied | [[warhammer-player-profiling-design]]
 2026-12-02 15:55 | edit | Warhammer design: four meta-change signals (rules, results, top tables, chat shift) and owner override on review flags | [[warhammer-player-profiling-design]]
+2026-12-02 16:43 | edit | Food log 02.12.2026: added 4 dry dates to the snack (as stated) | [[2026-12-02-food-log]]
