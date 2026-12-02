@@ -124,12 +124,17 @@ Trigger: the scheduled task every Monday at 06:39 Zurich time, or the owner says
 5. Commit and push to `main` (log line per CLAUDE.md). A week with no runs still gets a short recap saying so.
 
 ## Routine 5: Verify
-Trigger: the owner says "verify" on an analysis note or a structural change, or automatically when (owner, 01.12.2026):
-- an analysis note in `2-Areas/running/analysis/` is created or redone;
+Trigger: the owner says "verify" on an analysis note or a structural change, or automatically, before the thread reports the result (owner, 01.12.2026; widened 02.12.2026):
+- any new analysis, wherever it is filed (`2-Areas/running/analysis/`, another area, `output/`, `3-Resources/`), and any analysis redone;
 - the weekly recap rewrites a conclusion in `running-trends.md` (Routine 4, step 4);
 - a rule in `climb-pacing-rules.md` changes.
-Race autopsies and unchanged weekly rebuilds are not verified automatically (token cost).
+An analysis is a note whose conclusions rest on numbers computed from data (counts, rates, splits, correlations, tests, models). Recaps, logs, summaries of sources and other notes are not analyses and are not verified automatically. Race autopsies and unchanged weekly rebuilds are not verified automatically either (token cost).
 Goal: a fresh agent tries to break the finished output, without seeing the reasoning that produced it.
+
+### Falsifier line (every analysis)
+- Before the check runs, end the analysis's main content (after its findings, before the tracking sections) with one line: `Falsifier: <strongest alternative explanation for the main conclusion>: checked, holds / fails / uncheckable`.
+- Name the *strongest* rival, the one most likely to overturn the conclusion, not the easiest one to rule out. Example (hill sprint grade, fade over the repeats): steady above-threshold effort causing cumulative fade, not grade.
+- The checker attacks this line first (checklist step 8).
 
 ### Blind inputs
 - Start a new subagent. Give it only the inputs below and this routine; never the thread, chat history, `log.md`, commit messages or project memory. Tell it not to read them.
@@ -145,7 +150,7 @@ Goal: a fresh agent tries to break the finished output, without seeing the reaso
 5. Definitions: check that the measure fits the claim (grade-adjusted vs raw pace, peak vs average HR, start vs whole-run weather) and that bins, cut-offs and filters are not chosen after seeing the data.
 6. Confounders: name what else could explain each finding (another variable moving with it, selection of races or runs, the same runs counted twice).
 7. Known data errors: the watch's temperature reads high in sun and on the wrist; wrist HR lags 1–3 minutes and spikes at starts; GPS distance drifts under trees and between buildings; Garmin's lactate threshold HR is auto-detected and moves over time; weather is for the start point, rounded to about 1 km.
-8. Alternative explanation: for the main conclusion, state one alternative and test it against the data.
+8. Alternative explanation: test the note's `Falsifier:` line against the data first. Then name the strongest alternative you can find yourself; if it is stronger than the note's, or the note has no `Falsifier:` line, rate the main conclusion `weak` and name the stronger alternative.
 9. Rules drawn from the findings: check that each rule follows from the evidence and that its numbers match.
 
 ### Checklist for a structural change

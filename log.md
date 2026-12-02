@@ -131,6 +131,7 @@ updated: 2026-11-29
 2026-12-02 07:25 | edit | CLAUDE.md: added Text formatting convention | [[CLAUDE]]
 2026-12-02 08:30 | edit | To-do: run hill sprints on a 6–8 % stretch and compare with hills A and B (owner) | [[hill-sprint-grade]]
 2026-12-02 07:36 | edit | CLAUDE.md: no wikilinks in chat replies (Text formatting) | [[CLAUDE]]
+2026-12-02 12:48 | edit | Routine 5: auto-verify every new analysis wherever filed; every analysis ends with a Falsifier line naming the strongest alternative, attacked first by the checker | [[CLAUDE]]
 2026-12-02 12:50 | edit | Food log 02.12.2026: blueberries x2 (snack); carrots 100 g (half of 200 g bag), sämmeli, 6 leftover nuggets (lunch); photo saved to raw/attachments; no photo to-dos open | [[2026-12-02-food-log]]
 2026-12-02 12:52 | edit | Food log 02.12.2026: added a bit of spinach to lunch (as stated, no quantity) | [[2026-12-02-food-log]]
 2026-12-02 12:53 | edit | Food log 02.12.2026: sämmeli corrected to 60 g (owner); no totals in the day file to recheck | [[2026-12-02-food-log]]
