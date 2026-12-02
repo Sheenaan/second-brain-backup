@@ -125,3 +125,4 @@ updated: 2026-11-29
 2026-12-02 07:40 | edit | Blow-up study findings 1, 2 and 5 redone on a fade measure without km 1; blind verification; Rule 2 reworded as a precaution; Sicily 08-19.06.2026 weather set to watch | [[blowup-study]]
 2026-12-02 07:25 | edit | Blow-up study: wording of the half-split circularity corrected | [[blowup-study]]
 2026-12-02 07:45 | edit | Rule 1 reworded as a precaution with fade figures; Sicily weather: watch air temperature, Open-Meteo dew point kept | [[climb-pacing-rules]]
+2026-12-02 07:29 | edit | Blow-up study: finding 8 and section on recovery after reps and climbs (run_analysis.py recovery, PR #49); blind verification (Sonnet), no claim wrong | [[blowup-study]]
