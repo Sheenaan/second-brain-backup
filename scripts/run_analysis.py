@@ -668,7 +668,7 @@ def recovery():
 # ---------- hill sprint grade ----------
 # Owner's question (02.12.2026): uphill sprints of 10-30 s should run on 6-8 % ground (coach). Is the real grade
 # steeper, in Zurich and in Sicily (San Vito Lo Capo, 08.-19.06.2026), and does a steeper grade explain the fade over
-# the repeats? Definitions fixed here, before the results were read:
+# the repeats? Definitions (cut-offs changed after a first pass are marked below):
 #   sprint rep   = an active lap of 8-35 s (time or distance step); a session needs 3 or more
 #   hill session = the median grade of its sprint reps (below) is 5 % or more; else a flat sprint session, which
 #                  counts as a comparison only for reps with a pace target of 4:00/km or faster at the fast end
