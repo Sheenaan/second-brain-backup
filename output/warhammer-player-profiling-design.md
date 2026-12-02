@@ -21,6 +21,15 @@ Proposed structure for turning a Discord stream from an elite Warhammer 40k serv
 - **Fade advice when the meta moves:** advice loses weight when its archetype stops being viable or a rules change touches what it depends on, not by calendar age.
 - **Keep token cost low:** deterministic work in scripts, bulk tagging on the cheapest model.
 
+## Requirements (owner, 02.12.2026)
+
+- **Consent:** skip every message from a member who has not re-opted in under the new terms; a script checks this at ingest. Opt-out is possible at any time.
+- **Minimal member data:** collect only the player name; no bio, connected accounts or pronouns.
+- **Real names** stay in `data/`, off the site.
+- **Identity links:** a tag → person → results link counts only after manual confirmation.
+- **Deletion on opt-out:** deferred until after the proof of concept, pending legal advice.
+- **Out of scope here:** the ingestion route (bot token or Apify actor) is the owner's decision; this design covers nothing upstream of the files in `raw/`.
+
 ## Proposed design
 
 ### 1. Three layers, three places
@@ -277,12 +286,11 @@ Falsifier: results-only statistics match or beat the Discord-weighted advice, wh
 
 - Fading factor values per change type, the `fringe` / `dead` / `provisional` thresholds and the `historical` window: set them on first real data?
 - Is the export approved by the server admins, and which Apify actor and auth method does it use?
-- Should real names appear anywhere on the site, or only in `data/` on GitHub?
 - Which qualitative dimensions (proposal: rules accuracy, depth of reasoning, track record) and which `α` (proposal `0.6`)?
 - Which event-result source: event reports only, or a tournament platform (e.g. Best Coast Pairings) export?
 - Run the model steps in Claude threads (subscription) or in GitHub Actions on the Anthropic API (separate billing, needs a key)?
 - Weekly or daily processing?
-- Retention limit for raw Discord messages?
+- Retention limit for raw Discord messages, and deletion on opt-out (after the proof of concept, pending legal advice)?
 
 ## Sources
 
