@@ -10,7 +10,7 @@ draft: false
 ---
 # Formatting checker: design for review
 
-Proposed design for a script that checks the vault against the CLAUDE.md "Text formatting" rules (02.12.2026). *Not built.* Written down so the blind structural-change verifier (CLAUDE.md Routine 5) can test it before the owner decides whether to build.
+Proposed design for a script that checks the vault against the CLAUDE.md "Text formatting" rules (02.12.2026). **Not built: owner decided 02.12.2026 not to build it.** Written down so the blind structural-change verifier (CLAUDE.md Routine 5) can test it before the owner decides whether to build.
 
 ## Goal
 
@@ -93,6 +93,16 @@ Proposed design for a script that checks the vault against the CLAUDE.md "Text f
 - **Missed risks:** templates carry `owner: me` (new area and project notes inherit it); no output channel named; automated fixes write no `log.md` line (hard rule 6); `raw/` and the D&D vault not explicitly excluded; racing the owner's github.com edits.
 - **Weakest assumption:** A2 with A6. Test: run a candidate regex check-only, hand-label `50` hits, build only at precision `≥ 95 %` and fewer than about `150` hits outside tables.
 - **Simpler option:** a check-only formatting section in `scripts/vault_lint.py`, counts per note in `vault-health.md`; Claude fixes flagged notes when it next edits them.
+
+## Decisions
+
+- 02.12.2026: **Don't build** (owner, decision card). It would cost about `15,000`–`70,000` tokens to build and save next to nothing, because Claude already formats notes when it writes or edits them. Kept: the CLAUDE.md formatting rule as it stands.
+
+## Rejected options
+
+- Check-only formatting section in `vault_lint.py`: verifier's simpler option; still a build cost for a cosmetic gap.
+- Regex precision test first: only useful if a build is planned.
+- Build as first designed: largest cost; fix path unproven.
 
 ## Sources
 
