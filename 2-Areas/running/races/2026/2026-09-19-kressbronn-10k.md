@@ -45,6 +45,9 @@ draft: false
 - Among your best readiness of the seven races (longest sleep at 7.9 h, HRV 50, Body Battery 88), and it did not prevent the fade: pacing outweighs readiness.
 - Flat course, so a 90–91 % start would likely have turned the fade into an even split.
 
+## Your account
+Your words of 02.12.2026: Killed by the last uphill, but you felt quite bad around halfway, after the downhill again: pace.
+
 ## Pacing rules
 
 | Rule | Kept | Detail |

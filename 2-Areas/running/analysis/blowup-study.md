@@ -23,6 +23,16 @@ What comes before a blow-up in your runs. It covers all 351 Garmin runs (12.07.2
 
 How sure: low to moderate for findings 1–2 (8 10Ks, p ≈ 0.07 each, one clear exception each; the two tests use the same 8 races and 4 slowed races, so they are not independent evidence), low for 3, speculative for 5–7 (8 races, 42 steady climbs). Treat the rules as working rules and check them in each race autopsy.
 
+## Your accounts of the races
+Your own words of 02.12.2026, copied as given. They are not data and no test above uses them; they add what the numbers cannot show.
+- Andezeno (02.08.2025): killed by the uphill, but the second half felt blown up from pace.
+- Kressbronn (19.09.2026): killed by the last uphill, but you felt quite bad around halfway, after the downhill, again from pace.
+- Lenzburg (30.05.2026): really under the sun, and you felt it a lot.
+- Sicily (San Vito Lo Capo, 08.–19.06.2026): a nightmare. The long run dropped in pace considerably because you ran over the cliffs from downwind to upwind, and there was a lot of sun.
+- South Tyrol (Ortisei and Selva di Val Gardena, 03.–06.08.2026): full sun; you threw yourself into a fountain of cold water and it was still very hot.
+
+What this changes: two accounts (Andezeno, Kressbronn) say the second half went wrong from the early pace, not only from the climb. That fits findings 1–2 but cannot be told apart from them in the data. Lenzburg's account fits the heat reading in finding 5 but does not remove the fast start. The Sicily and South Tyrol runs are training runs outside the race study; their wind, sun and the watch's own temperature (about 31 °C at the Sicily start against 21 °C from Open-Meteo, whose point lies on the coast) are not in any test here, so treat their pace and HR as heat- and wind-affected.
+
 ## Races
 Grade-adjusted pace counts descents as flat. Weather at the start (Open-Meteo archive for the start point; sun = shortwave radiation). Readiness from your watch for the night before.
 
