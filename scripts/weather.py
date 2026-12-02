@@ -79,6 +79,12 @@ def _at(data, unix):
     return out
 
 
+# Runs whose Open-Meteo air temperature the owner rejected (02.12.2026): 08.-19.06.2026 San Vito Lo Capo, where it felt
+# about 30 °C all day against Open-Meteo's 21 °C. Analyses use the watch temperature as the air temperature and keep
+# Open-Meteo's dew point, sun and wind. Feels-like and humidity no longer fit the temperature and are dropped.
+WEATHER_REJECTED = ("2026-06-08", "2026-06-19")
+
+
 def weather_file(folder, stem):
     """The run's newest weather file: <stem>-3.json (refetched with sun data), else <stem>-2.json (a retry after an
     Open-Meteo failure), else <stem>.json."""
@@ -86,6 +92,21 @@ def weather_file(folder, stem):
         if (folder / name).exists():
             return folder / name
     return None
+
+
+def analysis_weather(folder, stem):
+    """The run's weather as a dict for analyses, or None. For runs the owner rejected, the watch temperature replaces
+    Open-Meteo's air temperature. The sync keeps using weather_file, so it does not refetch."""
+    wf = weather_file(folder, stem)
+    if not wf:
+        return None
+    d = json.loads(wf.read_text())
+    if WEATHER_REJECTED[0] <= stem[:10] <= WEATHER_REJECTED[1] and d.get("start") and d.get("watch"):
+        for key, t in (("start", d["watch"].get("start_c")), ("end", d["watch"].get("end_c"))):
+            if t is not None and d.get(key):
+                d[key] = dict(d[key], temperature_2m=t, apparent_temperature=None, relative_humidity_2m=None)
+        d["source"] = "Open-Meteo dew point, sun and wind; air temperature from the watch (owner, 02.12.2026)"
+    return d
 
 
 def failed(path):
