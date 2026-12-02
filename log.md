@@ -124,3 +124,4 @@ updated: 2026-11-29
 2026-12-02 06:20 | edit | Owner's race accounts (Andezeno, Kressbronn, Lenzburg, Sicily, South Tyrol) added to blow-up study and three race notes | [[blowup-study]]
 2026-12-02 07:40 | edit | Blow-up study findings 1, 2 and 5 redone on a fade measure without km 1; blind verification; Rule 2 reworded as a precaution; Sicily 08-19.06.2026 weather set to watch | [[blowup-study]]
 2026-12-02 07:25 | edit | Blow-up study: wording of the half-split circularity corrected | [[blowup-study]]
+2026-12-02 07:45 | edit | Rule 1 reworded as a precaution with fade figures; Sicily weather: watch air temperature, Open-Meteo dew point kept | [[climb-pacing-rules]]

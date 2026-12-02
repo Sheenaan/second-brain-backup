@@ -13,7 +13,7 @@ draft: false
 Your personal pacing rules for races and hilly runs, drawn from the [[blowup-study]] (01.12.2026). Every race autopsy checks them, and every race pacing plan uses them. They change only when you decide.
 
 ## Rules
-1. **Start no faster than the plan.** Km 1 no faster than your goal pace for that km. In every 10K where km 1 was faster than the rest, the second half was slower.
+1. **Start no faster than the plan.** Km 1 no faster than your goal pace for that km. This is a precaution, not a finding: of the three 10Ks where km 1 was 3 % or more faster than km 2–5, one faded (Lenzburg, +4.7 %; Zürich 2025 +0.4 %, Kressbronn +0.1 %). Across all 8 10Ks a faster start went with a larger fade, but weakly (Spearman −0.64, p = 0.096), and heat is a rival explanation ([[blowup-study]]).
 2. **Keep the first 2 km at or under 91 % of LT HR.** At your current LT HR of 182 that is about 166 bpm. This is a precaution, not a finding: of the three 10Ks at 90–92 % none faded in the second half; of the five at 94–95 %, two faded (Andezeno, Lenzburg) and three did not (Zürich 2025, Kressbronn, Aarau). Early HR did not predict the fade (Spearman +0.19, p = 0.67, 8 races; [[blowup-study]]).
 3. **On climbs, cap HR at 97 % of LT HR.** At 182 that is about 177 bpm. Slow down on the climb rather than cross it: at Lenzburg you crossed threshold on the first climb and spent 16:34 of the race above it; at the Rotseelauf you peaked at 96–97 % on the two climbs and the race stayed even.
 4. **Expect to lose time on 5 % and steeper.** On the plan, a 5 % climb costs about 17 % in pace and a 7 % climb about 23 %. Hold the effort, not the pace.
