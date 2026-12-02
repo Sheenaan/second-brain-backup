@@ -139,3 +139,4 @@ updated: 2026-11-29
 2026-12-02 13:13 | edit | Hill sprint grade: Falsifier line (cumulative above-threshold fade, uncheckable) per Routine 5 | [[hill-sprint-grade]]
 2026-12-02 13:39 | edit | Formatting checker: design written down for blind verification before any build (not built) | [[formatting-checker-design]]
 2026-12-02 13:41 | edit | Formatting checker design: blind Opus verification added (build with changes); owner: me count and note-size figures corrected | [[formatting-checker-design]]
+2026-12-02 13:42 | edit | Swisstopo terrain check moved from open question to to-do (owner) | [[hill-sprint-grade]]

@@ -95,9 +95,7 @@ Not checked: terrain model, constant GPS error, Garmin's power model, whether th
 ## To do
 - [ ] #todo 🔼 Tell the coach the hill sprints have run on 11–13 % in Zurich and about 10 % in Sicily, and ask whether to keep the hill and adjust the pace, or find a 6–8 % stretch — reason: the plan's pace on the steeper hill makes every rep harder than intended (assumed)
 - [ ] #todo 🔼 Run the next hill sprint session on a 6–8 % stretch, then ask Claude to compare it with hills A and B (grade, fade over the repeats, recovery HR against LT HR, walked share of the recovery, anaerobic training effect) — reason: tests your idea that the steeper hill makes you do different work, stress more and fade
-
-## Open questions
-- A terrain-model check (swisstopo's 2 m height model for the two Zurich hills) would confirm the grade independently of the watch; it needs the hills' coordinates sent to swisstopo's public service.
+- [ ] #todo 🔽 Check the two Zurich hills against swisstopo's `2 m` height model (ask Claude) — reason: confirms the grade independently of the watch; *needs the hills' coordinates sent to swisstopo's public service*
 
 ## Sources
 - raw/running/garmin/fit/ (original FIT files: records, laps, workout steps) and raw/running/garmin/weather/, analysed with `scripts/run_analysis.py hillgrade` on 02.12.2026
