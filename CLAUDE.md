@@ -65,6 +65,13 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
 - Frontmatter dates use YYYY-MM-DD (required by Obsidian properties and the Tasks plugin). In body text, write dates as DD.MM.YYYY, metric units, CHF, 24-hour time, British English.
 - Every note you create ends with a `## Related` section listing its links to MOCs and sibling notes.
 - Page layout: the title (`# Title`, the first line of the body; the site shows it as the page title), a one- or two-line intro (what the note is, plus key dates such as a deadline or target), then the main content. Tracking sections come after the main content, in this order and with these exact headings: `## To do`, `## Open questions`, `## Decisions`, `## Rejected options`, `## Done`, `## Sources`, `## Related`. Leave out the ones a note does not need.
+- Text formatting (owner, 02.12.2026): make notes scannable. The site shows Markdown only; underline and HTML tags appear as raw text, so never use them.
+  - Blocks: split long paragraphs and bullets. Group a dense list under short bold labels (`**Pipeline**`, `**Weather**`); one fact or step per bullet, at most about 30 words.
+  - Bold: the outcome, the action the owner must take, and a bullet's lead term.
+  - Italic: qualifiers, caveats and names of things (e.g. *not* in any of them, *Purpose:*).
+  - Code style: numbers with units, thresholds, file names and paths (`10 m`, `3 %`, `04:15`).
+  - Blockquote: a decision the owner must take, starting with **Needs you:**.
+  - Do not change the meaning, numbers or wording of an `owner: me` note (hard rule 1); apply formatting to `owner: claude` notes when you create or edit them, and reformat the rest only when the owner asks.
 - No "Current state" section: an open item becomes a to-do or an open question, a settled point a decision, and key dates go in the intro.
 - `## Sources` lists where the note's content comes from: raw files, source notes, chats, logs. Keep such lists out of the intro.
 - Status line: the site shows a "Status" box under each page title, e.g. "3 open to-dos · 7 decisions · 6 open questions", each count linking to its section. It is computed at every site build (`site/plugins/statusCounter.ts`), so never write or update it by hand. It counts every unchecked checkbox on the page; top-level list items under `## Decisions`; and top-level list items under `## Open questions` (also `## Open checks` or `## Open points`). Write one decision or question per top-level list item so the counts stay right.
