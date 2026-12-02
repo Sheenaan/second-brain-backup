@@ -23,12 +23,33 @@ Target: a 10 km race, plus race-tempo blocks within long runs (anchoring chat, 0
 - [[race-plan-2027|Race plan 2027]]: dates, distances, places, start times, registration notes.
 
 ## Run data
-- Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (04:15) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into [[running-run-log]]. Running dynamics come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
-- Climbs and hill reps: the sync script finds every climb (≥ 10 m gain at ≥ 3 %, short dips allowed) and every short hill (under 200 m, ≥ 6 %), and computes grade-adjusted pace (GAP, Minetti 2002 energy-cost model), heart rate against the lactate threshold HR your watch stores, and blow-up flags (fade in the last third, slowdown in the 500 m after, fade over the 2 km after, stop or walk). Hill-rep sessions show how the reps held up from first to last. Purpose: hills are where you have historically quit; holding tempo pace on 60 m over 2 km means roughly 5k-race effort.
-- Weather: Open-Meteo's historical data at the start and end of every run (temperature, feels-like, humidity, dew point, wind; location rounded to about 1 km), with the watch temperature as fallback. Readiness: sleep, HRV, Body Battery, stress and daily summaries from the same Garmin API. Both backfill the whole history on the first daily sync after 01.12.2026.
-- Analysis (what each one does: [[run-analyses-criteria]]; trends over all runs: [[running-trends]]): [[climb-pacing-rules|your pacing rules]] from the [[blowup-study]]; an autopsy for every race (automatic) or any run on request ("autopsy <date>"), filed in `races/<year>/` (all eight 10Ks since 04.2025, e.g. [[2026-05-30-lenzburg-10k|Lenzburg]] and your best, [[2026-10-11-suedwestzipfel-lauf|Südwestzipfel-Lauf 2026]]); pacing plans for 2027 races from your earlier runs of the course: [[rotseelauf-2027-pacing-plan|Rotseelauf]], [[suedwestzipfel-lauf-2027-pacing-plan|Südwestzipfel-Lauf]].
-- RPE, stitch, eating and drinking: from the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run), filed into the stitch and session logs at ingest.
-- History: the first backfill (01.12.2026) returned 351 runs from 12.07.2024 to 29.11.2026, all with running dynamics (ground contact time, vertical oscillation, vertical ratio, step length, cadence); ground contact time balance is not in any of them. Climbs and hill reps for these runs were recomputed from the kept original files (detection version 3, 01.12.2026).
+**Pipeline**
+- Garmin Connect Personal API (official, free, key-based; no password) → daily GitHub Actions batch (`04:15`) → `0-Inbox/garmin-runs-<date>.md` → Claude files each run into [[running-run-log]].
+- *Running dynamics* come from Garmin's original FIT file: ground contact time and balance, vertical oscillation, vertical ratio, step length, cadence.
+
+**Climbs and hill reps**
+- The sync script finds every climb (≥ `10 m` gain at ≥ `3 %`, short dips allowed) and every short hill (under `200 m`, ≥ `6 %`).
+- It computes grade-adjusted pace (GAP, Minetti 2002 energy-cost model), heart rate against the lactate threshold HR your watch stores, and **blow-up flags**: fade in the last third, slowdown in the 500 m after, fade over the 2 km after, stop or walk.
+- Hill-rep sessions show how the reps held up from first to last.
+- *Purpose:* hills are where you have historically quit. Holding tempo pace on `60 m` over `2 km` means roughly 5k-race effort.
+
+**Weather and readiness**
+- *Weather:* Open-Meteo's historical data at the start and end of every run (temperature, feels-like, humidity, dew point, wind; location rounded to about `1 km`), with the watch temperature as fallback.
+- *Readiness:* sleep, HRV, Body Battery, stress and daily summaries from the same Garmin API.
+- Both backfill the whole history on the first daily sync after 01.12.2026.
+
+**Analysis** (what each one does: [[run-analyses-criteria]]; trends over all runs: [[running-trends]])
+- [[climb-pacing-rules|Your pacing rules]], drawn from the [[blowup-study]].
+- *Autopsy:* automatic for every race, or for any run on request ("autopsy <date>"). Filed in `races/<year>/` (all eight 10Ks since 04.2025, e.g. [[2026-05-30-lenzburg-10k|Lenzburg]] and your best, [[2026-10-11-suedwestzipfel-lauf|Südwestzipfel-Lauf 2026]]).
+- *Pacing plans* for 2027 races, from your earlier runs of the course: [[rotseelauf-2027-pacing-plan|Rotseelauf]], [[suedwestzipfel-lauf-2027-pacing-plan|Südwestzipfel-Lauf]].
+
+**RPE, stitch, eating and drinking**
+- From the watch's post-run prompt and the activity notes in Garmin Connect (owner's choice; field names unverified until the first real run).
+- Filed into the stitch and session logs at ingest.
+
+**History**
+- The first backfill (01.12.2026) returned `351` runs from 12.07.2024 to 29.11.2026, all with running dynamics (ground contact time, vertical oscillation, vertical ratio, step length, cadence). Ground contact time balance is *not* in any of them.
+- Climbs and hill reps for these runs were recomputed from the kept original files (detection version 3, 01.12.2026).
 
 ## Weekly recaps
 Every Monday at 06:39 the scheduled ingest files the past week's runs and writes a recap here, newest first.
