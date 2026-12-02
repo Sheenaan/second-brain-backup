@@ -133,3 +133,4 @@ updated: 2026-11-29
 2026-12-02 07:36 | edit | CLAUDE.md: no wikilinks in chat replies (Text formatting) | [[CLAUDE]]
 2026-12-02 12:50 | edit | Food log 02.12.2026: blueberries x2 (snack); carrots 100 g (half of 200 g bag), sämmeli, 6 leftover nuggets (lunch); photo saved to raw/attachments; no photo to-dos open | [[2026-12-02-food-log]]
 2026-12-02 12:52 | edit | Food log 02.12.2026: added a bit of spinach to lunch (as stated, no quantity) | [[2026-12-02-food-log]]
+2026-12-02 12:53 | edit | Food log 02.12.2026: sämmeli corrected to 60 g (owner); no totals in the day file to recheck | [[2026-12-02-food-log]]
