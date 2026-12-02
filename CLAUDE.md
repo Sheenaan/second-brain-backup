@@ -71,6 +71,7 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
   - Italic: qualifiers, caveats and names of things (e.g. *not* in any of them, *Purpose:*).
   - Code style: numbers with units, thresholds, file names and paths (`10 m`, `3 %`, `04:15`).
   - Blockquote: a decision the owner must take, starting with **Needs you:**.
+  - Chat replies: never use `[[wikilinks]]` in a reply, because the chat shows them as raw text; write the file name (`running.md`) or a GitHub link instead. Wikilinks stay in vault notes.
   - Do not change the meaning, numbers or wording of an `owner: me` note (hard rule 1); apply formatting to `owner: claude` notes when you create or edit them, and reformat the rest only when the owner asks.
 - No "Current state" section: an open item becomes a to-do or an open question, a settled point a decision, and key dates go in the intro.
 - `## Sources` lists where the note's content comes from: raw files, source notes, chats, logs. Keep such lists out of the intro.
