@@ -162,3 +162,4 @@ updated: 2026-11-29
 2026-12-05 12:45 | edit | Added beginner article second-brain-explained; coverage check and decision-log steps in re-creation guide; linked from home-moc | [[second-brain-explained]]
 2026-12-05 12:55 | edit | Re-creation guide: decision-log wording matches current instructions; Notion removed; single-use tag dropped | [[recreate-claude-project]]
 2026-12-05 13:10 | edit | Decision log: appended entries for PRs #37, #39, #40, #41, #42, #49, #50, #54 (owner approved) | [[decision-log]]
+2026-12-05 13:40 | edit | second-brain-explained: real vault examples and three Mermaid diagrams (PARA, ingestion, architecture) | [[second-brain-explained]]

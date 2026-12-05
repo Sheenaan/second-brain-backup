@@ -22,45 +22,79 @@ This one is a **wiki**: many short pages that link to each other. Each page cove
 - **Claude** (an AI assistant) does the typing: it summarises, files, links and keeps the indexes up to date.
 - **The website** is where you read it all. Nothing is installed on your devices.
 
+**A real example.** The running part of this vault holds a training plan, a log of every run since 12.07.2024, and one analysis page per race, such as [[2026-05-30-lenzburg-10k]]. The notes link to each other, so a race page points to the pacing rules ([[climb-pacing-rules]]) and the run log ([[running-run-log]]).
+
 ## 2. Key terms
 - **Vault:** the whole collection of notes. Technically a folder of plain text files.
-- **Note:** one page. It has a small header (the *frontmatter*) with its type, owner and dates.
+- **Note:** one page. It has a small header (the *frontmatter*) with its type, owner and dates. *Example:* [[bg3-wet-and-lightning]] is a `concept` note, owned by `claude`, created 29.11.2026.
 - **Markdown:** a simple way to write formatted text in plain files.
 - **Wikilink:** a link written `[[note-name]]`. It connects two notes.
-- **MOC (map of content):** an index page for one topic. It lists the notes on that topic. `home-moc` is the master index.
+- **MOC (map of content):** an index page for one topic. It lists the notes on that topic. *Example:* [[bg3-moc]] lists every note on the game Baldur's Gate 3; [[home-moc]] is the master index.
 - **Backlink:** the reverse of a link: a list, on a page, of every page that points to it.
-- **Raw:** original files you never edit (scans, PDFs, data exports).
+- **Raw:** original files you never edit (scans, PDFs, data exports). *Example:* the photo `raw/attachments/2026-12-05-pasta-frolla-card.jpg` of a recipe card, kept as is, while the typed recipe is [[pasta-frolla-tiziano-per-crostata]].
 - **Owner:** each note is marked as written by `me` (you) or `claude`. Claude never rewrites your own notes; it may only add links at the bottom.
 
 ## 3. How information is sorted
 The top level follows **PARA**, a common method. The folder tells you how *actionable* a note is.
 
+```mermaid
+flowchart TD
+    V[Vault] --> I["0-Inbox<br/>new, unsorted"]
+    V --> P["1-Projects<br/>goal and end date"]
+    V --> A["2-Areas<br/>ongoing, no end date"]
+    V --> R["3-Resources<br/>the wiki: topics and concepts"]
+    V --> X["4-Archive<br/>finished or inactive"]
+    I -- "ingest" --> A
+    I -- "ingest" --> R
+    P -- "when done, you decide" --> X
 ```
-Vault
-├── 0-Inbox      new, unsorted captures
-├── 1-Projects   has a goal and an end date
-├── 2-Areas      ongoing, no end date (health, running, D&D)
-├── 3-Resources  the wiki: topics, concepts, recipes, sources
-└── 4-Archive    finished or inactive
-```
+
+**Where real notes sit**
+- **0-Inbox:** `garmin-runs-2026-12-03.md`, a batch of new runs waiting to be filed.
+- **1-Projects:** [[bg3-playthrough]] (a game run with a goal) and [[second-brain-setup]] (this system, due 31.12.2026).
+- **2-Areas:** [[running]], [[health]] and [[dnd]]. They have no end date, and each has its own folder with a hub note named after it.
+- **3-Resources:** the wiki, such as [[bg3-moc]], [[cooking-moc]] and [[running-moc]], each with its topic's notes.
+- **4-Archive:** finished or inactive notes; today it holds only the old Obsidian task page.
 
 Rules that keep it tidy:
 - **Only you** decide what is active. Claude never moves notes in or out of Projects, Areas or Archive without your say-so.
-- **Resources** are grouped by topic (running, cooking, games, reading), each with its own MOC.
-- **Note types** live in the header, not in folders: *concept* (one idea), *recipe*, *source* (a summary of an article, book, PDF or video), *moc*, *project*, *area*, *output*.
-- **Tags** add secondary topics, such as `sport-psychology`. They never repeat the folder name.
-- **Tasks** are checkboxes inside project or area notes, with a priority, a reason and a deadline. A page on the site lists all open ones.
-- **Private notes** (gifts, surprises) are marked `draft: true` and are hidden from the site.
+- **Resources** are grouped by topic, each with its own MOC.
+- **Note types** live in the header, not in folders. *Examples:* concept ([[bg3-wet-and-lightning]]), recipe ([[pasta-frolla-tiziano-per-crostata]]), source (a summary of an article or batch of data), moc ([[bg3-moc]]), project ([[bg3-playthrough]]), area ([[health]]), output (a report Claude wrote).
+- **Folders grow with the content.** An area gets its own folder at 2 notes; a type subfolder appears at 10 notes of one type. *Example:* the 10 BG3 guide notes sit in `bg3/guides/`.
+- **Tags** add secondary topics, such as `cuisine/italian` on the pasta recipe. They never repeat the folder name.
+- **Tasks** are checkboxes inside project or area notes. *Example:* `- [ ] #todo 🔽 Renew DND_REPO_TOKEN before it expires … 📅 2027-11-15` in [[second-brain-setup]]. The page [[todo-overview]] lists all open ones.
+- **Private notes** (gifts, surprises) carry `draft: true` and are hidden from the site. *Example:* the decision log itself is hidden this way.
 
-Other folders: `raw/` holds originals, `output/` holds answers and reports Claude produces, `templates/` holds blank note layouts.
+Other folders: `raw/` holds originals, `output/` holds answers and reports, `templates/` holds blank note layouts (one per note type).
 
 ## 4. How information gets in (the ingestion pipeline)
+
+```mermaid
+flowchart LR
+    C["Capture<br/>file or thought"] --> IN["0-Inbox or raw"]
+    W["Watch data<br/>every night, automatic"] --> IN
+    IN --> G["'ingest'<br/>Claude lists what is new"]
+    G --> T{"What is it?"}
+    T -- "article, PDF, video" --> S["source note<br/>+ concept notes"]
+    T -- "recipe" --> RC["recipe note"]
+    T -- "run data" --> RL["run log and<br/>race analysis"]
+    T -- "your own thought" --> M["filed as yours"]
+    T -- "task idea" --> Q["listed for you<br/>to decide"]
+    S --> L["link into a MOC<br/>and related notes"]
+    RC --> L
+    RL --> L
+    M --> L
+    L --> LG["log.md line"]
+    LG --> RP["report to you"]
+```
+
 **Step by step**
 1. **Capture.** Drop a file or thought into `0-Inbox/` or `raw/` on github.com, or attach it in a Claude thread. Files are saved unchanged.
 2. **Ingest.** You say "ingest" (or a schedule triggers it). Claude lists what is new.
 3. **Process by type**
-   - *Article, PDF, book, video:* a source note with a short summary and key claims, plus concept notes for the important ideas.
-   - *Recipe:* copied faithfully into a recipe note.
+   - *Article, PDF, book, video:* a source note with a short summary and key claims, plus concept notes. *Example:* the guide [[gamestegy-storm-sorcerer-build]] produced the concept note [[bg3-wet-and-lightning]], which links back to it.
+   - *Recipe:* copied faithfully into a recipe note. *Example:* the photo of a recipe card became [[pasta-frolla-tiziano-per-crostata]].
+   - *Run data:* one row per run in [[running-run-log]], and a race analysis page for races. *Example:* [[2026-05-30-lenzburg-10k]] ends with a Takeaways section drawn from that run.
    - *Your own thought:* filed in the right place and marked as yours.
    - *A task or project idea:* not filed; Claude lists it for you to decide.
 4. **Link.** Each new note is added to a MOC and linked both ways with related notes.
@@ -68,29 +102,42 @@ Other folders: `raw/` holds originals, `output/` holds answers and reports Claud
 6. **Report.** Claude tells you what was created, what changed and what is left for you.
 
 **Automatic feeds**
-- **Running data:** every night a script pulls new runs from the watch maker's service, adds weather and recovery data, and drops a summary into the inbox. A weekly job then files them and writes a recap.
-- **Analysis:** once a week a script recomputes running trends and four charts.
-- **D&D campaign:** a separate repository with the game's notes is pulled into the site each time it is built.
+- **Running data, nightly (04:15):** a script pulls new runs from the watch maker's service, adds weather and recovery data, and drops a note such as `garmin-runs-2026-12-03.md` into the inbox. A weekly job (Mondays) files them and writes a recap in `running-weekly/`.
+- **Analysis, Mondays (05:30):** a script recomputes the running trends in [[running-trends]] and four charts.
+- **D&D campaign:** the campaign's own repository is pulled into the site each time it is built; see [[dnd]].
 
 **Safety checks**
-- **Verify:** for analyses and structural changes, a second, independent Claude tries to break the result and rates each claim *holds*, *weak* or *wrong*.
-- **Lint:** a script checks structure every Monday (broken links, orphan notes, bad headers); Claude reviews it monthly and only proposes fixes.
+- **Verify:** for analyses and structural changes, a second, independent Claude tries to break the result and rates each claim *holds*, *weak* or *wrong*. *Example:* the study [[blowup-study]] was checked this way and two details were rated wrong.
+- **Lint:** a script checks structure on every change and weekly. The result is the page [[vault-health]]; Claude reviews it monthly and only proposes fixes.
 
 ## 5. The architecture
-```
-You (browser)
-├── read:    private website (Quartz on Cloudflare)
-├── write:   Claude project threads
-└── upload:  github.com
 
-GitHub (private repository "second-brain")
-├── notes and raw files
-├── scripts and automation (GitHub Actions)
-└── every push triggers a site rebuild
-
-Cloudflare
-├── Worker serves the built site
-└── Access: Google login, allow-list of people
+```mermaid
+flowchart TD
+    U["You<br/>browser or phone"]
+    CL["Claude project<br/>threads and scheduled tasks"]
+    subgraph GH["GitHub"]
+      REPO["private repo<br/>second-brain"]
+      ACT["Actions<br/>nightly sync, weekly trends, lint"]
+      DND["repo TST-goes-DND<br/>D&D campaign"]
+    end
+    subgraph CF["Cloudflare"]
+      BUILD["build<br/>Quartz"]
+      WK["Worker<br/>serves the site"]
+      AC["Access<br/>Google login"]
+    end
+    GA["Garmin service<br/>run data"]
+    U -- "write via" --> CL
+    CL -- "commits notes" --> REPO
+    U -- "uploads" --> REPO
+    GA --> ACT
+    ACT -- "commits" --> REPO
+    REPO -- "every push" --> BUILD
+    DND -- "fetched at build" --> BUILD
+    DND -- "deploy hook on push" --> BUILD
+    BUILD --> WK
+    U -- "reads" --> AC
+    AC --> WK
 ```
 
 **Why these parts**
