@@ -35,8 +35,9 @@ STALE_PROJECT_DAYS = 30
 EMBEDDING_TRIGGER_NOTES = 300
 DECISION_WINDOW_DAYS = 31  # the monthly lint sees the whole previous month
 
-# Structural paths (project rule: scripts, workflows, CLAUDE.md, templates, folder moves;
-# site config added because it is changed only on the owner's instruction).
+# Structural paths (project rule: scripts, workflows, CLAUDE.md, templates; folder moves are
+# detected as renames to another folder; site config added because it changes only on the
+# owner's instruction).
 STRUCTURAL = ("scripts/", ".github/workflows/", "CLAUDE.md", "templates/", "site/", "wrangler.jsonc")
 # Path prefix -> topic tag, for the proposed log line only (first match per file, majority wins).
 TAG_GUESS = [
@@ -185,14 +186,16 @@ def decision_log_checks(today: dt.date) -> tuple[list[str], list[str]]:
     text = log.read_text(encoding="utf-8")
     valid = decision_log.tags(text)
     malformed = []
+    # Only line numbers go into the report: the log is draft (off the site), vault-health is on it.
+    lines = text.splitlines()
     for key, entries in decision_log.parse(text).items():
         for tag, body in entries:
             first = body.splitlines()[0]
-            short = (first[:70] + "…") if len(first) > 70 else first
+            where = f"{decision_log.SECTIONS[key]}, line {lines.index(first) + 1}"
             if tag not in valid:
-                malformed.append(f"{decision_log.SECTIONS[key]}: no valid topic tag: {short}")
+                malformed.append(f"{where}: no valid topic tag")
             elif key == "decisions" and not re.match(r"^- \[[a-z0-9-]+\] \d{2}\.\d{2}\.\d{4}", first):
-                malformed.append(f"{decision_log.SECTIONS[key]}: no DD.MM.YYYY date after the tag: {short}")
+                malformed.append(f"{where}: no DD.MM.YYYY date after the tag")
 
     named_prs = set(re.findall(r"#(\d+)\b", text))
     since = (today - dt.timedelta(days=DECISION_WINDOW_DAYS)).isoformat()
@@ -205,16 +208,25 @@ def decision_log_checks(today: dt.date) -> tuple[list[str], list[str]]:
     for rec in raw.split("\x1e")[1:]:
         full, short, date, parents, subject, body = (rec.split("\x1f") + [""] * 6)[:6]
         day = dt.date.fromisoformat(date).strftime("%d.%m.%Y")
-        pr = re.match(r"Merge pull request #(\d+)", subject)
-        if len(parents.split()) > 1:
-            files = git("diff", "--name-only", f"{full}^1", full).split()
-            if not pr or pr.group(1) in named_prs:
+        merge = len(parents.split()) > 1
+        # merge commit "Merge pull request #N", or squash/rebase merge "Title (#N)"
+        pr = re.match(r"Merge pull request #(\d+)", subject) or re.search(r"\(#(\d+)\)$", subject)
+        status = git("diff", "--name-status", "-M", f"{full}^1", full).splitlines() if merge else \
+            git("show", "--name-status", "-M", "--format=", full).splitlines()
+        files = [f for row in status for f in row.split("\t")[1:]]
+        if pr:
+            if pr.group(1) in named_prs:
                 continue
-            title = (body.strip().splitlines() or [subject])[0]
+            title = (body.strip().splitlines() or [subject])[0] if merge else re.sub(r"\s*\(#\d+\)$", "", subject)
             ref, what = f"PR #{pr.group(1)}", f"merged PR #{pr.group(1)} ({title})"
+        elif merge:
+            unlogged.append(f"{day} merge commit `{short[:7]}` not from a pull request ({subject}): check by hand")
+            continue
         else:
-            files = git("show", "--name-only", "--format=", full).split()
-            if not any(f.startswith(STRUCTURAL) for f in files) or short[:7] in text:
+            renames = [row.split("\t") for row in status if row.startswith("R")]
+            moved = any(len(r) == 3 and r[1].rsplit("/", 1)[0] != r[2].rsplit("/", 1)[0] for r in renames)
+            structural = any(f.startswith(STRUCTURAL) for f in files) or moved
+            if not structural or short[:7] in text:
                 continue
             title = subject
             ref, what = f"commit {short[:7]}", f"direct structural commit `{short[:7]}` ({subject})"

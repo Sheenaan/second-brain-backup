@@ -10,6 +10,7 @@ on:
       - "output/vault-health.md"
   schedule:
     - cron: "0 5 * * 1"   # Monday 06:00 Zurich in winter, 07:00 in summer
+    - cron: "0 5 1 * *"   # 1st of the month: fresh decision-log check for the monthly lint
   workflow_dispatch:
 permissions:
   contents: write

@@ -29,7 +29,7 @@ SECTIONS = {"decisions": "## Decisions", "rejected": "## Rejected options", "ope
 
 def tags(text: str) -> list[str]:
     m = TAG_LINE_RE.search(text)
-    return TAG_RE.findall(m.group(1)) if m else []
+    return TAG_RE.findall(m.group(1).split(". ")[0]) if m else []  # tags end at the first full stop
 
 
 def parse(text: str) -> dict[str, list[tuple[str | None, str]]]:
