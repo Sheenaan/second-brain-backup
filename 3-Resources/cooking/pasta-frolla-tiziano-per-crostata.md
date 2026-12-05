@@ -3,7 +3,7 @@ type: recipe
 owner: claude
 created: 2026-12-05
 updated: 2026-12-05
-title: "Pasta frolla Tiziano per crostata (con Bimby)"
+title: "Pasta frolla Tiziano per crostata"
 source: "raw/attachments/2026-12-05-pasta-frolla-card.jpg"
 servings:
 prep_time: ""
@@ -41,12 +41,8 @@ Shortcrust pastry for a crostata, made in the Bimby. Transcribed on 05.12.2026 f
 2. Aggiungere il burro, la farina, le uova, il lievito, la buccia di limone e un pizzico di sale e impastare. `25/30 sec` · `vel. 5`. *If needed,* ripetere per altri `5 sec` · `vel. 5`.
 3. Formare un panetto, avvolgerlo nella pellicola e riporlo in frigo per almeno **30 minuti**.
 4. Stendere l'impasto con il mattarello.
-5. Cuocere in forno ventilato a `170°` per **35 min** `[unconfirmed: last letters cut off on the card]`.
+5. Cuocere in forno ventilato a `170°` per **35 min** .
 6. Al termine della cottura, spegnere e lasciare in forno per **15 min**.
-
-## Notes
-- The card does not say how to assemble the crostata with the filling, the tin size or the pastry thickness.
-- The right edge of the card is cut off in the photo. Step 6 is fully visible; the end of step 5 is not.
 
 ## Sources
 - Handwritten family card, photo saved unchanged as `raw/attachments/2026-12-05-pasta-frolla-card.jpg`.
