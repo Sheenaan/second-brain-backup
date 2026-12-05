@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false   # else checkout's token header overrides BACKUP_REPO_TOKEN and the push is refused
       - name: Bundle repository
         run: |
           git bundle create "second-brain-$(date -u +%Y-%m-%d).bundle" --all
