@@ -149,3 +149,4 @@ updated: 2026-11-29
 2026-12-02 17:03 | edit | Warhammer design: owner requirements (consent, minimal data, real names off site, manual link confirmation, deletion deferred) | [[warhammer-player-profiling-design]]
 2026-12-05 10:37 | edit | Food log 05.12.2026: breakfast from baseline (assumed), lunch not yet reported | [[2026-12-05-food-log]]
 2026-12-05 10:59 | edit | Decision log moved to output/decision-log.md (draft: true, off the site); decision-log process documented in second-brain-setup | [[decision-log]]
+2026-12-05 11:20 | edit | Added step-by-step guide to re-create the Claude project; linked from second-brain-setup | [[recreate-claude-project]]

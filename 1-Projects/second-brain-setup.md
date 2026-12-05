@@ -44,6 +44,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 - [x] Pointer to the preferences added in Project settings → instructions ✅ 2026-11-29
 
 ## Related
+- [[recreate-claude-project]]
 - [[home-moc]]
 - [[dnd]]
 - [[todo-overview]]
