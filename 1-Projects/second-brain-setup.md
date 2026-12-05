@@ -2,7 +2,7 @@
 type: project
 owner: claude
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-05
 status: active
 due: 2026-12-31
 tags: []
@@ -13,6 +13,22 @@ draft: false
 
 ## Goal
 Finish the setup of the private second-brain site and its D&D integration by 31.12.2026.
+
+## Decision log process
+Documented 05.12.2026. The log is [[decision-log]] (`output/decision-log.md`). Each entry starts with a topic tag from: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [garmin] [verify-routing] [formatting] [onedrive] [work-pkm] [setup].
+
+1. **Tiziano asks for something.** *Status: in use.*
+2. **Coordinator classifies the ask** (kind of work). *Status: built.*
+3. **Coordinator picks the model** from the routing table. *Status: built.*
+4. **Coordinator decides whether the thread reads the log.** Routine threads (food log, to-do reminders, weekly recap, monthly lint): no. Analyses, structural changes, plans, creative work: yes. Unclear: yes, topic entries only. *Status: planned.*
+5. **Coordinator picks the topic tag** for the filter. *Status: planned.*
+6. **Coordinator writes the brief** with the log line. *Status: planned.*
+7. **Thread runs a topic-filter script** that prints only entries with its tag. *Status: planned.*
+8. **Thread works and records any decision.** *Status: planned.*
+9. **Thread appends its own dated, tagged entry** to `output/decision-log.md` in the same commit. *Status: planned.*
+10. **Monthly lint lists merged PRs and structural commits of the month** without a log entry, and proposes the missing lines (proposes only). *Status: planned.*
+
+*Limit:* oral decisions in chat are logged by the coordinator in the turn they are taken. The lint check finds structural changes only.
 
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines are proposals; change them freely.
