@@ -17,7 +17,7 @@ Maintain this vault as a persistent, interlinked Markdown wiki (LLM Wiki pattern
 - `2-Areas/`: ongoing responsibilities with no end date (e.g. health, finances). An area with 2 or more notes gets its own folder (`health/`, `running/`, `dnd/`) holding a hub note named after the area (`health.md`, `running.md`, `dnd.md`); a single-note area stays at the top (`personal.md`). Running is grouped further (owner, 01.12.2026): `running/races/` (hub `races.md`, then one folder per year with plans and race analyses), `running/analysis/` (criteria, trends and charts, blow-up study, pacing rules) and `running/training/` (run log, anchoring plan and log, `running-weekly/` recaps). `todo-overview.md` stays at the top.
 - `3-Resources/`: the wiki. You maintain it. `home-moc.md` sits at the top: it is the master catalogue and links every other MOC.
   - One folder per topic (`bg3/`, `running/`, `cooking/`, `reading/`), holding that topic's MOC (`<topic>-moc.md`) and its concept, recipe and source notes. The note type lives in the `type:` frontmatter field, not in the folder.
-  - Concept note: one idea, technique or term. Recipe note: one recipe. Source note: one summary per ingested source (article, book, PDF, video).
+  - Concept note: one idea, technique or term. Synthesis note: one view that combines 3 or more notes on a sub-theme (see Routine 1, step 3). Recipe note: one recipe. Source note: one summary per ingested source (article, book, PDF, video).
   - Inside a topic folder, create a type subfolder (e.g. `bg3/guides/`, `cooking/recipes/`) only when 10 or more notes of one type share the topic. Say so in your reply.
   - A note that fits no topic folder stays at the top of `3-Resources/` until 2 or more notes share its topic; then create the topic folder and its MOC, and say so in your reply.
 - `4-Archive/`: finished projects and inactive notes.
@@ -68,6 +68,7 @@ draft: false      # true = hidden from the private site (gifts, surprises, priva
 ---
 ```
 
+- Optional field `reviewed: YYYY-MM-DD` on resource notes that hold rules, advice or other claims that age: set it when you or the owner confirm the note is still right. Claude lists notes with no update or review for 180 days in the monthly lint and proposes updates; it never marks a note reviewed on its own.
 - Frontmatter dates use YYYY-MM-DD (required by Obsidian properties and the Tasks plugin). In body text, write dates as DD.MM.YYYY, metric units, CHF, 24-hour time, British English.
 - Every note you create ends with a `## Related` section listing its links to MOCs and sibling notes.
 - Page layout: the title (`# Title`, the first line of the body; the site shows it as the page title), a one- or two-line intro (what the note is, plus key dates such as a deadline or target), then the main content. Tracking sections come after the main content, in this order and with these exact headings: `## To do`, `## Open questions`, `## Decisions`, `## Rejected options`, `## Done`, `## Sources`, `## Related`. Leave out the ones a note does not need.
@@ -95,9 +96,10 @@ Trigger: the owner says "ingest", or a scheduled run.
    - Garmin climbs note (`garmin-climbs-*.md`): replace the Climb log and Hill-rep log rows for the runs it covers in `running-run-log.md`, then remove the inbox note. The backfill was recomputed with detection version 3 on 01.12.2026; earlier `-climbs.json` files use superseded rules.
    - Owner's own thought or note: move it to the right place, set `owner: me`, and add links under `## Related` only.
    - Task or project idea: do not file it. List it in your reply for the owner to decide.
-3. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.
-4. Add backlinks: when a new note relates to an existing note you own, add the link to both.
-5. Report: notes created, notes updated, MOCs touched, items left for the owner.
+3. Synthesis (automatic at every ingest, owner 05.12.2026): when a new or updated source or concept note brings 3 or more notes in the same topic folder to the same sub-theme, and no synthesis note covers it, write one; otherwise update the existing one. A synthesis note is `type: concept`, `owner: claude`, titled "<Theme>: synthesis", named `<theme>-synthesis.md`, in the topic folder. It combines the linked notes into one view: what they agree on, where they differ, and what follows. It states nothing that the linked notes do not support, and it links each claim to its note. Mention the synthesis note in the ingest report.
+4. Add each new note to at least one MOC. Create a MOC from `templates/moc.md` when a topic reaches 5 notes without one, and link it from `home-moc.md`.
+5. Add backlinks: when a new note relates to an existing note you own, add the link to both.
+6. Report: notes created, notes updated, MOCs touched, items left for the owner.
 
 ### Recipe transcription
 - Create one file per recipe in `3-Resources/cooking/` (in `cooking/recipes/` once 10 recipes exist), named after the title in kebab-case, from `templates/recipe.md`.
@@ -116,7 +118,7 @@ Trigger: the owner asks a question about the vault's content.
 ## Routine 3: Lint (monthly)
 Trigger: the owner says "lint", or a scheduled monthly run.
 Find and list, without fixing:
-1. Start from `output/vault-health.md` (written by `scripts/vault_lint.py`): it already lists orphans, broken wikilinks, notes in no MOC, missing or invalid frontmatter, tags used only once, tags that repeat their folder, MOCs over 30 entries, folders over 15 notes at one level, projects in `1-Projects/` with `updated:` older than 30 days, decision-log entries without a valid tag or date, and merged PRs or structural commits with no decision-log entry. Do not recount these by hand. For each unlogged PR or commit, complete its proposed line (goal, assumptions, rejected options, model) from the PR and propose it; append only the lines the owner approves.
+1. Start from `output/vault-health.md` (written by `scripts/vault_lint.py`): it already lists orphans, broken wikilinks, notes in no MOC, missing or invalid frontmatter, tags used only once, tags that repeat their folder, MOCs over 30 entries, folders over 15 notes at one level, projects in `1-Projects/` with `updated:` older than 30 days, resource notes in `3-Resources/` (not MOCs) whose newest `updated:` or `reviewed:` date is older than 180 days, decision-log entries without a valid tag or date, and merged PRs or structural commits with no decision-log entry. Do not recount these by hand. For each unlogged PR or commit, complete its proposed line (goal, assumptions, rejected options, model) from the PR and propose it; append only the lines the owner approves.
 2. Add the judgement checks the script cannot do: duplicate or near-duplicate notes, contradictions between notes, notes filed under the wrong topic folder, and topics that deserve their own folder or MOC. Read the index of paths, titles and tags first; open a note only when the index suggests a problem.
 3. When the report says `3-Resources/` has passed 300 notes, propose adding embedding-based clustering to the script (deferred until then, owner's decision 01.12.2026).
 Then propose fixes as a numbered list. Apply only the fixes the owner approves. Fixes to `owner: me` notes remain subject to hard rule 1.
