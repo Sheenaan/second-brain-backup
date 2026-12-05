@@ -10,10 +10,10 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:15. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:26. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 84 (39 in 3-Resources). Findings: 42.
-Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
+Notes checked: 85 (40 in 3-Resources). Findings: 44.
+Embedding-based clustering: deferred until 3-Resources passes 300 notes (260 to go).
 
 ## Summary
 - Broken links: 0
@@ -22,7 +22,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to 
 - Resource notes in no MOC: 3
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
-- Tags used only once: 10
+- Tags used only once: 12
 - Tags that repeat their folder: 0
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
@@ -38,6 +38,8 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to 
 
 ## Tags used only once
 - `contacts` in `2-Areas/health/health-contacts.md`
+- `course/dessert` in `3-Resources/cooking/pasta-frolla-tiziano-per-crostata.md`
+- `cuisine/italian` in `3-Resources/cooking/pasta-frolla-tiziano-per-crostata.md`
 - `digitisation` in `1-Projects/onedrive-sort.md`
 - `game/bg3` in `1-Projects/bg3-playthrough.md`
 - `hill-training` in `2-Areas/running/analysis/hill-sprint-grade.md`
