@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:36. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:38. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 86 (41 in 3-Resources). Findings: 44.
+Notes checked: 86 (41 in 3-Resources). Findings: 36.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
 
 ## Summary
@@ -29,7 +29,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - Projects not updated for 30 days: 0
 - Still in the inbox: 1
 - Decision-log entries without a valid tag or date: 0
-- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 28
+- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 20
 
 ## Resource notes in no MOC
 - output/decision-log.md
@@ -54,14 +54,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - 0-Inbox/garmin-runs-2026-12-03.md
 
 ## PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines)
-- 02.12.2026 merged PR #54 (hillgrade: rep effort as power % FTP against fade). Proposed line: `- [running] 02.12.2026 hillgrade: rep effort as power % FTP against fade (PR #54). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 02.12.2026 merged PR #50 (Hill sprint grade: add hillgrade to run_analysis.py). Proposed line: `- [running] 02.12.2026 Hill sprint grade: add hillgrade to run_analysis.py (PR #50). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 02.12.2026 merged PR #49 (Add recovery review to run_analysis.py). Proposed line: `- [running] 02.12.2026 Add recovery review to run_analysis.py (PR #49). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 01.12.2026 merged PR #42 (Race analyses: no 'Autopsy' in titles, lists by year). Proposed line: `- [vault-structure] 01.12.2026 Race analyses: no 'Autopsy' in titles, lists by year (PR #42). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 01.12.2026 merged PR #41 (Autopsies: opening data as tables). Proposed line: `- [running] 01.12.2026 Autopsies: opening data as tables (PR #41). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 01.12.2026 merged PR #40 (Autopsies get a Takeaways section at ingest). Proposed line: `- [vault-structure] 01.12.2026 Autopsies get a Takeaways section at ingest (PR #40). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 01.12.2026 merged PR #39 (Site: scale desktop layout to 81 %). Proposed line: `- [site] 01.12.2026 Site: scale desktop layout to 81 % (PR #39). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 01.12.2026 merged PR #37 (Site: scale desktop layout to 90 %). Proposed line: `- [site] 01.12.2026 Site: scale desktop layout to 90 % (PR #37). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #38 (Weekly running trends and charts). Proposed line: `- [running] 01.12.2026 Weekly running trends and charts (PR #38). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #36 (Six trend analyses and sun data in the weather fetch). Proposed line: `- [garmin] 01.12.2026 Six trend analyses and sun data in the weather fetch (PR #36). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #35 (Site: capitalise Explorer folder names, readable names for BG3 and D&D). Proposed line: `- [site] 01.12.2026 Site: capitalise Explorer folder names, readable names for BG3 and D&D (PR #35). Goal: …. Assumptions: …. Rejected: …. Model: ….`
