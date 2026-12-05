@@ -156,3 +156,4 @@ updated: 2026-11-29
 2026-12-05 11:12 | edit | Decision-log automation: topic filter script, CLAUDE.md rule, lint check for unlogged PRs and structural commits (PR) | [[decision-log]]
 2026-12-05 12:20 | edit | Re-creation guide: added neural.network as domain candidate | [[recreate-vault-and-site]]
 2026-12-05 11:17 | edit | Warhammer design: ingestion in a separate repo (owner) | [[warhammer-player-profiling-design]]
+2026-12-05 11:17 | edit | Decision log: Warhammer ingestion in separate repo | [[decision-log]]
