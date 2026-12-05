@@ -8,7 +8,7 @@ Standard library only. Run from the repository root:
 Checks (thresholds below): broken wikilinks, orphans, resource notes in no MOC,
 MOCs missing from home-moc, frontmatter errors, single-use tags, tags that repeat
 their folder, MOCs over 30 entries, folders over 15 notes at one level, stale
-projects, inbox items, the 3-Resources size that triggers embedding-based
+projects, resource notes not updated or reviewed for 180 days, inbox items, the 3-Resources size that triggers embedding-based
 clustering, and the decision log: entries without a valid topic tag and date, and
 merged PRs or direct structural commits of the last 31 days that no entry names
 (with a proposed line each; the log itself is never edited). It never changes a note; Claude's monthly lint starts from the report.
@@ -32,6 +32,7 @@ MOC_MAX_ENTRIES = 30
 FOLDER_MAX_NOTES = 15
 SERIES_FOLDER_MAX_NOTES = 100  # folders of dated notes (food log days, weekly recaps)
 STALE_PROJECT_DAYS = 30
+STALE_RESOURCE_DAYS = 180  # resource notes: newest of `updated:` and `reviewed:` older than this are listed
 EMBEDDING_TRIGGER_NOTES = 300
 DECISION_WINDOW_DAYS = 31  # the monthly lint sees the whole previous month
 
@@ -338,6 +339,20 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
             if age > STALE_PROJECT_DAYS:
                 stale.append(f"`{n.rel}`: updated {age} days ago")
 
+    stale_resources = []
+    for n in notes:
+        if n.rel.startswith("3-Resources/") and n.fm.get("type") != "moc":
+            dates = []
+            for key in ("updated", "reviewed"):
+                try:
+                    dates.append(dt.date.fromisoformat(str(n.fm.get(key, ""))))
+                except ValueError:
+                    pass
+            if dates:
+                age = (today.date() - max(dates)).days
+                if age > STALE_RESOURCE_DAYS:
+                    stale_resources.append(f"`{n.rel}`: last updated or reviewed {age} days ago")
+
     inbox = [n.rel for n in notes if n.rel.startswith("0-Inbox/")]
     resources = sum(1 for n in notes if n.rel.startswith("3-Resources/"))
     log_malformed, log_missing = decision_log_checks(today.date())
@@ -354,6 +369,7 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
         ("MOCs over the size limit", big_mocs),
         ("Folders over the size limit", big_folders),
         (f"Projects not updated for {STALE_PROJECT_DAYS} days", stale),
+        (f"Resource notes not updated or reviewed for {STALE_RESOURCE_DAYS} days", stale_resources),
         ("Still in the inbox", inbox),
         ("Decision-log entries without a valid tag or date", log_malformed),
         (f"PRs and structural commits of the last {DECISION_WINDOW_DAYS} days with no decision-log entry "

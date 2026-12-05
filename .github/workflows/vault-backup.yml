@@ -1,0 +1,28 @@
+# Monthly backup: bundles the whole repository (all branches, full history) into one file and keeps it as a
+# workflow artifact for 90 days. Download it from the run's page (Actions > Vault backup) to keep a copy outside GitHub.
+# No secrets needed. A copy that leaves GitHub automatically would need a storage account and a secret: not set up.
+name: Vault backup
+on:
+  schedule:
+    - cron: "0 3 2 * *"   # 2nd of each month, 04:00 Zurich in winter, 05:00 in summer
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Bundle repository
+        run: |
+          git bundle create "second-brain-$(date -u +%Y-%m-%d).bundle" --all
+          git bundle verify second-brain-*.bundle
+          ls -l second-brain-*.bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: second-brain-bundle
+          path: second-brain-*.bundle
+          retention-days: 90
