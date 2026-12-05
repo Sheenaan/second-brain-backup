@@ -130,7 +130,7 @@ flowchart LR
 
 **Safety checks**
 - **Verify:** for analyses and structural changes, a second, independent Claude tries to break the result and rates each claim *holds*, *weak* or *wrong*. *Example:* the study [[blowup-study]] was checked this way and two details were rated wrong.
-- **Lint:** a script checks structure on every change and weekly (broken links, orphan notes, bad headers, resource notes not updated or reviewed for 180 days). The result is the page [[vault-health]]; Claude reviews it monthly and only proposes fixes.
+- **Lint:** a script checks structure on every change and weekly (broken links, orphan notes, bad headers, concept notes not updated or reviewed for 180 days). The result is the page [[vault-health]]; Claude reviews it monthly and only proposes fixes.
 
 ## 5. Using it day to day
 **Reading:** open the website. Use search, the graph view and the backlinks panel to move around.

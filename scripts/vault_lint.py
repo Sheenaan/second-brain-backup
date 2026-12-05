@@ -341,15 +341,17 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
 
     stale_resources = []
     for n in notes:
-        if not n.rel.startswith("3-Resources/") or n.fm.get("type") in ("moc", "recipe", "source"):
+        if n.fm.get("type") in ("moc", "recipe", "source"):
             continue
         has_review = "reviewed" in n.fm
-        if n.fm.get("type") != "concept" and not has_review:
+        # In scope: concept notes in 3-Resources, and any note (any folder) with a `reviewed:` field.
+        if not has_review and not (n.rel.startswith("3-Resources/") and n.fm.get("type") == "concept"):
             continue
         key = "reviewed" if has_review else "updated"
         try:
             age = (today.date() - dt.date.fromisoformat(str(n.fm.get(key, "")))).days
         except ValueError:
+            stale_resources.append(f"`{n.rel}`: `{key}:` is empty or not a YYYY-MM-DD date")
             continue
         if age > STALE_RESOURCE_DAYS:
             stale_resources.append(f"`{n.rel}`: `{key}:` {age} days ago")

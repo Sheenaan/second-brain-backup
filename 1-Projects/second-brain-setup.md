@@ -33,8 +33,8 @@ Documented 05.12.2026. The log is [[decision-log]] (`output/decision-log.md`). E
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines are proposals; change them freely.
 
-- [ ] #todo 🔼 Create the Actions secret `BACKUP_REPO_TOKEN` (fine-grained, repo `Sheenaan/second-brain-backup` only, Contents read/write), then run *Vault backup* once — reason: the repo exists (created 05.12.2026) but the second backup copy is skipped until the secret exists 📅 2026-12-12
-- [ ] #todo 🔽 Download the monthly *Vault backup* artifact and keep it outside GitHub — reason: the 90-day artifact is the only copy that leaves GitHub (assumed) 📅 2027-01-05
+- [ ] #todo 🔼 Create the Actions secret `BACKUP_REPO_TOKEN` (fine-grained, repo `Sheenaan/second-brain-backup` only, Contents read/write), then run *Vault backup* once (a second run on the same day fails because the dated tag already exists in the backup repository; delete that tag first) — reason: the repo exists (created 05.12.2026) but the second backup copy is skipped until the secret exists 📅 2026-12-12
+- [ ] #todo 🔽 Download the *Vault backup* artifact and keep it outside GitHub; repeat every month (re-add this task when done) — reason: the 90-day artifact is the only copy that leaves GitHub (assumed) 📅 2027-01-05
 - [ ] #todo 🔽 Renew `BACKUP_REPO_TOKEN` before it expires — reason: the second backup copy stops silently when the token lapses 📅 2027-12-05
 - [ ] #todo 🔽 Renew `DND_REPO_TOKEN` before it expires — reason: the site build fails (403) when the token lapses 📅 2027-11-15
 
