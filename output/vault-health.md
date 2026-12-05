@@ -12,7 +12,7 @@ draft: false
 
 Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:01. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 83 (39 in 3-Resources). Findings: 14.
+Notes checked: 84 (39 in 3-Resources). Findings: 14.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
 
 ## Summary
