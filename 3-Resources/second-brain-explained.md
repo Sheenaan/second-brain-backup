@@ -127,6 +127,7 @@ flowchart LR
 - **Running data, nightly at 04:15:** a script pulls new runs from the watch maker's service, adds weather and recovery data, and drops a note such as `garmin-runs-2026-12-03.md` into the inbox. A weekly job on Mondays files them and writes a recap in `running-weekly/`.
 - **Analysis, Mondays at 05:30:** a script recomputes the running trends in [[running-trends]] and four charts.
 - **D&D campaign:** the campaign's own repository is pulled into the site each time it is built; see [[dnd]].
+- **Warhammer community data (planned):** collection and cleansing run in a separate repository owned by Tiziano. This vault would receive only the cleansed files; the design is still open.
 
 **Safety checks**
 - **Verify:** for analyses and structural changes, a second, independent Claude tries to break the result and rates each claim *holds*, *weak* or *wrong*. *Example:* the study [[blowup-study]] was checked this way and two details were rated wrong.
@@ -157,7 +158,7 @@ The **Claude project** is the workspace where Claude maintains the vault.
 - **Instructions:** standing rules, for example commit notes straight to `main`, use pull requests only for structural changes, and a table of which Claude model suits which task (a cheap model for small edits, a stronger one for analyses and structure).
 - **Memory:** short files Claude reads at the start of each thread: your preferences (tone, language, answer shape, checking habits), standing rules and a pointer to the decision log.
 - **Rulebook:** `CLAUDE.md` in the repository. It is the long version of the rules and is read before any change.
-- **Decision log:** a hidden page, `decision-log`, recording each decision, what it replaced and what was rejected.
+- **Decision log:** a hidden page in the vault, `decision-log`, with one tagged entry per decision: what was decided, what it replaced and what was rejected. A thread working on one topic reads only that topic's entries, and the lint lists structural changes that have no entry yet.
 - **Threads:** each piece of work gets its own conversation. A coordinator thread talks to you and starts the others.
 - **Scheduled tasks:** daily to-do reminder (07:30), weekly running recap (Mondays 06:39), monthly lint (1st, 07:41), plus review reminders for the model table.
 
@@ -179,10 +180,14 @@ flowchart TD
       AC["Access<br/>Google login"]
     end
     GA["Garmin service<br/>run data"]
+    BK["repo second-brain-backup<br/>monthly copy"]
+    CS["repo community-sentiment-ingestion<br/>Warhammer data, planned"]
     U -- "write via" --> CL
     CL -- "commits notes" --> REPO
     U -- "uploads" --> REPO
     GA --> ACT
+    ACT -- "monthly push" --> BK
+    CS -. "cleansed files, planned" .-> REPO
     ACT -- "commits" --> REPO
     REPO -- "every push" --> BUILD
     DND -- "fetched at build" --> BUILD
@@ -204,7 +209,7 @@ flowchart TD
 - **Master copy in GitHub:** the website can be rebuilt from it at any time.
 - **Backup:** once a month a workflow saves a full copy of the repository for 90 days and, once set up, pushes it to a second private repository.
 - **Cost:** about CHF 0 for hosting, plus the Claude subscription.
-- **Not built:** automatic scraping of chat apps; a separate task-manager app.
+- **Not built here:** a separate task-manager app. Chat-app collection (Warhammer) runs in its own repository, written and run by you; Claude reviews it but does not write or run it.
 
 ## 8. Where to go next
 - Rebuild everything step by step: [[recreate-claude-project]] and [[recreate-vault-and-site]].
