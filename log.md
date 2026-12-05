@@ -172,3 +172,5 @@ updated: 2026-11-29
 2026-12-05 16:05 | edit | Guide notes updated for PR #57 (second backup repo, BACKUP_REPO_TOKEN) | [[recreate-claude-project]]
 2026-12-05 16:20 | edit | Backup repo second-brain-backup recorded as created; token step remains | [[second-brain-setup]]
 2026-12-05 16:35 | edit | Structural PR: backup push uses persist-credentials false; decision log entry | [[decision-log]]
+2026-12-05 12:27 | edit | Routine 5 verification of PR #57 logged (8 holds, 5 weak, 1 wrong: backup push credential) | [[decision-log]]
+2026-12-05 16:50 | edit | PR #58: backup push credentials fix; lint warns on malformed reviewed:; wording and to-dos aligned | [[decision-log]]
