@@ -60,6 +60,7 @@ Names only. Never write a value into a note, a thread or memory.
 | `DND_REPO_TOKEN` | Cloudflare Worker → Settings → Build → secret | read-only token to fetch `TST-goes-DND` at build | fine-grained, *Contents: Read-only*; expires 15.11.2027; renew before |
 | `SECOND_BRAIN_DEPLOY_HOOK` | `TST-goes-DND` → Actions secrets | triggers a site rebuild on each push to its `main` | URL of a Cloudflare deploy hook for `main` |
 | `GARMIN_PERSONAL_API_KEY` | `second-brain` → Actions secrets | daily Garmin sync | from Garmin Connect → Settings → Personal API key; renew before it expires |
+| `BACKUP_REPO_TOKEN` | `second-brain` → Actions secrets | monthly backup push to the private repo `Sheenaan/second-brain-backup` | fine-grained, that repo only, *Contents: Read and write*; renew yearly; the push is skipped without it |
 | `APIFY_TOKEN` | GitHub Actions secret (repository *unconfirmed*) | Warhammer ingestion | design stage; see section 8 |
 
 **Verify**
@@ -94,7 +95,7 @@ Key facts:
 - Workflows (all in `second-brain/.github/workflows/`):
   - *Garmin sync*: daily `15 3 * * *` UTC (04:15 Zurich in winter), commits runs to `0-Inbox/` and `raw/running/garmin/`.
   - *Running trends*: Mondays `30 4 * * 1` UTC (05:30 Zurich in winter), rebuilds `running-trends.md` and four SVG charts.
-  - *Vault backup*: 2nd of each month `0 3 2 * *` UTC, bundles the repository as a 90-day artifact (PR #56, 05.12.2026).
+  - *Vault backup*: 2nd of each month `0 3 2 * *` UTC, bundles the repository as a 90-day artifact and, with `BACKUP_REPO_TOKEN`, pushes `main` and a dated tag to `Sheenaan/second-brain-backup` (PR #56 and #57, 05.12.2026).
   - *Vault lint*: every push to `main` and Mondays `0 5 * * 1` UTC, writes `output/vault-health.md`.
 - `TST-goes-DND` has its own workflows: *Rebuild second-brain site*, *Check player area*, *Watch main*.
 - D&D vault: `site/build.sh` clones `TST-goes-DND` `main` into `2-Areas/dnd-vault/` at build time (git-ignored, not a submodule, because Cloudflare cannot clone private submodules). Read-only from the vault. Hub note: `dnd.md`.

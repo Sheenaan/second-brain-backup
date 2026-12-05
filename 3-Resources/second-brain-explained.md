@@ -202,7 +202,7 @@ flowchart TD
 **Design choices made along the way**
 - **Fully online:** nothing runs on your own computer; the desktop note app Obsidian was dropped.
 - **Master copy in GitHub:** the website can be rebuilt from it at any time.
-- **Backup:** once a month a workflow saves a full copy of the repository for 90 days; download it to keep one outside GitHub.
+- **Backup:** once a month a workflow saves a full copy of the repository for 90 days and, once set up, pushes it to a second private repository.
 - **Cost:** about CHF 0 for hosting, plus the Claude subscription.
 - **Not built:** automatic scraping of chat apps; a separate task-manager app.
 
