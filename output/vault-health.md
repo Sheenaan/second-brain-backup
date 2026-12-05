@@ -10,19 +10,19 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:38. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:03. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 86 (41 in 3-Resources). Findings: 36.
+Notes checked: 87 (41 in 3-Resources). Findings: 39.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
 
 ## Summary
 - Broken links: 0
 - Duplicate file names: 0
-- Orphan notes: 0
-- Resource notes in no MOC: 3
+- Orphan notes: 1
+- Resource notes in no MOC: 4
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
-- Tags used only once: 12
+- Tags used only once: 13
 - Tags that repeat their folder: 0
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
@@ -31,12 +31,17 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - Decision-log entries without a valid tag or date: 0
 - PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 20
 
+## Orphan notes
+- output/phone-capture-shortcut.md
+
 ## Resource notes in no MOC
 - output/decision-log.md
 - output/formatting-checker-design.md
+- output/phone-capture-shortcut.md
 - output/warhammer-player-profiling-design.md
 
 ## Tags used only once
+- `capture` in `output/phone-capture-shortcut.md`
 - `contacts` in `2-Areas/health/health-contacts.md`
 - `course/dessert` in `3-Resources/cooking/pasta-frolla-tiziano-per-crostata.md`
 - `cuisine/italian` in `3-Resources/cooking/pasta-frolla-tiziano-per-crostata.md`

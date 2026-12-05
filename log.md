@@ -165,3 +165,4 @@ updated: 2026-11-29
 2026-12-05 13:40 | edit | second-brain-explained: real vault examples and three Mermaid diagrams (PARA, ingestion, architecture) | [[second-brain-explained]]
 2026-12-05 14:05 | edit | second-brain-explained: reordered (what/why, terms, sorting, ingestion, daily use, project, architecture), jargon explained | [[second-brain-explained]]
 2026-12-05 14:40 | edit | Structural PR: synthesis at ingest, stale-note lint and reviewed field, monthly backup workflow; decision log entry | [[decision-log]]
+2026-12-05 14:50 | edit | Phone capture shortcut how-to (proposal, not set up) | [[phone-capture-shortcut]]
