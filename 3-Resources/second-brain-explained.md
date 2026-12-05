@@ -3,7 +3,7 @@ type: concept
 owner: claude
 created: 2026-12-05
 updated: 2026-12-05
-tags: [pkm]
+tags: []
 source: ""
 publish: false
 draft: false

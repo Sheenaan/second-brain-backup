@@ -113,10 +113,10 @@ Key facts:
 4. Default model: *unconfirmed* (not readable from the repositories). The routing table below picks a model per thread; Sonnet is the usual default.
 5. Paste the project instructions (verbatim text below) into the project settings → instructions.
 
-**Project instructions (verbatim, as of 05.12.2026):**
+**Project instructions (verbatim, as of 05.12.2026 10:02 UTC; only the decision-log paragraph changed that day):**
 
 ```text
-Apply Tiziano's standing preferences to every reply, document and draft in this project. Read the memory files user-preferences-communication, user-preferences-answer-shape and user-preferences-verification before the first answer in each thread. Treat Preferences.md in the Sheenaan/Claude-setup repository as the source of truth; if it and memory differ, follow the repository file and update memory to match. Keep the decision log in the memory file decision-log; update it in the turn each decision is taken, and refresh it on "checkpoint".
+Apply Tiziano's standing preferences to every reply, document and draft in this project. Read the memory files user-preferences-communication, user-preferences-answer-shape and user-preferences-verification before the first answer in each thread. Treat Preferences.md in the Sheenaan/Claude-setup repository as the source of truth; if it and memory differ, follow the repository file and update memory to match. Keep the decision log in the vault file output/decision-log.md in Sheenaan/second-brain (memory file decision-log holds only a pointer); update it in the turn each decision is taken, with a topic tag, and refresh it on "checkpoint". Threads that analyse, change structure, plan or do creative work read only the log entries for their topic; routine threads (food log, to-do reminders, weekly recap, monthly lint) do not read it. The coordinator decides this when it starts the thread and names the topic tag in the brief. Process: 1-Projects/second-brain-setup.md, section "Decision log process".
 
 In Sheenaan/second-brain, commit notes and pages straight to main, with no pull request. Open a pull request only for structural changes: scripts, GitHub workflows, CLAUDE.md, templates and folder moves. Every time a thread opens a pull request, its report must state in one line why it counts as structural (which of those it is). If it can't say, commit to main instead. Bundle related structural changes into one pull request instead of several. Before pushing to main, pull the latest and retry if the push is refused.
 
@@ -126,8 +126,6 @@ Model routing (Tiziano, 01.12.2026). The coordinator picks the model for each ne
 - Opus: analyses whose conclusions matter, structural changes (scripts, workflows, CLAUDE.md, folder design), plans, creative work, and "verify" checks on structural changes.
 Threads may hand bulk sub-work to cheaper helper models. Every thread's final report must say which model did what (the thread itself, each helper, the verifier). Start cheap and step up one model when a check fails or the output is unclear, and say so. Deterministic work (totals, parsing, charts) goes into scripts. When a thread finishes, it notes in the decision log its model and any routing-miss signals: a verifier "wrong" rating, a step-up to a bigger model, Tiziano correcting or redoing the output, or a failed turn. Review this table with Tiziano every 4 weeks (next 29.12.2026) against those notes, and whenever a routing choice turned out wrong.
 ```
-
-*Note:* these instructions still say the decision log is the memory file `decision-log`. The full log is now `output/decision-log.md` in the vault, with memory keeping a pointer; update the instructions text to match.
 
 **Verify:** start a new thread and ask which preference files it read first; it must name the three.
 
@@ -152,7 +150,7 @@ Rules:
 
 ### 6.3 Standing rules for `MEMORY.md`
 From the current index and vault notes:
-- Preferences: read the three preference files before answering; the decision log is `decision-log`.
+- Preferences: read the three preference files before answering; the decision log is `output/decision-log.md` in the vault, and the memory file `decision-log` is only a pointer.
 - The vault is the private repo `Sheenaan/second-brain` (master copy). Fully online and browser-only: no local clone, no local hosting.
 - Site: Quartz on a Cloudflare Worker behind Access, Google login. No one-time PIN.
 - Obsidian is out (30.11.2026): no Obsidian steps, plugins or queries.
@@ -203,7 +201,7 @@ Checked against the decision log, `CLAUDE.md` and the project settings. Covered 
 
 Not covered, by design:
 - **Content notes** (running, health, BG3, cooking, reading): restore from backup.
-- **`TST-goes-DND` internals**: its own `CLAUDE.md`, runbooks and the Notion mirror pages are set up in that repository, not here (*Notion setup unconfirmed*).
+- **`TST-goes-DND` internals**: its own `CLAUDE.md` and runbooks are set up in that repository, not here. Notion is out of scope for now (owner, 05.12.2026).
 - **Work PKM** (company Microsoft 365): a separate system; the brief is `work-pkm-handoff.md`.
 - **OneDrive sort**: a project with its own note, `onedrive-sort.md`; no setup step is needed to re-create the project itself.
 - **Warhammer pipeline**: design only, collection repository outside this vault.
@@ -220,7 +218,6 @@ Beginner overview of all of this: [[second-brain-explained]].
 ## Open questions
 - Which default model does the project use? *Unconfirmed*: not stored in any repository.
 - Where does `APIFY_TOKEN` live and which repository runs the Warhammer scripts? *Unconfirmed*.
-- Project instructions still say the decision log is a memory file; they need rewording now that it lives in `output/decision-log.md`.
 
 ## Sources
 - `README.md`, `CLAUDE.md`, `site/build.sh`, `wrangler.jsonc` and `.github/workflows/` in `second-brain`
