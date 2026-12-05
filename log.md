@@ -183,3 +183,4 @@ updated: 2026-11-29
 2026-12-05 14:31 | edit | Decision log: routing-miss signal, extrapolation stated as fact (Warhammer thread) | [[decision-log]]
 2026-12-05 14:34 | edit | Decision log: number-label rule, Claude-setup PR 4 | [[decision-log]]
 2026-12-05 19:40 | edit | Backup first run succeeded (owner); to-do closed | [[second-brain-setup]]
+2026-12-05 14:47 | edit | Decision log: first backfill attempt findings (Warhammer) | [[decision-log]]
