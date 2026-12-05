@@ -228,6 +228,7 @@ Owner
 - **Single global player weight:** ignores that expertise is faction-specific.
 - **Reactions or message counts as a quality signal:** measures popularity, not accuracy.
 - **Discord tag as key:** tags change.
+- **Player name only, no id** (owner's first requirement, 02.12.2026): names change, so name changes could not be tracked; the stable `author.id` is kept (owner, 05.12.2026).
 - **External database** (SQLite, hosted DB): breaks the browser-only, GitHub-as-store setup; the `data/` JSONL files diff and read on github.com (the gzipped raw files do not, but they are never read by hand). Revisit if volume exceeds the estimate by 10×.
 - **Storing decayed scores:** a mechanism change would rewrite history; decay applied at read time instead.
 - **Calendar half-life as the main fading** (owner, 02.12.2026): advice on a still-viable, unchanged archetype stays valid; an old date alone says little.
