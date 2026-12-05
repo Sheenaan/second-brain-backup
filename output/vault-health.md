@@ -10,7 +10,7 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:03. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:16. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
 Notes checked: 87 (41 in 3-Resources). Findings: 39.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
@@ -27,6 +27,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
 - Projects not updated for 30 days: 0
+- Resource notes not updated or reviewed for 180 days: 0
 - Still in the inbox: 1
 - Decision-log entries without a valid tag or date: 0
 - PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 20
