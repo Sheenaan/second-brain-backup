@@ -157,3 +157,4 @@ updated: 2026-11-29
 2026-12-05 12:20 | edit | Re-creation guide: added neural.network as domain candidate | [[recreate-vault-and-site]]
 2026-12-05 11:17 | edit | Warhammer design: ingestion in a separate repo (owner) | [[warhammer-player-profiling-design]]
 2026-12-05 11:17 | edit | Decision log: Warhammer ingestion in separate repo | [[decision-log]]
+2026-12-05 11:20 | edit | Decision log: owner clarification on Warhammer ingestion (waiver, own code, risk accepted) | [[decision-log]]
