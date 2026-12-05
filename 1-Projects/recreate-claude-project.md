@@ -94,6 +94,7 @@ Key facts:
 - Workflows (all in `second-brain/.github/workflows/`):
   - *Garmin sync*: daily `15 3 * * *` UTC (04:15 Zurich in winter), commits runs to `0-Inbox/` and `raw/running/garmin/`.
   - *Running trends*: Mondays `30 4 * * 1` UTC (05:30 Zurich in winter), rebuilds `running-trends.md` and four SVG charts.
+  - *Vault backup*: 2nd of each month `0 3 2 * *` UTC, bundles the repository as a 90-day artifact (PR #56, 05.12.2026).
   - *Vault lint*: every push to `main` and Mondays `0 5 * * 1` UTC, writes `output/vault-health.md`.
 - `TST-goes-DND` has its own workflows: *Rebuild second-brain site*, *Check player area*, *Watch main*.
 - D&D vault: `site/build.sh` clones `TST-goes-DND` `main` into `2-Areas/dnd-vault/` at build time (git-ignored, not a submodule, because Cloudflare cannot clone private submodules). Read-only from the vault. Hub note: `dnd.md`.

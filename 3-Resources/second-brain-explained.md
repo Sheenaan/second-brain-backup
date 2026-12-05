@@ -118,9 +118,10 @@ flowchart LR
    - *Run data:* one row per run in [[running-run-log]], and a race analysis page for races. *Example:* [[2026-05-30-lenzburg-10k]] ends with a Takeaways section drawn from that run.
    - *Your own thought:* filed in the right place and marked as yours.
    - *A task or project idea:* not filed; Claude lists it for you to decide.
-4. **Link.** Each new note is added to a MOC and linked both ways with related notes.
-5. **Log.** Every change adds one line to `log.md`.
-6. **Report.** Claude tells you what was created, what changed and what is left for you.
+4. **Synthesise.** When 3 or more notes cover the same sub-theme, Claude writes one synthesis note that combines them, using only what those notes say.
+5. **Link.** Each new note is added to a MOC and linked both ways with related notes.
+6. **Log.** Every change adds one line to `log.md`.
+7. **Report.** Claude tells you what was created, what changed and what is left for you.
 
 **Automatic feeds**
 - **Running data, nightly at 04:15:** a script pulls new runs from the watch maker's service, adds weather and recovery data, and drops a note such as `garmin-runs-2026-12-03.md` into the inbox. A weekly job on Mondays files them and writes a recap in `running-weekly/`.
@@ -129,7 +130,7 @@ flowchart LR
 
 **Safety checks**
 - **Verify:** for analyses and structural changes, a second, independent Claude tries to break the result and rates each claim *holds*, *weak* or *wrong*. *Example:* the study [[blowup-study]] was checked this way and two details were rated wrong.
-- **Lint:** a script checks structure on every change and weekly (broken links, orphan notes, bad headers). The result is the page [[vault-health]]; Claude reviews it monthly and only proposes fixes.
+- **Lint:** a script checks structure on every change and weekly (broken links, orphan notes, bad headers, resource notes not updated or reviewed for 180 days). The result is the page [[vault-health]]; Claude reviews it monthly and only proposes fixes.
 
 ## 5. Using it day to day
 **Reading:** open the website. Use search, the graph view and the backlinks panel to move around.
@@ -201,6 +202,7 @@ flowchart TD
 **Design choices made along the way**
 - **Fully online:** nothing runs on your own computer; the desktop note app Obsidian was dropped.
 - **Master copy in GitHub:** the website can be rebuilt from it at any time.
+- **Backup:** once a month a workflow saves a full copy of the repository for 90 days; download it to keep one outside GitHub.
 - **Cost:** about CHF 0 for hosting, plus the Claude subscription.
 - **Not built:** automatic scraping of chat apps; a separate task-manager app.
 
