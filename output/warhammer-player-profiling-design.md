@@ -28,7 +28,7 @@ Proposed structure for turning a Discord stream from an elite Warhammer 40k serv
 - **Real names** stay in `data/`, off the site.
 - **Identity links:** a tag → person → results link counts only after manual confirmation.
 - **Deletion on opt-out:** deferred until after the proof of concept, pending legal advice.
-- **Out of scope here:** the ingestion route (bot token or Apify actor) is the owner's decision; this design covers nothing upstream of the files in `raw/`.
+- **Ingestion lives in a separate repo** (owner, 05.12.2026: `Sheenaan/community-sentiment-ingestion`). This design covers nothing upstream of the files that reach `raw/warhammer/`; the handoff format (fields, one file per channel and day) is to be agreed with that repo. The consent filter and the name-only rule must be applied before files reach this vault.
 
 ## Proposed design
 
