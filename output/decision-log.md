@@ -15,21 +15,6 @@ Working log of the PKM project's decisions, with the value each one replaced and
 
 Topic tags: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [garmin] [verify-routing] [formatting] [onedrive] [work-pkm] [setup]. Use the filter in [[second-brain-setup]] to see one topic.
 
-## Current state
-
-- Setup complete on 30.11.2026. `DND_REPO_TOKEN` and the deploy hook are set. The D&D repo workflow run of 30.11.2026 at 09:02 triggered the rebuild successfully.
-- The remaining items are low-priority to-dos in [[second-brain-setup]] and the running to-dos in [[running]].
-- The project was upgraded from a classic claude.ai project on 29.11.2026.
-- Standing preferences were adopted from `Sheenaan/Claude-setup` `Preferences.md` into project memory on 29.11.2026.
-- The vault scaffold was built in the project files at `/mnt/project-files/second-brain` on 29.11.2026. It holds CLAUDE.md, README.md (setup guide), the PARA folders, MOCs, templates, log.md and the tasks overview.
-- The scaffold was pushed to the private repo `Sheenaan/second-brain`, branch `main`, commit `a7f3602` on 29.11.2026. The repo saved to the project. The repo is the source of truth; the project-files copy is the initial snapshot only.
-- The private Quartz site build was added (`sitebuild.sh`, pinned Quartz 4.5.2), commit `585d62d` on 29.11.2026.
-- The Cloudflare Pages deploy and Access were not yet done at that point (owner's steps, README section 6).
-- The workflow was switched to fully online (commit `dd3eda5`).
-- Deployment moved to Cloudflare Workers with `wrangler.jsonc` (commit `9729286`).
-- Build output moved to `dist`, with build tools deleted after the build. This fixed the 25 MB per-file upload error (commit `aa00b59`).
-- The owner's first Pages-style attempt failed with "could not detect a directory containing static files".
-
 ## Decisions
 
 - [setup] 05.12.2026 Decision log moved into the vault as `output/decision-log.md`. Its process is documented in [[second-brain-setup]] under "Decision log process". Steps 2 and 3 are built; steps 4 to 10 are planned. Oral decisions in chat are logged by the coordinator in the turn they are taken. The monthly lint finds structural changes only. Replaced the project-memory decision log as the only copy (memory keeps a condensed copy).
@@ -103,6 +88,8 @@ Topic tags: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [
 - [formatting] 01.12.2026 Note layout: no "Current state" section (open items become to-dos or open questions, settled points decisions, key dates go in the intro); source file lists go in a `## Sources` section before Related, not in the intro. Applied to `running-anchoring-plan`, `running`, CLAUDE.md and templates. PR #19. Owner's feedback on the anchoring plan. Replaced the Current state section and source list in the intro.
 - [site] 01.12.2026 Status box under every page title on the site ("N open to-dos · N decisions · N open questions", each linked to its section), computed at build time by a Quartz transformer (`site/plugins/statusCounter.ts`), never by hand. Page layout: content first, then To do, Open questions, Decisions, Rejected options, Done, Related (CLAUDE.md, templates). Anchoring plan reordered accordingly. PR #17. Owner: "Do it everywhere." Replaced tracking sections above the main content. Rejected: hand-written link list (goes stale).
 - [site] 01.12.2026 Site font Lato (body and headings, 400–700), body 17 px, line height 1.7, 70-character measure; the first `# Heading` becomes the page title (was file name plus duplicate heading). PR #17. Replaced Source Sans Pro and Schibsted Grotesk.
+
+- [setup] 05.12.2026 Owner chose option A: "Current state" section dropped from the decision log, to match the CLAUDE.md rule (no Current state section). No CLAUDE.md change, so no pull request. Replaced the Current state section kept at owner's request in the 05.12.2026 paste. Rejected: keeping the section and changing CLAUDE.md (structural PR, a rule exception, a second place to keep current). Reason: the dated Decisions list already carries the state.
 
 ## Rejected options
 
