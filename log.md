@@ -153,3 +153,4 @@ updated: 2026-11-29
 2026-12-05 11:40 | edit | Added vault, GitHub and Cloudflare re-creation guide; updated decision-log pointers | [[recreate-vault-and-site]]
 2026-12-05 12:10 | edit | Re-creation guide: vault name and domain marked not decided | [[recreate-vault-and-site]]
 2026-12-05 11:10 | edit | Decision log: Current state section dropped (owner option A), decision logged; CLAUDE.md unchanged | [[decision-log]]
+2026-12-05 11:12 | edit | Decision-log automation: topic filter script, CLAUDE.md rule, lint check for unlogged PRs and structural commits (PR) | [[decision-log]]

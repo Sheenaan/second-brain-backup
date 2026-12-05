@@ -13,7 +13,7 @@ draft: true
 
 Working log of the PKM project's decisions, with the value each one replaced and the options rejected. Copied from the owner's paste on 05.12.2026. Each later entry is appended by the thread that takes the decision, with a topic tag at the start.
 
-Topic tags: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [garmin] [verify-routing] [formatting] [onedrive] [work-pkm] [setup]. Use the filter in [[second-brain-setup]] to see one topic.
+Topic tags: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [garmin] [verify-routing] [formatting] [onedrive] [work-pkm] [setup]. To see one topic, run `python scripts/decision_log.py <tag> [--open]` (process in [[second-brain-setup]]).
 
 ## Decisions
 
@@ -90,6 +90,7 @@ Topic tags: [site] [vault-structure] [running] [health-food] [warhammer] [dnd] [
 - [site] 01.12.2026 Site font Lato (body and headings, 400–700), body 17 px, line height 1.7, 70-character measure; the first `# Heading` becomes the page title (was file name plus duplicate heading). PR #17. Replaced Source Sans Pro and Schibsted Grotesk.
 
 - [setup] 05.12.2026 Owner chose option A: "Current state" section dropped from the decision log, to match the CLAUDE.md rule (no Current state section). No CLAUDE.md change, so no pull request. Replaced the Current state section kept at owner's request in the 05.12.2026 paste. Rejected: keeping the section and changing CLAUDE.md (structural PR, a rule exception, a second place to keep current). Reason: the dated Decisions list already carries the state.
+- [setup] 05.12.2026 Decision-log upkeep automated (owner: "Implement it"; steps 7 to 10 of the process). Read: `scripts/decision_log.py <tag> [--open]` prints only that topic's entries (tags read from the log's "Topic tags:" line). Write: CLAUDE.md section "Decision log" makes each deciding thread append one tagged, dated entry in the same commit or PR. Check: `scripts/vault_lint.py` lists malformed entries and merged PRs and direct structural commits of the last 31 days that no entry names (matched by `#N` or 7-character hash), with a proposed line each, in `output/vault-health.md`; it never edits the log. Assumptions: PRs merge with merge commits ("Merge pull request #N"); a `#N` from another repo can hide a same-numbered PR here (false negative accepted). Rejected: GitHub API for PRs (token and rate limit for no gain over git history); calendar-month window (rolling 31 days covers the previous month whenever the monthly lint runs); auto-appending lines (log is decisions, owner approves). PR on branch `claude/project-thread-86dt2d`. Model Opus (thread). Routing-miss signals: none.
 
 ## Rejected options
 

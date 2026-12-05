@@ -23,10 +23,10 @@ Documented 05.12.2026. The log is [[decision-log]] (`output/decision-log.md`). E
 4. **Coordinator decides whether the thread reads the log.** Routine threads (food log, to-do reminders, weekly recap, monthly lint): no. Analyses, structural changes, plans, creative work: yes. Unclear: yes, topic entries only. *Status: planned.*
 5. **Coordinator picks the topic tag** for the filter. *Status: planned.*
 6. **Coordinator writes the brief** with the log line. *Status: planned.*
-7. **Thread runs a topic-filter script** that prints only entries with its tag. *Status: planned.*
-8. **Thread works and records any decision.** *Status: planned.*
-9. **Thread appends its own dated, tagged entry** to `output/decision-log.md` in the same commit. *Status: planned.*
-10. **Monthly lint lists merged PRs and structural commits of the month** without a log entry, and proposes the missing lines (proposes only). *Status: planned.*
+7. **Thread runs a topic-filter script** that prints only entries with its tag: `python scripts/decision_log.py <tag> [--open]`. *Status: built (05.12.2026).*
+8. **Thread works and records any decision.** Rule in CLAUDE.md, section "Decision log". *Status: built (05.12.2026).*
+9. **Thread appends its own dated, tagged entry** to `output/decision-log.md` in the same commit or pull request. *Status: built (05.12.2026).*
+10. **Monthly lint lists merged PRs and structural commits of the last 31 days** without a log entry, and proposes the missing lines (proposes only). `scripts/vault_lint.py` writes them to `output/vault-health.md` on every push and every Monday; the monthly lint completes and proposes them. *Status: built (05.12.2026).*
 
 *Limit:* oral decisions in chat are logged by the coordinator in the turn they are taken. The lint check finds structural changes only.
 
