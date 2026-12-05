@@ -77,6 +77,7 @@ Do this straight after the first deploy; until then the site is public.
 ## 8. Domain, vault name and email (not decided)
 The vault has no committed public name or domain (owner, 05.12.2026). The site runs on `second-brain.tt-testa.workers.dev` and the Worker is named `second-brain`.
 - `cortex.testa.ink` with an email inlet through Cloudflare Email Routing was only a candidate in the decision log (30.11.2026); it was not bought and is *not* part of the setup.
+- `neural.network` is a second candidate (owner, 05.12.2026). Whether he owns it, or which TLD it uses, is *unconfirmed*; it is not part of the setup either.
 - If a name is chosen later:
   1. Buy the domain (manual) and add it to Cloudflare.
   2. Add a custom domain to the Worker and set `SITE_BASE_URL` to it so Quartz builds correct links. The team domain `curly-hill-e172.cloudflareaccess.com` stays, so the Google redirect needs no change.
@@ -91,7 +92,7 @@ See [[recreate-claude-project]], section 8, for the key. After the first backfil
 
 ## Open questions
 - Is any GitHub branch protection set on `second-brain`? *Unconfirmed.*
-- Which vault name or domain, if any? Not decided; `cortex.testa.ink` was only a candidate.
+- Which vault name or domain, if any? Not decided; `cortex.testa.ink` and `neural.network` are candidates only.
 - `CLAUDE.md` and the content notes cannot be rebuilt from this note; they depend on the repository backup.
 
 ## Sources
