@@ -90,7 +90,7 @@ The *Vault backup* workflow runs on the 2nd of each month (`0 3 2 * *` UTC) and 
 - It bundles the whole repository (`git bundle`) and keeps it as a 90-day artifact; download it to keep a copy outside GitHub.
 - If `BACKUP_REPO_TOKEN` exists, it also pushes `main` and a dated tag `backup-YYYY-MM-DD` to `Sheenaan/second-brain-backup`. It never forces. Checkout runs with `persist-credentials: false`, otherwise the checkout token overrides the backup token.
 - A second run on the same day fails, because the tag already exists; delete that tag in the backup repository first.
-- **Verify:** run the workflow once; the backup repository shows the new commit and tag, and the run page lists the artifact.
+- **Verify (first run succeeded 05.12.2026, owner):** run the workflow once; the backup repository shows the new commit and tag, and the run page lists the artifact.
 
 ## 10. Garmin and automation checks (manual, then Claude)
 See [[recreate-claude-project]], section 8, for the key. After the first backfill run:
@@ -100,7 +100,6 @@ See [[recreate-claude-project]], section 8, for the key. After the first backfil
 
 ## Open questions
 - Is any GitHub branch protection set on `second-brain`? *Unconfirmed.*
-- Has the first backup run to `second-brain-backup` succeeded? *Unconfirmed*: the token secret was not yet saved on 05.12.2026.
 - Which vault name or domain, if any? Not decided; `cortex.testa.ink` and `neural.network` are candidates only.
 - `CLAUDE.md` and the content notes cannot be rebuilt from this note; they depend on the repository backup.
 

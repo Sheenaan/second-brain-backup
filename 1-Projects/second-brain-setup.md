@@ -33,13 +33,13 @@ Documented 05.12.2026. The log is [[decision-log]] (`output/decision-log.md`). E
 ## To do
 Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 deadline. Deadlines are proposals; change them freely.
 
-- [ ] #todo 🔼 Create the Actions secret `BACKUP_REPO_TOKEN` (fine-grained, repo `Sheenaan/second-brain-backup` only, permissions *Contents: Read and write* and *Workflows: Read and write*; the second is needed because the pushed `main` contains `.github/workflows/` files), then run *Vault backup* once (a second run on the same day fails because the dated tag already exists in the backup repository; delete that tag first) — reason: the repo exists (created 05.12.2026) but the second backup copy is skipped until the secret exists 📅 2026-12-12
 - [ ] #todo 🔽 Download the *Vault backup* artifact and keep it outside GitHub; repeat every month (re-add this task when done) — reason: the 90-day artifact is the only copy that leaves GitHub (assumed) 📅 2027-01-05
 - [ ] #todo 🔽 Renew `BACKUP_REPO_TOKEN` before it expires — reason: the second backup copy stops silently when the token lapses 📅 2027-12-05
 - [ ] #todo 🔽 Set up phone capture to `0-Inbox/` following `output/phone-capture-shortcut.md` (Android recipe ready 05.12.2026; optional) — reason: capture should take seconds (assumed)
 - [ ] #todo 🔽 Renew `DND_REPO_TOKEN` before it expires — reason: the site build fails (403) when the token lapses 📅 2027-11-15
 
 ## Done
+- [x] `BACKUP_REPO_TOKEN` saved and first *Vault backup* run succeeded (owner) ✅ 2026-12-05
 - [x] Backup repo `Sheenaan/second-brain-backup` created; *Vault backup* workflow (monthly bundle artifact, push to the repo once the token exists) merged, PRs #56–#58 ✅ 2026-12-05
 - [x] Stale-note lint (`reviewed:` field, concept notes, 180 days) and automatic synthesis notes at ingest merged, PR #56 and #57 ✅ 2026-12-05
 - [x] Decision log moved into the vault with topic filter, write rule and lint check (steps 7–10 above) ✅ 2026-12-05
