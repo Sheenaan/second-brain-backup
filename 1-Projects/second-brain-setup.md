@@ -45,6 +45,7 @@ Format: priority (⏫ high, 🔼 medium, 🔽 low) · task · reason · 📅 dea
 
 ## Related
 - [[recreate-claude-project]]
+- [[recreate-vault-and-site]]
 - [[home-moc]]
 - [[dnd]]
 - [[todo-overview]]

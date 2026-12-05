@@ -35,7 +35,7 @@ Three GitHub repositories under the account `Sheenaan`:
 | Repository | Visibility | Holds |
 | --- | --- | --- |
 | `second-brain` | private | the vault (master copy), scripts, workflows, site build |
-| `Claude-setup` | *unconfirmed* | `Preferences.md`, Tiziano's standing preferences (source of truth) |
+| `Claude-setup` | public (decision log, 29.11.2026) | `Preferences.md`, Tiziano's standing preferences (source of truth) |
 | `TST-goes-DND` | private | D&D campaign archive, its own `CLAUDE.md` and runbooks |
 
 1. Create or restore each repository. If starting from nothing, recreate `second-brain` from its backup or clone; the structure is in section 5.
@@ -44,7 +44,7 @@ Three GitHub repositories under the account `Sheenaan`:
 4. **Verify:** the Claude project can list all three repositories (step 6.1).
 
 ## 3. Cloudflare Worker, Access and Google login (manual)
-Full click-path with every setting: `README.md` sections 6.1, 6.2, 6.2b and 6.2c in the vault repository. Summary:
+Full click-path with every setting: [[recreate-vault-and-site]] and `README.md` sections 6.1 to 6.2c. Summary:
 
 1. Cloudflare account, *Workers & Pages* → import `second-brain` (production branch `main`, project name `second-brain`, build command `bash site/build.sh`, deploy command `npx wrangler deploy`). `wrangler.jsonc` serves `./dist`.
 2. Site address: `https://second-brain.tt-testa.workers.dev` (also `baseUrl` in `site/quartz.config.ts`).
@@ -124,7 +124,7 @@ Model routing (Tiziano, 01.12.2026). The coordinator picks the model for each ne
 Threads may hand bulk sub-work to cheaper helper models. Every thread's final report must say which model did what (the thread itself, each helper, the verifier). Start cheap and step up one model when a check fails or the output is unclear, and say so. Deterministic work (totals, parsing, charts) goes into scripts. When a thread finishes, it notes in the decision log its model and any routing-miss signals: a verifier "wrong" rating, a step-up to a bigger model, Tiziano correcting or redoing the output, or a failed turn. Review this table with Tiziano every 4 weeks (next 29.12.2026) against those notes, and whenever a routing choice turned out wrong.
 ```
 
-*Note:* these instructions still say the decision log is the memory file `decision-log`. The coordinator brief says it is moving to `output/decision-log.md` in the vault, with memory keeping a pointer; that move was not yet in the repository on 05.12.2026 (*unconfirmed*). Update the instructions text when it lands.
+*Note:* these instructions still say the decision log is the memory file `decision-log`. The full log is now `output/decision-log.md` in the vault, with memory keeping a pointer; update the instructions text to match.
 
 **Verify:** start a new thread and ask which preference files it read first; it must name the three.
 
@@ -137,7 +137,7 @@ Create these in the project memory (folder `/channel_private/`). One file per su
 | `user-preferences-communication` | tone, locale, voice, drafting rules, decision propagation, when to ask | copy from `Preferences.md` in `Claude-setup` |
 | `user-preferences-answer-shape` | Minto/SCQA shape, visual cues, colour accents, tree views, model-suggestion table, sources | copy from `Preferences.md` |
 | `user-preferences-verification` | falsifier and checks, recompute, accuracy | copy from `Preferences.md` |
-| `decision-log` | dated decisions, rejected options, open points | restore from the vault copy `output/decision-log.md` once it exists (*unconfirmed*), else from the latest pasted copy |
+| `decision-log` | pointer to `output/decision-log.md` in the vault (the full log lives there since 05.12.2026) | create a short pointer file; restore the log itself from the vault |
 | `feedback-site-visibility-mentions` | do not remind Tiziano what other site users can see | from 6.3 |
 
 Rules:
@@ -204,9 +204,8 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 
 ## Open questions
 - Which default model does the project use? *Unconfirmed*: not stored in any repository.
-- Is `Claude-setup` private? *Unconfirmed*; the project has access to it.
 - Where does `APIFY_TOKEN` live and which repository runs the Warhammer scripts? *Unconfirmed*.
-- Decision log: the move to `output/decision-log.md` was not in `main` on 05.12.2026; update steps 6.1 and 6.2 when it lands.
+- Project instructions still say the decision log is a memory file; they need rewording now that it lives in `output/decision-log.md`.
 
 ## Sources
 - `README.md`, `CLAUDE.md`, `site/build.sh`, `wrangler.jsonc` and `.github/workflows/` in `second-brain`
@@ -215,6 +214,7 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 
 ## Related
 - [[second-brain-setup]]
+- [[recreate-vault-and-site]]
 - [[home-moc]]
 - [[dnd]]
 - [[warhammer-player-profiling-design]]
