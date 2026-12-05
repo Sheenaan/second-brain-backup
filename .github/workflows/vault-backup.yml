@@ -1,6 +1,8 @@
 # Monthly backup: bundles the whole repository (all branches, full history) into one file and keeps it as a
 # workflow artifact for 90 days. Download it from the run's page (Actions > Vault backup) to keep a copy outside GitHub.
-# No secrets needed. A copy that leaves GitHub automatically would need a storage account and a secret: not set up.
+# Second copy: when the secret BACKUP_REPO_TOKEN exists (fine-grained token, Contents read/write on
+# Sheenaan/second-brain-backup only), the workflow also pushes main and a dated tag there. Without the secret that step is skipped.
+# It never forces or deletes: a bad change here cannot overwrite the copy. The copy holds the full history incl. draft notes: keep it private.
 name: Vault backup
 on:
   schedule:
@@ -26,3 +28,12 @@ jobs:
           name: second-brain-bundle
           path: second-brain-*.bundle
           retention-days: 90
+      - name: Push copy to the backup repository
+        env:
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          if [ -z "$BACKUP_REPO_TOKEN" ]; then echo "BACKUP_REPO_TOKEN not set; skipping the second copy."; exit 0; fi
+          tag="backup-$(date -u +%Y-%m-%d)"
+          git tag "$tag"
+          git remote add backup "https://x-access-token:${BACKUP_REPO_TOKEN}@github.com/Sheenaan/second-brain-backup.git"
+          git push backup "refs/heads/main:refs/heads/main" "refs/tags/$tag"
