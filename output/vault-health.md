@@ -10,15 +10,15 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:00. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:01. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 82 (39 in 3-Resources). Findings: 15.
+Notes checked: 83 (39 in 3-Resources). Findings: 14.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to go).
 
 ## Summary
 - Broken links: 0
 - Duplicate file names: 0
-- Orphan notes: 1
+- Orphan notes: 0
 - Resource notes in no MOC: 3
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
@@ -28,9 +28,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (261 to 
 - Folders over the size limit: 0
 - Projects not updated for 30 days: 0
 - Still in the inbox: 1
-
-## Orphan notes
-- output/warhammer-player-profiling-design.md
 
 ## Resource notes in no MOC
 - output/decision-log.md
