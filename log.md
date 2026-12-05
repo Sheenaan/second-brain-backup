@@ -168,3 +168,4 @@ updated: 2026-11-29
 2026-12-05 14:50 | edit | Phone capture shortcut how-to (proposal, not set up) | [[phone-capture-shortcut]]
 2026-12-05 15:20 | edit | Guide and re-creation notes updated for PR #56 (synthesis, stale review, backup) | [[second-brain-explained]]
 2026-12-05 12:30 | edit | Decision log: PR #56 post-merge verification result and routing-miss signals | [[decision-log]]
+2026-12-05 15:50 | edit | Structural PR: backup copy to second repo (guarded), stale check narrowed, reviewed: rule corrected; to-dos and decision log | [[decision-log]]
