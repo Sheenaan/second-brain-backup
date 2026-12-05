@@ -147,3 +147,4 @@ updated: 2026-11-29
 2026-12-02 15:55 | edit | Warhammer design: four meta-change signals (rules, results, top tables, chat shift) and owner override on review flags | [[warhammer-player-profiling-design]]
 2026-12-02 16:43 | edit | Food log 02.12.2026: added 4 dry dates to the snack (as stated) | [[2026-12-02-food-log]]
 2026-12-02 17:03 | edit | Warhammer design: owner requirements (consent, minimal data, real names off site, manual link confirmation, deletion deferred) | [[warhammer-player-profiling-design]]
+2026-12-05 10:37 | edit | Food log 05.12.2026: breakfast from baseline (assumed), lunch not yet reported | [[2026-12-05-food-log]]

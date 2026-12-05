@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 tags: [food-log, nutrition]
 source: ""
 publish: false
@@ -24,6 +24,7 @@ Daily record of what you eat and drink. Scope for now: tracking only. Nutrition 
 - 1 glass orange juice, Migros.
 
 ## Daily logs
+- [[2026-12-05-food-log|05.12.2026]]
 - [[2026-12-02-food-log|02.12.2026]]
 - [[2026-12-01-food-log|01.12.2026]]
 - [[2026-11-30-food-log|30.11.2026]]
@@ -55,6 +56,7 @@ Photos, saved unchanged in `raw/attachments/` (not shown on the site; open on Gi
 - [breakfast-belle-journee-bitter-orange.jpg](https://github.com/Sheenaan/second-brain/blob/main/raw/attachments/breakfast-belle-journee-bitter-orange.jpg)
 
 ## Related
+- [[2026-12-05-food-log]]
 - [[2026-12-02-food-log]]
 - [[2026-12-01-food-log]]
 - [[2026-11-30-food-log]]
