@@ -2,13 +2,17 @@
 type: moc
 owner: claude
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 tags: []
 publish: false
 ---
 # Home
 
 Master catalogue of the vault. Every MOC is linked here.
+
+## Start here
+- [[second-brain-explained|The second brain explained]] (beginner guide: concepts, structure, ingestion, architecture, Claude project)
+- [[recreate-claude-project|Re-create the Claude project]] and [[recreate-vault-and-site|the vault and site]]
 
 ## Maps of content
 - [[cooking-moc|Cooking]]

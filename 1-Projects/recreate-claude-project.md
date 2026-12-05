@@ -90,6 +90,7 @@ second-brain
 Key facts:
 - `CLAUDE.md` is the vault's rulebook (hard rules, structure, routines 1–5, task and log formats). Restore it first; every thread reads it.
 - Templates in `templates/`: `area`, `concept`, `food-log-day`, `moc`, `project`, `recipe`, `running-weekly-recap`, `source`.
+- Decision log: `output/decision-log.md` (`draft: true`, off the site) holds one bullet per decision, tagged `[site]`, `[running]` and so on; `scripts/decision_log.py <tag> [--open]` prints one topic; `scripts/vault_lint.py` flags malformed entries and merged PRs without an entry. Rules: `CLAUDE.md`, section "Decision log".
 - Workflows (all in `second-brain/.github/workflows/`):
   - *Garmin sync*: daily `15 3 * * *` UTC (04:15 Zurich in winter), commits runs to `0-Inbox/` and `raw/running/garmin/`.
   - *Running trends*: Mondays `30 4 * * 1` UTC (05:30 Zurich in winter), rebuilds `running-trends.md` and four SVG charts.
@@ -99,6 +100,8 @@ Key facts:
 - Site: Quartz 4.5.2 pinned in `site/build.sh`; own plugins for the status box and title-from-heading; excluded from the site: `raw/`, `templates/`, `CLAUDE.md`, `README.md`, `log.md`, `scripts/`, `.github/`.
 - Rules for the site and privacy: notes about gifts or surprises get `draft: true`.
 - Direct commits to `main`; pull requests only for structural changes (see the instructions below).
+
+- Other scripts to restore from backup: `garmin_sync.py`, `climbs.py`, `weather.py`, `wellness.py`, `run_analysis.py`, `trends.py`, `charts.py`, `vault_lint.py`, `decision_log.py`.
 
 **Verify:** push a trivial note to `main`; the Worker rebuilds in about 2 minutes and the note appears on the site; *Vault lint* writes a fresh `output/vault-health.md`.
 
@@ -195,7 +198,19 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 - **Other commands:** "ingest", "lint", "verify", "checkpoint", "todo: <task>".
 - **Uploads without Claude:** github.com → `raw/attachments/` or `0-Inbox/` → *Add file*; or press `.` for github.dev.
 
-## 10. How to verify the whole rebuild
+## 10. Coverage check (05.12.2026)
+Checked against the decision log, `CLAUDE.md` and the project settings. Covered here or in [[recreate-vault-and-site]]: repositories, site build, Worker, Access and Google login, D&D token and deploy hook, workflows, secrets, memory files, instructions, scheduled tasks, model routing and its review, verify routine, food-log thread, decision log, Garmin pipeline.
+
+Not covered, by design:
+- **Content notes** (running, health, BG3, cooking, reading): restore from backup.
+- **`TST-goes-DND` internals**: its own `CLAUDE.md`, runbooks and the Notion mirror pages are set up in that repository, not here (*Notion setup unconfirmed*).
+- **Work PKM** (company Microsoft 365): a separate system; the brief is `work-pkm-handoff.md`.
+- **OneDrive sort**: a project with its own note, `onedrive-sort.md`; no setup step is needed to re-create the project itself.
+- **Warhammer pipeline**: design only, collection repository outside this vault.
+
+Beginner overview of all of this: [[second-brain-explained]].
+
+## 11. How to verify the whole rebuild
 1. Site opens behind Google login and shows the home page.
 2. D&D pages appear under `2-Areas/dnd-vault/`.
 3. A new thread names the three preference files it read.
@@ -215,6 +230,7 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 ## Related
 - [[second-brain-setup]]
 - [[recreate-vault-and-site]]
+- [[second-brain-explained]]
 - [[home-moc]]
 - [[dnd]]
 - [[warhammer-player-profiling-design]]

@@ -159,3 +159,4 @@ updated: 2026-11-29
 2026-12-05 11:17 | edit | Decision log: Warhammer ingestion in separate repo | [[decision-log]]
 2026-12-05 11:20 | edit | Decision log: owner clarification on Warhammer ingestion (waiver, own code, risk accepted) | [[decision-log]]
 2026-12-05 11:30 | ingest | Recipe note from handwritten card: Pasta frolla Tiziano per crostata (con Bimby); photo saved to raw/attachments; linked from cooking-moc | [[pasta-frolla-tiziano-per-crostata]]
+2026-12-05 12:45 | edit | Added beginner article second-brain-explained; coverage check and decision-log steps in re-creation guide; linked from home-moc | [[second-brain-explained]]
