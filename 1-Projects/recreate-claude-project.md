@@ -35,6 +35,7 @@ Three GitHub repositories under the account `Sheenaan`:
 | Repository | Visibility | Holds |
 | --- | --- | --- |
 | `second-brain` | private | the vault (master copy), scripts, workflows, site build |
+| `second-brain-backup` | private | monthly backup copy of `second-brain` (created 05.12.2026; the push needs `BACKUP_REPO_TOKEN`) |
 | `Claude-setup` | public (decision log, 29.11.2026) | `Preferences.md`, Tiziano's standing preferences (source of truth) |
 | `TST-goes-DND` | private | D&D campaign archive, its own `CLAUDE.md` and runbooks |
 

@@ -170,3 +170,4 @@ updated: 2026-11-29
 2026-12-05 12:30 | edit | Decision log: PR #56 post-merge verification result and routing-miss signals | [[decision-log]]
 2026-12-05 15:50 | edit | Structural PR: backup copy to second repo (guarded), stale check narrowed, reviewed: rule corrected; to-dos and decision log | [[decision-log]]
 2026-12-05 16:05 | edit | Guide notes updated for PR #57 (second backup repo, BACKUP_REPO_TOKEN) | [[recreate-claude-project]]
+2026-12-05 16:20 | edit | Backup repo second-brain-backup recorded as created; token step remains | [[second-brain-setup]]
