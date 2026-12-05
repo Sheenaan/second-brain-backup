@@ -2,7 +2,7 @@
 type: moc
 owner: claude
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 tags: []
 publish: false
 ---
@@ -14,6 +14,7 @@ publish: false
 ### Mains
 
 ### Desserts
+- [[pasta-frolla-tiziano-per-crostata|Pasta frolla Tiziano per crostata]] (family card, with Bimby)
 
 ### Basics and sauces
 

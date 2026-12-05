@@ -158,3 +158,4 @@ updated: 2026-11-29
 2026-12-05 11:17 | edit | Warhammer design: ingestion in a separate repo (owner) | [[warhammer-player-profiling-design]]
 2026-12-05 11:17 | edit | Decision log: Warhammer ingestion in separate repo | [[decision-log]]
 2026-12-05 11:20 | edit | Decision log: owner clarification on Warhammer ingestion (waiver, own code, risk accepted) | [[decision-log]]
+2026-12-05 11:30 | ingest | Recipe note from handwritten card: Pasta frolla Tiziano per crostata (con Bimby); photo saved to raw/attachments; linked from cooking-moc | [[pasta-frolla-tiziano-per-crostata]]
