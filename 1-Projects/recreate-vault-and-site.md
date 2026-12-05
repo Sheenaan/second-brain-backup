@@ -74,12 +74,14 @@ Do this straight after the first deploy; until then the site is public.
 3. Cloudflare → *Build* → *Deploy Hooks* → create one for `main`. In `TST-goes-DND` → Actions secrets → `SECOND_BRAIN_DEPLOY_HOOK`. The workflow `rebuild-second-brain.yml` there calls it on each push to `main`.
 4. **Verify:** build log shows `D&D vault fetched: <hash>`; run *Rebuild second-brain site* manually and read `Rebuild triggered.`
 
-## 8. Domain and email (not done)
-The decision log records a plan for `cortex.testa.ink` with an email inlet `tiziano@testa.ink` through Cloudflare Email Routing (30.11.2026). The domain was *not bought* when that was written, and the site still runs on `workers.dev` (*unconfirmed* whether anything changed since). If pursued:
-1. Buy the domain (manual) and add it to Cloudflare.
-2. Add a custom domain to the Worker; set `SITE_BASE_URL` to it so Quartz builds correct links; update the Access application and Google redirect only if the team domain changes (it does not).
-3. Email Routing → route the address to a mailbox. Nothing in the vault reads inbound email yet, so this step has no consumer.
-4. **Verify:** the new domain loads behind the same Google login.
+## 8. Domain, vault name and email (not decided)
+The vault has no committed public name or domain (owner, 05.12.2026). The site runs on `second-brain.tt-testa.workers.dev` and the Worker is named `second-brain`.
+- `cortex.testa.ink` with an email inlet through Cloudflare Email Routing was only a candidate in the decision log (30.11.2026); it was not bought and is *not* part of the setup.
+- If a name is chosen later:
+  1. Buy the domain (manual) and add it to Cloudflare.
+  2. Add a custom domain to the Worker and set `SITE_BASE_URL` to it so Quartz builds correct links. The team domain `curly-hill-e172.cloudflareaccess.com` stays, so the Google redirect needs no change.
+  3. Email Routing is optional; nothing in the vault reads inbound email yet.
+  4. **Verify:** the new domain loads behind the same Google login.
 
 ## 9. Garmin and automation checks (manual, then Claude)
 See [[recreate-claude-project]], section 8, for the key. After the first backfill run:
@@ -89,7 +91,7 @@ See [[recreate-claude-project]], section 8, for the key. After the first backfil
 
 ## Open questions
 - Is any GitHub branch protection set on `second-brain`? *Unconfirmed.*
-- Was `cortex.testa.ink` bought? *Unconfirmed*; the site still uses `workers.dev`.
+- Which vault name or domain, if any? Not decided; `cortex.testa.ink` was only a candidate.
 - `CLAUDE.md` and the content notes cannot be rebuilt from this note; they depend on the repository backup.
 
 ## Sources

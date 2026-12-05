@@ -151,3 +151,4 @@ updated: 2026-11-29
 2026-12-05 10:59 | edit | Decision log moved to output/decision-log.md (draft: true, off the site); decision-log process documented in second-brain-setup | [[decision-log]]
 2026-12-05 11:20 | edit | Added step-by-step guide to re-create the Claude project; linked from second-brain-setup | [[recreate-claude-project]]
 2026-12-05 11:40 | edit | Added vault, GitHub and Cloudflare re-creation guide; updated decision-log pointers | [[recreate-vault-and-site]]
+2026-12-05 12:10 | edit | Re-creation guide: vault name and domain marked not decided | [[recreate-vault-and-site]]
