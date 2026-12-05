@@ -62,7 +62,7 @@ Names only. Never write a value into a note, a thread or memory.
 | `DND_REPO_TOKEN` | Cloudflare Worker → Settings → Build → secret | read-only token to fetch `TST-goes-DND` at build | fine-grained, *Contents: Read-only*; expires 15.11.2027; renew before |
 | `SECOND_BRAIN_DEPLOY_HOOK` | `TST-goes-DND` → Actions secrets | triggers a site rebuild on each push to its `main` | URL of a Cloudflare deploy hook for `main` |
 | `GARMIN_PERSONAL_API_KEY` | `second-brain` → Actions secrets | daily Garmin sync | from Garmin Connect → Settings → Personal API key; renew before it expires |
-| `BACKUP_REPO_TOKEN` | `second-brain` → Actions secrets | monthly backup push to the private repo `Sheenaan/second-brain-backup` | fine-grained, that repo only, *Contents: Read and write*; renew yearly; the push is skipped without it |
+| `BACKUP_REPO_TOKEN` | `second-brain` → Actions secrets | monthly backup push to the private repo `Sheenaan/second-brain-backup` | fine-grained, that repo only, *Contents: Read and write* and *Workflows: Read and write*; renew yearly; the push is skipped without it |
 | `APIFY_TOKEN` | Actions secret in `community-sentiment-ingestion` (*assumed*) | Warhammer ingestion | design stage; see section 8 |
 
 **Verify**
@@ -207,7 +207,7 @@ Checked against the decision log, `CLAUDE.md`, the workflows on `main` and the p
 Not covered, by design:
 - **Content notes** (running, health, BG3, cooking, reading): restore from backup.
 - **`TST-goes-DND` internals**: its own `CLAUDE.md` and runbooks are set up in that repository, not here. Notion is out of scope for now (owner, 05.12.2026).
-- **Open workflow-version changes** (for example a Node 24 update of the GitHub Actions): no open pull request was visible in `second-brain` or `TST-goes-DND` on 05.12.2026; versions listed here are `actions/checkout@v4`, `setup-python@v5` and `upload-artifact@v4`.
+- **Open workflow-version changes** (for example a Node 24 update of the GitHub Actions): the update is pending; versions on `main` are `actions/checkout@v4`, `setup-python@v5` and `upload-artifact@v4`; PR #59 (open on 05.12.2026) moves them to `checkout@v5`, `setup-python@v6` and `upload-artifact@v6`, so update this line once it is merged.
 - **Work PKM** (company Microsoft 365): a separate system; the brief is `work-pkm-handoff.md`.
 - **OneDrive sort**: a project with its own note, `onedrive-sort.md`; no setup step is needed to re-create the project itself.
 - **Warhammer pipeline**: design only, collection repository outside this vault.

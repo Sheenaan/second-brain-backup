@@ -29,7 +29,7 @@ The vault repository is the master copy (decision 29.11.2026). If it still exist
 4. Actions → enable workflows. Workflow permissions: *Read and write* (the sync, trends and lint workflows commit to `main` with the default token and declare `contents: write`).
 5. Branch protection: none is documented. Direct commits to `main` are the rule; pull requests only for structural changes (*unconfirmed* whether any protection rule exists).
 6. Create the private repository `Sheenaan/second-brain-backup` (monthly backup copy). Warhammer collection lives in `Sheenaan/community-sentiment-ingestion`, which is separate from this setup.
-7. Actions secrets, names only: `GARMIN_PERSONAL_API_KEY` and `BACKUP_REPO_TOKEN` in `second-brain`; `SECOND_BRAIN_DEPLOY_HOOK` in `TST-goes-DND`. `BACKUP_REPO_TOKEN` is a fine-grained token for `second-brain-backup` only, *Contents: Read and write*, one-year expiry.
+7. Actions secrets, names only: `GARMIN_PERSONAL_API_KEY` and `BACKUP_REPO_TOKEN` in `second-brain`; `SECOND_BRAIN_DEPLOY_HOOK` in `TST-goes-DND`. `BACKUP_REPO_TOKEN` is a fine-grained token for `second-brain-backup` only, *Contents: Read and write* and *Workflows: Read and write* (needed because `main` contains workflow files), one-year expiry.
 8. **Verify:** Actions tab lists *Garmin sync*, *Running trends*, *Vault lint* and *Vault backup*; run *Vault lint* manually and see a commit "Vault lint: update vault-health report" (or no change).
 
 ## 3. If the vault must be rebuilt from scratch (Claude)
