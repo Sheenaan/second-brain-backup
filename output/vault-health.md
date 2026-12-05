@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:42. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 14:34. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 87 (41 in 3-Resources). Findings: 40.
+Notes checked: 87 (41 in 3-Resources). Findings: 39.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
 
 ## Summary
@@ -30,7 +30,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - Concept notes not updated or reviewed for 180 days: 0
 - Still in the inbox: 1
 - Decision-log entries without a valid tag or date: 0
-- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 21
+- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 20
 
 ## Orphan notes
 - output/phone-capture-shortcut.md
@@ -73,7 +73,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - 30.11.2026 merged PR #14 (Race plan 2027: registration to-dos with deadlines). Proposed line: `- [setup] 30.11.2026 Race plan 2027: registration to-dos with deadlines (PR #14). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 30.11.2026 merged PR #8 (Reading list: add second batch of links). Proposed line: `- [setup] 30.11.2026 Reading list: add second batch of links (PR #8). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 30.11.2026 merged PR #3 (Add reading list of web links). Proposed line: `- [setup] 30.11.2026 Add reading list of web links (PR #3). Goal: …. Assumptions: …. Rejected: …. Model: ….`
-- 30.11.2026 merged PR #4 (Mark DND_REPO_TOKEN done; README notes the Contents permission). Proposed line: `- [setup] 30.11.2026 Mark DND_REPO_TOKEN done; README notes the Contents permission (PR #4). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 29.11.2026 direct structural commit `cde98b3` (Add personal to-do area note and 'todo:' command). Proposed line: `- [vault-structure] 29.11.2026 Add personal to-do area note and 'todo:' command (commit cde98b3). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 29.11.2026 direct structural commit `532cd1d` (Hide gift and private notes from the site with draft: true). Proposed line: `- [vault-structure] 29.11.2026 Hide gift and private notes from the site with draft: true (commit 532cd1d). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 29.11.2026 direct structural commit `a639b63` (Set site base URL to the Workers address). Proposed line: `- [site] 29.11.2026 Set site base URL to the Workers address (commit a639b63). Goal: …. Assumptions: …. Rejected: …. Model: ….`
