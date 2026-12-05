@@ -23,12 +23,19 @@ Proposed structure for turning a Discord stream from an elite Warhammer 40k serv
 
 ## Requirements (owner, 02.12.2026)
 
-- **Consent:** skip every message from a member who has not re-opted in under the new terms; a script checks this at ingest. Opt-out is possible at any time.
-- **Minimal member data:** collect only the player name; no bio, connected accounts or pronouns.
+- **Consent:** owner states (05.12.2026) that all members consent through the mandatory server sign-in waiver, re-forced for returning members. A script still skips messages from any member who opts out; opt-out is possible at any time.
+- **Minimal member data (revised 05.12.2026):** the player name and the stable Discord `author.id`; no bio, avatar, banner, connected accounts or pronouns. The id is kept because members change names; each new name is added to the player's name history, not replacing the old one.
 - **Real names** stay in `data/`, off the site.
 - **Identity links:** a tag → person → results link counts only after manual confirmation.
 - **Deletion on opt-out:** deferred until after the proof of concept, pending legal advice.
-- **Ingestion lives in a separate repo** (owner, 05.12.2026: `Sheenaan/community-sentiment-ingestion`). This design covers nothing upstream of the files that reach `raw/warhammer/`; the handoff format (fields, one file per channel and day) is to be agreed with that repo. The consent filter and the name-only rule must be applied before files reach this vault.
+- **Ingestion lives in a separate repo** (owner, 05.12.2026: `Sheenaan/community-sentiment-ingestion`). This design covers nothing upstream of the files that reach `raw/warhammer/`; the handoff format (fields, one file per channel and day) is to be agreed with that repo. The consent filter and the field list below must be applied before files reach this vault.
+
+**Handoff fields per message** (from the one-channel test of 05.12.2026, 550 messages; owner decisions of the same day)
+- Kept: `id`, `channel_id`, `timestamp`, `content`, `author.id`, `author.username` (stable handle), `author.global_name` (display label), `mentions[]` reduced to `id`, `username` and `global_name`, and the reply reference (`message_reference.message_id`) *not yet seen in a sample; confirm on a reply message*.
+- Dropped: all other fields, including everything else in `author` and in each mention.
+- **Mentions are kept** (owner): they show who replies to whom and what members think of armies. All members consent.
+- **Name history:** each distinct `username` / `global_name` per `author.id` is stored with the date first seen, taken from the message timestamp. `players.yaml` already holds `tags[]` with dates for this.
+- **File order:** a page is written newest first by `backfill_history.py` and oldest first by `incremental_sync.py`; consumers must sort by `id`.
 
 ## Proposed design
 

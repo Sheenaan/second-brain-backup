@@ -178,3 +178,4 @@ updated: 2026-11-29
 2026-12-05 17:10 | edit | Consistency pass: explainer and re-creation guides updated for backup repo, decision log, Warhammer split, Notion out of scope | [[second-brain-explained]]
 2026-12-05 17:25 | edit | second-brain-setup page brought up to date (log process statuses, done items, backup token permission); guides aligned | [[second-brain-setup]]
 2026-12-05 12:10 | edit | Phone capture how-to rewritten for Android (HTTP Shortcuts); setup to-do updated | [[phone-capture-shortcut]]
+2026-12-05 14:08 | edit | Warhammer design: handoff field list and revised member-data requirement; decision log entry | [[warhammer-player-profiling-design]]
