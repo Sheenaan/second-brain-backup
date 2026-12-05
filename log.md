@@ -174,3 +174,4 @@ updated: 2026-11-29
 2026-12-05 16:35 | edit | Structural PR: backup push uses persist-credentials false; decision log entry | [[decision-log]]
 2026-12-05 12:27 | edit | Routine 5 verification of PR #57 logged (8 holds, 5 weak, 1 wrong: backup push credential) | [[decision-log]]
 2026-12-05 16:50 | edit | PR #58: backup push credentials fix; lint warns on malformed reviewed:; wording and to-dos aligned | [[decision-log]]
+2026-12-05 12:40 | edit | Structural PR: Actions bumped to Node 24 majors; decision log entry | [[decision-log]]
