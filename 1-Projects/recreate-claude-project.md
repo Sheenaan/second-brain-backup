@@ -22,7 +22,7 @@ Step-by-step list for rebuilding the Claude project "PKM - Second Brain" and its
 1. Repositories (manual)
 2. Cloudflare Worker and Access (manual)
 3. Google login (manual)
-4. Secrets and deploy hooks (manual)
+4. Secrets and deploy hooks (manual), including the backup repository and its token
 5. Claude project: settings, instructions, repos (manual)
 6. Memory files (Claude)
 7. Scheduled tasks (Claude)
@@ -30,12 +30,13 @@ Step-by-step list for rebuilding the Claude project "PKM - Second Brain" and its
 9. Routines to start using (daily food thread, weekly review)
 
 ## 2. Repositories (manual)
-Three GitHub repositories under the account `Sheenaan`:
+Four GitHub repositories under the account `Sheenaan` belong to this setup; a fifth, `community-sentiment-ingestion`, is separate:
 
 | Repository | Visibility | Holds |
 | --- | --- | --- |
 | `second-brain` | private | the vault (master copy), scripts, workflows, site build |
 | `second-brain-backup` | private | monthly backup copy of `second-brain` (created 05.12.2026; the push needs `BACKUP_REPO_TOKEN`) |
+| `community-sentiment-ingestion` | *unconfirmed* | Warhammer collection and cleansing, owned by Tiziano; outside the Claude project's three repositories |
 | `Claude-setup` | public (decision log, 29.11.2026) | `Preferences.md`, Tiziano's standing preferences (source of truth) |
 | `TST-goes-DND` | private | D&D campaign archive, its own `CLAUDE.md` and runbooks |
 
@@ -61,8 +62,8 @@ Names only. Never write a value into a note, a thread or memory.
 | `DND_REPO_TOKEN` | Cloudflare Worker → Settings → Build → secret | read-only token to fetch `TST-goes-DND` at build | fine-grained, *Contents: Read-only*; expires 15.11.2027; renew before |
 | `SECOND_BRAIN_DEPLOY_HOOK` | `TST-goes-DND` → Actions secrets | triggers a site rebuild on each push to its `main` | URL of a Cloudflare deploy hook for `main` |
 | `GARMIN_PERSONAL_API_KEY` | `second-brain` → Actions secrets | daily Garmin sync | from Garmin Connect → Settings → Personal API key; renew before it expires |
-| `BACKUP_REPO_TOKEN` | `second-brain` → Actions secrets | monthly backup push to the private repo `Sheenaan/second-brain-backup` | fine-grained, that repo only, *Contents: Read and write*; renew yearly; the push is skipped without it |
-| `APIFY_TOKEN` | GitHub Actions secret (repository *unconfirmed*) | Warhammer ingestion | design stage; see section 8 |
+| `BACKUP_REPO_TOKEN` | `second-brain` → Actions secrets | monthly backup push to the private repo `Sheenaan/second-brain-backup` | fine-grained, that repo only, *Contents: Read and write* and *Workflows: Read and write*; renew yearly; the push is skipped without it |
+| `APIFY_TOKEN` | Actions secret in `community-sentiment-ingestion` (*assumed*) | Warhammer ingestion | design stage; see section 8 |
 
 **Verify**
 - `DND_REPO_TOKEN`: the build log prints `D&D vault fetched: <hash>`. A 403 or the warning `D&D vault not available` means the token is missing or lacks *Contents: Read-only*.
@@ -157,14 +158,14 @@ From the current index and vault notes:
 - The vault is the private repo `Sheenaan/second-brain` (master copy). Fully online and browser-only: no local clone, no local hosting.
 - Site: Quartz on a Cloudflare Worker behind Access, Google login. No one-time PIN.
 - Obsidian is out (30.11.2026): no Obsidian steps, plugins or queries.
-- Claude does not build Discord scrapers or self-bots; Discord ingestion goes through manual flags or an admin-approved bot.
+- Warhammer ingestion code is written and run by Tiziano in the separate repo `Sheenaan/community-sentiment-ingestion` (decision log, 05.12.2026): Claude supports the GitHub flow setup and architecture and reviews scripts, and does not write or run the scraper. This replaces the earlier rule "no Discord scrapers or self-bots; manual flags or an admin-approved bot only"; the memory index may still hold the old wording (*unconfirmed*).
 - Another person has access to the site; do not remind Tiziano of it. Exception: gift notes get `draft: true`.
 - The D&D vault is fetched into `2-Areas/dnd-vault` at build time; the campaign is an Area.
 - Token cost matters (01.12.2026): do not route new asks into long-running threads.
 - Food logging: from 02.12.2026 one thread per day, titled "Log food DD.MM.YYYY" (details in section 9).
 - Model routing: table in the project instructions; coordinator picks and states the model; review 29.12.2026; monthly spot checks of about 3 Haiku/Sonnet non-analysis threads. "Verify" = `CLAUDE.md` Routine 5.
 - Pending: add "PKM creation and linked Claude project setup" as a project once the setup is final (this note is that project's core).
-- Warhammer 40k profiling (02.12.2026): design in `warhammer-player-profiling-design.md`. Tiziano runs the scraper himself; Claude builds only what reads its output and *reviews* his scripts (code-review style, no fixes, no evasion help).
+- Warhammer 40k profiling: design in `warhammer-player-profiling-design.md`. Claude builds only what reads the cleansed output in `second-brain` and reviews Tiziano's scripts (code-review style, no fixes).
 
 ## 7. Scheduled tasks (Claude)
 Create in the project, in this order. Times are Europe/Zurich.
@@ -190,8 +191,9 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 3. **Verify:** a commit "Garmin sync: new runs to inbox", JSON files in `raw/running/garmin/`, and an inbox note `garmin-runs-<date>.md`. Ingest then follows `CLAUDE.md` Routine 1.
 
 **Warhammer 40k profiling (design stage)**
-- Design: `warhammer-player-profiling-design.md`. Collection and cleansing live in a separate repository; `second-brain` receives cleansed data only. The scraper scripts (`backfill.py`, `daily.py`) are Tiziano's own; the repository holding them is *unconfirmed*.
-- `APIFY_TOKEN` is the only secret named; nothing in `second-brain` uses it yet.
+- Design: `warhammer-player-profiling-design.md`. Collection and cleansing run in the separate repository `Sheenaan/community-sentiment-ingestion`; `second-brain` receives cleansed files in `raw/warhammer/` only. The scripts (`backfill.py` once, locally; `daily.py` in GitHub Actions) are Tiziano's own.
+- Secrets (names only): `APIFY_TOKEN` and a Discord token, held in that repository (*assumed*; the exact secret names and location are *unconfirmed*). Nothing in `second-brain` uses them yet.
+- The handoff format between the two repositories is still to be agreed, and the route (admin-approved bot or manual export) is open.
 
 ## 9. Routines Tiziano uses
 - **Food log:** first food message of the day starts a thread "Log food DD.MM.YYYY". Instructions to it: follow `CLAUDE.md`; write `2-Areas/health/food-log-days/YYYY-MM-DD-food-log.md` from `templates/food-log-day.md`; assume the usual breakfast from `food-log.md` unless told otherwise; save photos unchanged to `raw/attachments/`; commit to `main`, no PR. Later messages that day go to the same thread.
@@ -200,11 +202,12 @@ Full prompts: copy from the existing tasks (visible in the project's scheduled t
 - **Uploads without Claude:** github.com → `raw/attachments/` or `0-Inbox/` → *Add file*; or press `.` for github.dev.
 
 ## 10. Coverage check (05.12.2026)
-Checked against the decision log, `CLAUDE.md` and the project settings. Covered here or in [[recreate-vault-and-site]]: repositories, site build, Worker, Access and Google login, D&D token and deploy hook, workflows, secrets, memory files, instructions, scheduled tasks, model routing and its review, verify routine, food-log thread, decision log, Garmin pipeline.
+Checked against the decision log, `CLAUDE.md`, the workflows on `main` and the project settings, last on 05.12.2026 after PR #58. Covered here or in [[recreate-vault-and-site]]: repositories, site build, Worker, Access and Google login, D&D token and deploy hook, workflows, secrets, memory files, instructions, scheduled tasks, model routing and its review, verify routine, food-log thread, decision log, Garmin pipeline.
 
 Not covered, by design:
 - **Content notes** (running, health, BG3, cooking, reading): restore from backup.
 - **`TST-goes-DND` internals**: its own `CLAUDE.md` and runbooks are set up in that repository, not here. Notion is out of scope for now (owner, 05.12.2026).
+- **Open workflow-version changes** (for example a Node 24 update of the GitHub Actions): the update is pending; versions on `main` are `actions/checkout@v4`, `setup-python@v5` and `upload-artifact@v4`; PR #59 (open on 05.12.2026) moves them to `checkout@v5`, `setup-python@v6` and `upload-artifact@v6`, so update this line once it is merged.
 - **Work PKM** (company Microsoft 365): a separate system; the brief is `work-pkm-handoff.md`.
 - **OneDrive sort**: a project with its own note, `onedrive-sort.md`; no setup step is needed to re-create the project itself.
 - **Warhammer pipeline**: design only, collection repository outside this vault.
@@ -220,7 +223,7 @@ Beginner overview of all of this: [[second-brain-explained]].
 
 ## Open questions
 - Which default model does the project use? *Unconfirmed*: not stored in any repository.
-- Where does `APIFY_TOKEN` live and which repository runs the Warhammer scripts? *Unconfirmed*.
+- Exact secret names and location for the Warhammer collection, and the handoff route to `second-brain`: *unconfirmed*, still open in the decision log.
 
 ## Sources
 - `README.md`, `CLAUDE.md`, `site/build.sh`, `wrangler.jsonc` and `.github/workflows/` in `second-brain`

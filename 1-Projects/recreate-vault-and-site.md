@@ -28,8 +28,9 @@ The vault repository is the master copy (decision 29.11.2026). If it still exist
 3. Install the Claude GitHub App on all three repositories and connect GitHub to claude.ai (links in [[recreate-claude-project]], section 2).
 4. Actions → enable workflows. Workflow permissions: *Read and write* (the sync, trends and lint workflows commit to `main` with the default token and declare `contents: write`).
 5. Branch protection: none is documented. Direct commits to `main` are the rule; pull requests only for structural changes (*unconfirmed* whether any protection rule exists).
-6. Actions secrets, names only: `GARMIN_PERSONAL_API_KEY` in `second-brain`; `SECOND_BRAIN_DEPLOY_HOOK` in `TST-goes-DND`.
-7. **Verify:** Actions tab lists *Garmin sync*, *Running trends* and *Vault lint*; run *Vault lint* manually and see a commit "Vault lint: update vault-health report" (or no change).
+6. Create the private repository `Sheenaan/second-brain-backup` (monthly backup copy). Warhammer collection lives in `Sheenaan/community-sentiment-ingestion`, which is separate from this setup.
+7. Actions secrets, names only: `GARMIN_PERSONAL_API_KEY` and `BACKUP_REPO_TOKEN` in `second-brain`; `SECOND_BRAIN_DEPLOY_HOOK` in `TST-goes-DND`. `BACKUP_REPO_TOKEN` is a fine-grained token for `second-brain-backup` only, *Contents: Read and write* and *Workflows: Read and write* (needed because `main` contains workflow files), one-year expiry.
+8. **Verify:** Actions tab lists *Garmin sync*, *Running trends*, *Vault lint* and *Vault backup*; run *Vault lint* manually and see a commit "Vault lint: update vault-health report" (or no change).
 
 ## 3. If the vault must be rebuilt from scratch (Claude)
 Only when no copy of the repository exists. Order:
@@ -84,7 +85,14 @@ The vault has no committed public name or domain (owner, 05.12.2026). The site r
   3. Email Routing is optional; nothing in the vault reads inbound email yet.
   4. **Verify:** the new domain loads behind the same Google login.
 
-## 9. Garmin and automation checks (manual, then Claude)
+## 9. Backup copy (manual, then Claude)
+The *Vault backup* workflow runs on the 2nd of each month (`0 3 2 * *` UTC) and can be started manually.
+- It bundles the whole repository (`git bundle`) and keeps it as a 90-day artifact; download it to keep a copy outside GitHub.
+- If `BACKUP_REPO_TOKEN` exists, it also pushes `main` and a dated tag `backup-YYYY-MM-DD` to `Sheenaan/second-brain-backup`. It never forces. Checkout runs with `persist-credentials: false`, otherwise the checkout token overrides the backup token.
+- A second run on the same day fails, because the tag already exists; delete that tag in the backup repository first.
+- **Verify:** run the workflow once; the backup repository shows the new commit and tag, and the run page lists the artifact.
+
+## 10. Garmin and automation checks (manual, then Claude)
 See [[recreate-claude-project]], section 8, for the key. After the first backfill run:
 - `raw/running/garmin/` holds JSON per run, `raw/running/garmin/fit/` the original files; `0-Inbox/` holds `garmin-runs-<date>.md`.
 - Backfill of about 351 runs worked on 01.12.2026; one-off `reclimb` recomputes climbs after a detection-version change.
@@ -92,6 +100,7 @@ See [[recreate-claude-project]], section 8, for the key. After the first backfil
 
 ## Open questions
 - Is any GitHub branch protection set on `second-brain`? *Unconfirmed.*
+- Has the first backup run to `second-brain-backup` succeeded? *Unconfirmed*: the token secret was not yet saved on 05.12.2026.
 - Which vault name or domain, if any? Not decided; `cortex.testa.ink` and `neural.network` are candidates only.
 - `CLAUDE.md` and the content notes cannot be rebuilt from this note; they depend on the repository backup.
 
