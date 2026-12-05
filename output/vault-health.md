@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:32. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 11:36. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 86 (41 in 3-Resources). Findings: 45.
+Notes checked: 86 (41 in 3-Resources). Findings: 44.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
 
 ## Summary
@@ -22,7 +22,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - Resource notes in no MOC: 3
 - MOCs not reachable from home-moc: 0
 - Frontmatter errors: 0
-- Tags used only once: 13
+- Tags used only once: 12
 - Tags that repeat their folder: 0
 - MOCs over the size limit: 0
 - Folders over the size limit: 0
@@ -46,7 +46,6 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - `nitrate` in `3-Resources/running/dietary-nitrate.md`
 - `nutrition` in `2-Areas/health/food-log.md`
 - `onedrive` in `1-Projects/onedrive-sort.md`
-- `pkm` in `3-Resources/second-brain-explained.md`
 - `running` in `0-Inbox/garmin-runs-2026-12-03.md`
 - `supplements` in `3-Resources/running/dietary-nitrate.md`
 - `work-pkm` in `output/work-pkm-handoff.md`
