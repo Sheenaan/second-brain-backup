@@ -177,3 +177,4 @@ updated: 2026-11-29
 2026-12-05 12:40 | edit | Structural PR: Actions bumped to Node 24 majors; decision log entry | [[decision-log]]
 2026-12-05 17:10 | edit | Consistency pass: explainer and re-creation guides updated for backup repo, decision log, Warhammer split, Notion out of scope | [[second-brain-explained]]
 2026-12-05 17:25 | edit | second-brain-setup page brought up to date (log process statuses, done items, backup token permission); guides aligned | [[second-brain-setup]]
+2026-12-05 12:10 | edit | Phone capture how-to rewritten for Android (HTTP Shortcuts); setup to-do updated | [[phone-capture-shortcut]]
