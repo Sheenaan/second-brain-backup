@@ -10,9 +10,9 @@ draft: false
 ---
 # Vault health
 
-Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:24. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
+Structure report written by `scripts/vault_lint.py` on every push to `main` and every Monday; last run 05.12.2026 12:42. It lists problems only and never changes a note. The monthly lint starts from it. Links to the D&D vault are not checked here.
 
-Notes checked: 87 (41 in 3-Resources). Findings: 39.
+Notes checked: 87 (41 in 3-Resources). Findings: 40.
 Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to go).
 
 ## Summary
@@ -30,7 +30,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - Concept notes not updated or reviewed for 180 days: 0
 - Still in the inbox: 1
 - Decision-log entries without a valid tag or date: 0
-- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 20
+- PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines): 21
 
 ## Orphan notes
 - output/phone-capture-shortcut.md
@@ -60,6 +60,7 @@ Embedding-based clustering: deferred until 3-Resources passes 300 notes (259 to 
 - 0-Inbox/garmin-runs-2026-12-03.md
 
 ## PRs and structural commits of the last 31 days with no decision-log entry (proposals only; Claude appends approved lines)
+- 05.12.2026 merged PR #59 (Update GitHub Actions to Node 24 majors). Proposed line: `- [vault-structure] 05.12.2026 Update GitHub Actions to Node 24 majors (PR #59). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #38 (Weekly running trends and charts). Proposed line: `- [running] 01.12.2026 Weekly running trends and charts (PR #38). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #36 (Six trend analyses and sun data in the weather fetch). Proposed line: `- [garmin] 01.12.2026 Six trend analyses and sun data in the weather fetch (PR #36). Goal: …. Assumptions: …. Rejected: …. Model: ….`
 - 01.12.2026 merged PR #35 (Site: capitalise Explorer folder names, readable names for BG3 and D&D). Proposed line: `- [site] 01.12.2026 Site: capitalise Explorer folder names, readable names for BG3 and D&D (PR #35). Goal: …. Assumptions: …. Rejected: …. Model: ….`
