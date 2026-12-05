@@ -8,17 +8,22 @@ Standard library only. Run from the repository root:
 Checks (thresholds below): broken wikilinks, orphans, resource notes in no MOC,
 MOCs missing from home-moc, frontmatter errors, single-use tags, tags that repeat
 their folder, MOCs over 30 entries, folders over 15 notes at one level, stale
-projects, inbox items, and the 3-Resources size that triggers embedding-based
-clustering. It never changes a note; Claude's monthly lint starts from the report.
+projects, inbox items, the 3-Resources size that triggers embedding-based
+clustering, and the decision log: entries without a valid topic tag and date, and
+merged PRs or direct structural commits of the last 31 days that no entry names
+(with a proposed line each; the log itself is never edited). It never changes a note; Claude's monthly lint starts from the report.
 """
 from __future__ import annotations
 
 import datetime as dt
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+import decision_log  # scripts/decision_log.py: topic filter, shared parser
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "output" / "vault-health.md"
@@ -28,6 +33,24 @@ FOLDER_MAX_NOTES = 15
 SERIES_FOLDER_MAX_NOTES = 100  # folders of dated notes (food log days, weekly recaps)
 STALE_PROJECT_DAYS = 30
 EMBEDDING_TRIGGER_NOTES = 300
+DECISION_WINDOW_DAYS = 31  # the monthly lint sees the whole previous month
+
+# Structural paths (project rule: scripts, workflows, CLAUDE.md, templates; folder moves are
+# detected as renames to another folder; site config added because it changes only on the
+# owner's instruction).
+STRUCTURAL = ("scripts/", ".github/workflows/", "CLAUDE.md", "templates/", "site/", "wrangler.jsonc")
+# Path prefix -> topic tag, for the proposed log line only (first match per file, majority wins).
+TAG_GUESS = [
+    ("scripts/garmin_sync", "garmin"), ("scripts/climbs", "garmin"), ("scripts/weather", "garmin"),
+    ("scripts/wellness", "garmin"), (".github/workflows/garmin", "garmin"),
+    ("scripts/run_analysis", "running"), ("scripts/trends", "running"), ("scripts/charts", "running"),
+    (".github/workflows/running", "running"), ("2-Areas/running", "running"),
+    ("site/", "site"), ("wrangler.jsonc", "site"),
+    ("2-Areas/health", "health-food"), ("2-Areas/dnd", "dnd"), ("1-Projects/onedrive", "onedrive"),
+    ("output/warhammer", "warhammer"), ("output/work-pkm", "work-pkm"),
+    ("scripts/", "vault-structure"), (".github/", "vault-structure"), ("CLAUDE.md", "vault-structure"),
+    ("templates/", "vault-structure"),
+]
 
 SKIP_DIRS = {".git", ".github", "raw", "templates", "site", "scripts", "node_modules", "dist"}
 SKIP_PATHS = {"2-Areas/dnd-vault"}
@@ -144,6 +167,75 @@ ASSET_RE = re.compile(r"\.(svg|png|jpe?g|gif|webp|pdf)$", re.I)
 ASSETS = {p.name for p in ROOT.rglob("*") if p.is_file() and ASSET_RE.search(p.name) and ".git" not in p.parts}
 
 
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def guess_tag(files: list[str], valid: list[str]) -> str:
+    votes = Counter(next((t for p, t in TAG_GUESS if f.startswith(p)), None) for f in files)
+    votes.pop(None, None)
+    tag = votes.most_common(1)[0][0] if votes else "setup"
+    return tag if tag in valid else "?"
+
+
+def decision_log_checks(today: dt.date) -> tuple[list[str], list[str]]:
+    """Return (malformed entries, unlogged PRs and structural commits)."""
+    log = ROOT / "output" / "decision-log.md"
+    if not log.exists():
+        return [], ["`output/decision-log.md` not found"]
+    text = log.read_text(encoding="utf-8")
+    valid = decision_log.tags(text)
+    malformed = []
+    # Only line numbers go into the report: the log is draft (off the site), vault-health is on it.
+    lines = text.splitlines()
+    for key, entries in decision_log.parse(text).items():
+        for tag, body in entries:
+            first = body.splitlines()[0]
+            where = f"{decision_log.SECTIONS[key]}, line {lines.index(first) + 1}"
+            if tag not in valid:
+                malformed.append(f"{where}: no valid topic tag")
+            elif key == "decisions" and not re.match(r"^- \[[a-z0-9-]+\] \d{2}\.\d{2}\.\d{4}", first):
+                malformed.append(f"{where}: no DD.MM.YYYY date after the tag")
+
+    named_prs = set(re.findall(r"#(\d+)\b", text))
+    since = (today - dt.timedelta(days=DECISION_WINDOW_DAYS)).isoformat()
+    try:
+        raw = git("log", "--first-parent", f"--since={since}", "--date=short",
+                  "--format=%x1e%H%x1f%h%x1f%ad%x1f%P%x1f%s%x1f%b", "HEAD")
+    except (OSError, subprocess.CalledProcessError) as e:
+        return malformed, [f"git history not readable ({e.__class__.__name__}); check skipped"]
+    unlogged = []
+    for rec in raw.split("\x1e")[1:]:
+        full, short, date, parents, subject, body = (rec.split("\x1f") + [""] * 6)[:6]
+        day = dt.date.fromisoformat(date).strftime("%d.%m.%Y")
+        merge = len(parents.split()) > 1
+        # merge commit "Merge pull request #N", or squash/rebase merge "Title (#N)"
+        pr = re.match(r"Merge pull request #(\d+)", subject) or re.search(r"\(#(\d+)\)$", subject)
+        status = git("diff", "--name-status", "-M", f"{full}^1", full).splitlines() if merge else \
+            git("show", "--name-status", "-M", "--format=", full).splitlines()
+        files = [f for row in status for f in row.split("\t")[1:]]
+        if pr:
+            if pr.group(1) in named_prs:
+                continue
+            title = (body.strip().splitlines() or [subject])[0] if merge else re.sub(r"\s*\(#\d+\)$", "", subject)
+            ref, what = f"PR #{pr.group(1)}", f"merged PR #{pr.group(1)} ({title})"
+        elif merge:
+            unlogged.append(f"{day} merge commit `{short[:7]}` not from a pull request ({subject}): check by hand")
+            continue
+        else:
+            renames = [row.split("\t") for row in status if row.startswith("R")]
+            moved = any(len(r) == 3 and r[1].rsplit("/", 1)[0] != r[2].rsplit("/", 1)[0] for r in renames)
+            structural = any(f.startswith(STRUCTURAL) for f in files) or moved
+            if not structural or short[:7] in text:
+                continue
+            title = subject
+            ref, what = f"commit {short[:7]}", f"direct structural commit `{short[:7]}` ({subject})"
+        tag = guess_tag(files, valid)
+        unlogged.append(f"{day} {what}. Proposed line: `- [{tag}] {day} {title} ({ref}). "
+                        f"Goal: …. Assumptions: …. Rejected: …. Model: ….`")
+    return malformed, unlogged
+
+
 def build_report(notes: list[Note]) -> tuple[str, str]:
     today = dt.datetime.now(ZoneInfo("Europe/Zurich"))
     by_name: dict[str, list[Note]] = defaultdict(list)
@@ -248,6 +340,7 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
 
     inbox = [n.rel for n in notes if n.rel.startswith("0-Inbox/")]
     resources = sum(1 for n in notes if n.rel.startswith("3-Resources/"))
+    log_malformed, log_missing = decision_log_checks(today.date())
 
     sections = [
         ("Broken links", broken + ambiguous),
@@ -262,6 +355,9 @@ def build_report(notes: list[Note]) -> tuple[str, str]:
         ("Folders over the size limit", big_folders),
         (f"Projects not updated for {STALE_PROJECT_DAYS} days", stale),
         ("Still in the inbox", inbox),
+        ("Decision-log entries without a valid tag or date", log_malformed),
+        (f"PRs and structural commits of the last {DECISION_WINDOW_DAYS} days with no decision-log entry "
+         "(proposals only; Claude appends approved lines)", log_missing),
     ]
     total = sum(len(items) for _, items in sections)
 
