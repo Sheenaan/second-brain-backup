@@ -181,3 +181,4 @@ updated: 2026-11-29
 2026-12-05 14:08 | edit | Warhammer design: handoff field list and revised member-data requirement; decision log entry | [[warhammer-player-profiling-design]]
 2026-12-05 14:08 | edit | Warhammer design: rejected option 'player name only' | [[warhammer-player-profiling-design]]
 2026-12-05 14:31 | edit | Decision log: routing-miss signal, extrapolation stated as fact (Warhammer thread) | [[decision-log]]
+2026-12-05 14:34 | edit | Decision log: number-label rule, Claude-setup PR 4 | [[decision-log]]
