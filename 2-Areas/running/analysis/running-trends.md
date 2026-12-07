@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-07
 tags: []
 source: "[[claude-garmin-analysis-chat-2026-12-01]]"
 publish: false
@@ -87,27 +87,27 @@ Hover over a mark for its values. Rebuilt every Monday at `05:30` with the numbe
 <!-- trends:start (written by scripts/trends.py; do not edit by hand) -->
 ## Heat cost model
 
-Heart rate in 1036 steady 500 m stretches from 235 runs (races and recovery jogs left out), explained by grade-adjusted speed, minutes into the run, dew point above 10 °C, air temperature, and heat building up over time (°C above 15 x hours), plus solar radiation. Fitness is held constant within 3-week blocks, so the effect comes from day-to-day weather changes, not from being fitter in summer. 90 % intervals from resampling whole runs.
+Heart rate in 1022 steady 500 m stretches from 235 runs (races and recovery jogs left out), explained by grade-adjusted speed, minutes into the run, dew point above 10 °C, air temperature, and heat building up over time (°C above 15 x hours), plus solar radiation. Fitness is held constant within 3-week blocks, so the effect comes from day-to-day weather changes, not from being fitter in summer. 90 % intervals from resampling whole runs.
 
 | Term | Effect | 90 % interval |
 | --- | --- | --- |
-| bpm per °C dew point above 10 | +0.44 | -0.09 to +1.38 |
-| bpm per °C air (at the start) | -0.31 | -0.57 to -0.09 |
-| bpm per minute running | +0.08 | +0.05 to +0.10 |
-| extra bpm per hour per °C above 15 | +0.47 | +0.12 to +0.88 |
-| bpm per 100 W/m² sun | +0.18 | -0.34 to +0.63 |
+| bpm per °C dew point above 10 | +0.44 | -0.06 to +1.04 |
+| bpm per °C air (at the start) | -0.32 | -0.54 to -0.13 |
+| bpm per minute running | +0.07 | +0.05 to +0.10 |
+| extra bpm per hour per °C above 15 | +0.52 | +0.18 to +0.85 |
+| bpm per 100 W/m² sun | +0.07 | -0.48 to +0.59 |
 
-Extra heart rate at minute 45 (the end of a 10K) against a 15 °C day with dew point 8 °C, at the same pace, and what holding the same HR costs instead (at 5:00/km, 27 bpm per m/s):
+Extra heart rate at minute 45 (the end of a 10K) against a 15 °C day with dew point 8 °C, at the same pace, and what holding the same HR costs instead (at 5:00/km, 26 bpm per m/s):
 
 | Day | Extra HR at 45 min | Same HR costs |
 | --- | --- | --- |
-| Cold: 5 °C, dew point 0 | +3.1 bpm | +11 s/km |
-| Zurich summer evening: 20 °C, dew point 12 | +1.1 bpm | +4 s/km |
-| Lenzburg 30.05.2026: 28 °C, dew point 8 | +0.5 bpm | +2 s/km |
-| Sicily: 24 °C, dew point 20 | +4.7 bpm | +17 s/km |
-| Hot and humid: 30 °C, dew point 20 | +5.0 bpm | +18 s/km |
+| Cold: 5 °C, dew point 0 | +3.2 bpm | +11 s/km |
+| Zurich summer evening: 20 °C, dew point 12 | +1.3 bpm | +4 s/km |
+| Lenzburg 30.05.2026: 28 °C, dew point 8 | +1.0 bpm | +3 s/km |
+| Sicily: 24 °C, dew point 20 | +5.1 bpm | +19 s/km |
+| Hot and humid: 30 °C, dew point 20 | +5.5 bpm | +21 s/km |
 
-Watch signal: after removing the effect of air temperature, the wrist reads +0.6 °C on daytime runs (10–17 h, 151 runs) and -0.5 °C on early or late runs (191).
+Watch signal: after removing the effect of air temperature, the wrist reads +0.7 °C on daytime runs (10–17 h, 151 runs) and -0.5 °C on early or late runs (192).
 
 ## Long-run durability
 
@@ -115,29 +115,29 @@ Heart-rate drift in 17 long runs (12 km or more, races left out): average HR in 
 
 | Date | Run | km | Climb m | Drift | Air / dew point °C |
 | --- | --- | --- | --- | --- | --- |
-| 26.07.2024 | Long Easy Run | 13.0 | 30 | +4.8 bpm | 26 / 15 |
-| 09.08.2024 | Long Easy Run | 12.0 | 19 | +5.2 bpm | 24 / 15 |
+| 26.07.2024 | Long Easy Run | 13.0 | 30 | +4.7 bpm | 26 / 15 |
+| 09.08.2024 | Long Easy Run | 12.0 | 19 | +5.3 bpm | 24 / 15 |
 | 06.07.2025 | Lipolitico 1/2 | 12.4 | 155 | +5.5 bpm | 22 / 6 |
-| 08.08.2025 | Frazionato | 12.4 | 90 | +4.7 bpm | 28 / 14 |
-| 14.09.2025 | Buildrun | 14.4 | 167 | -0.1 bpm | 19 / 11 |
-| 05.10.2025 | SAM 15' | 12.9 | 173 | +7.5 bpm | 9 / 4 |
-| 09.11.2025 | SAM 15' | 13.0 | 152 | +1.0 bpm | 8 / 6 |
-| 15.02.2026 | Steady-State Variato | 12.9 | 144 | +5.6 bpm | 2 / -2 |
-| 20.04.2026 | Lipolitico 1/2 | 12.1 | 137 | +3.3 bpm | 14 / 0 |
-| 08.06.2026 | Temporun 45' | 13.0 | 124 | +7.8 bpm | 21 / 18 |
-| 16.06.2026 | LT2 1500 | 12.9 | 88 | +5.4 bpm | 24 / 20 |
+| 08.08.2025 | Frazionato | 12.4 | 90 | +4.6 bpm | 28 / 14 |
+| 14.09.2025 | Buildrun | 14.4 | 167 | -0.2 bpm | 19 / 11 |
+| 05.10.2025 | SAM 15' | 12.9 | 173 | +7.7 bpm | 9 / 4 |
+| 09.11.2025 | SAM 15' | 13.0 | 152 | +1.3 bpm | 8 / 6 |
+| 15.02.2026 | Steady-State Variato | 12.9 | 144 | +5.7 bpm | 2 / -2 |
+| 20.04.2026 | Lipolitico 1/2 | 12.1 | 137 | +3.2 bpm | 14 / 0 |
+| 08.06.2026 | Temporun 45' | 13.0 | 124 | +7.7 bpm | 31 / 18 |
+| 16.06.2026 | LT2 1500 | 12.9 | 88 | +5.2 bpm | 31 / 20 |
 | 12.07.2026 | LT2 1500 | 12.7 | 140 | -4.2 bpm | 24 / 9 |
 | 26.07.2026 | LIT | 12.9 | 148 | -1.4 bpm | 25 / 12 |
 | 16.08.2026 | SWSP-LT2 | 13.8 | 162 | +8.1 bpm | 27 / 12 |
-| 13.09.2026 | RG 2/3/2 | 13.8 | 184 | +5.8 bpm | 23 / 9 |
-| 27.09.2026 | SWSP-LT2 | 14.0 | 166 | +5.2 bpm | 26 / 2 |
-| 25.10.2026 | LT2-SWSP | 14.3 | 173 | +9.5 bpm | 8 / 7 |
+| 13.09.2026 | RG 2/3/2 | 13.8 | 184 | +5.7 bpm | 23 / 9 |
+| 27.09.2026 | SWSP-LT2 | 14.0 | 166 | +5.0 bpm | 26 / 2 |
+| 25.10.2026 | LT2-SWSP | 14.3 | 173 | +9.6 bpm | 8 / 7 |
 
 - 2024: median +5.0 bpm over 2 runs.
-- 2025: median +4.7 bpm over 5 runs.
-- 2026: median +5.5 bpm over 10 runs.
-- 140 m of climbing or more: median +5.5 bpm (11 runs); less: +5.0 bpm (6).
-- 22 °C or warmer at the start: median +5.2 bpm (10 runs); cooler: +5.6 bpm (7).
+- 2025: median +4.6 bpm over 5 runs.
+- 2026: median +5.4 bpm over 10 runs.
+- 140 m of climbing or more: median +5.5 bpm (11 runs); less: +4.9 bpm (6).
+- 22 °C or warmer at the start: median +5.2 bpm (11 runs); cooler: +4.5 bpm (6).
 
 ## Running-dynamics fatigue signature
 
@@ -147,6 +147,7 @@ Races: change from km 1.5–4 to the last 2 km, at equal speed.
 
 | Race | Speed | GCT | VO | Cadence | Step length |
 | --- | --- | --- | --- | --- | --- |
+| 27.04.2025 Aarau Running | -1 % | -4 ms | -3.5 mm | +1.7 spm | -30 mm |
 | 02.08.2025 10K Andezeno | -11 % | -1 ms | -0.1 mm | +0.2 spm | +5 mm |
 | 06.09.2025 10K Zürich | -4 % | +1 ms | +0.3 mm | -0.1 spm | +0 mm |
 | 12.10.2025 10K | +0 % | -3 ms | -1.9 mm | +0.9 spm | -12 mm |
@@ -197,9 +198,11 @@ Garmin's VO2max and lactate threshold HR as the watch stored them in each run, b
 | 09.2026 | 51.3 | 175 | 17 |
 | 10.2026 | 51.3 | 177 | 12 |
 | 11.2026 | 48.7 | 182 | 9 |
+| 12.2026 | 48.9 | 182 | 1 |
 
 | Race | Time | VDOT from result | Watch VO2max | Gap | Avg HR / LT HR |
 | --- | --- | --- | --- | --- | --- |
+| 27.04.2025 Aarau Running | 51:31 | 39.2 | 46.8 | -7.6 | 168 / 171 = 0.98 |
 | 02.08.2025 10K Andezeno | 51:14 | 38.9 | 48.4 | -9.5 | 167 / 170 = 0.98 |
 | 06.09.2025 10K Zürich | 50:34 | 39.5 | 48.8 | -9.3 | 170 / 171 = 0.99 |
 | 12.10.2025 10K | 50:10 | 40.1 | 49.5 | -9.4 | 166 / 171 = 0.97 |
@@ -208,8 +211,8 @@ Garmin's VO2max and lactate threshold HR as the watch stored them in each run, b
 | 19.09.2026 10K | 49:21 | 40.5 | 51.1 | -10.6 | 173 / 175 = 0.99 |
 | 11.10.2026 10K Greinzach-Wylen | 46:56 | 43.4 | 51.4 | -8.0 | 167 / 176 = 0.95 |
 
-Your 10K results sit a median -9.5 points from the watch's VO2max (range -11.5 to -8.0). A race time predicted from the watch alone is off by that much.
-Current watch VO2max 48.7 (29.11.2026) plus your usual gap gives a 10K of about 50:51 on a flat, cool course.
+Your 10K results sit a median -9.4 points from the watch's VO2max (range -11.5 to -7.6). A race time predicted from the watch alone is off by that much.
+Current watch VO2max 48.9 (02.12.2026) plus your usual gap gives a 10K of about 50:35 on a flat, cool course.
 
 ## Climb-effort tracker
 
@@ -245,17 +248,17 @@ Session quality = average HR in the work stretches against what the heat model e
 
 | Before the session | Best fifth | Worst fifth |
 | --- | --- | --- |
-| HRV vs own 7-day average | -6 % (11) | -8 % (11) |
-| Resting HR | 52 (11) | 52 (11) |
-| Sleep, hours | 5.3 (11) | 6.4 (11) |
-| Sleep score | 66 (11) | 70 (11) |
-| Body Battery at the start | 79 (3) | 65 (5) |
-| Training load, 7 days before | 518 (11) | 459 (11) |
+| HRV vs own 7-day average | -6 % (11) | -10 % (11) |
+| Resting HR | 53 (11) | 52 (11) |
+| Sleep, hours | 5.7 (11) | 6.4 (11) |
+| Sleep score | 67 (11) | 70 (11) |
+| Body Battery at the start | 59 (3) | 65 (5) |
+| Training load, 7 days before | 503 (11) | 459 (11) |
 | Acute:chronic load (7 d / 28 d x 4) | 1.00 (11) | 0.89 (11) |
 
-Best: 28.07.2025 RGF 20' (-5.8 bpm), 14.09.2025 Buildrun (-4.1 bpm), 22.03.2026 HIIT 2K (-3.8 bpm), 17.08.2025 SADEC 10' (-3.6 bpm), 21.09.2025 SADEC 10' (-3.3 bpm)
+Best: 28.07.2025 RGF 20' (-5.3 bpm), 14.09.2025 Buildrun (-4.2 bpm), 22.03.2026 HIIT 2K (-3.5 bpm), 06.07.2025 Lipolitico 1/2 (-3.3 bpm), 16.08.2026 SWSP-LT2 (-3.1 bpm)
 
-Worst: 10.05.2026 Lipolitico 1/3 (+5.1 bpm), 06.09.2026 LT2-SWSP (+5.1 bpm), 30.10.2024 Progression Run (+6.4 bpm), 16.11.2025 RGF 30' (+6.6 bpm), 05.07.2026 RGF 1.5/2.5/1.5 (+8.3 bpm)
+Worst: 10.05.2026 Lipolitico 1/3 (+5.0 bpm), 24.08.2025 RGF 20' (+5.4 bpm), 16.11.2025 RGF 30' (+6.7 bpm), 30.10.2024 Progression Run (+6.8 bpm), 05.07.2026 RGF 1.5/2.5/1.5 (+8.2 bpm)
 <!-- trends:end -->
 
 ## To do
