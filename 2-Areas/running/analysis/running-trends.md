@@ -2,7 +2,7 @@
 type: area
 owner: claude
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-14
 tags: []
 source: "[[claude-garmin-analysis-chat-2026-12-01]]"
 publish: false
